@@ -63,15 +63,15 @@ quadrantChart
     x-axis Loose Constraint --> Binding Constraint
     y-axis Low Shadow Price --> High Shadow Price
     quadrant-1 High Value Bottleneck
-    quadrant-2 Critical Path (Target)
-    quadrant-3 Free Slack (Ignore)
+    quadrant-2 "Critical Path (Target)"
+    quadrant-3 "Free Slack (Ignore)"
     quadrant-4 Opportunity Zone
-    
-    Cost Cap: [0.85, 0.75]
-    Latency Limit: [0.35, 0.15]
-    Access Quota: [0.90, 0.85]
-    Quality Floor: [0.20, 0.10]
-    Budget Hard: [0.95, 0.92]
+   
+    "Cost Cap" : [0.85, 0.75]
+    "Latency Limit" : [0.35, 0.15]
+    "Access Quota" : [0.90, 0.85]
+    "Quality Floor" : [0.20, 0.10]
+    "Budget Hard" : [0.95, 0.92]
 ```
 
 **Reading the Map:**
@@ -865,14 +865,12 @@ sankey-beta
     Clinical Queries,High Priority,40
     Clinical Queries,Medium Priority,35
     Clinical Queries,Low Priority,25
-    
     High Priority,Specialist Model,35
     High Priority,Overflow,5
     Medium Priority,General Model,30
     Medium Priority,Queue,5
     Low Priority,Basic Model,20
     Low Priority,Cached,5
-    
     Specialist Model,Successful Route,33
     Specialist Model,Constraint Bound,2
     General Model,Successful Route,28

@@ -85,7 +85,7 @@ Trust regions enforce local fidelity in optimization: Solve subproblems max m_k(
 stateDiagram-v2
     [*] --> BuildModel : "Start iteration k"
     BuildModel --> SolveSubproblem : "Model m_k at x_k"
-    SolveSubproblem --> EvaluateStep : "Find p_k: ||p|| ≤ Δ_k"
+    SolveSubproblem --> EvaluateStep : "Find p_k (||p|| ≤ Δ_k)"
     EvaluateStep --> ComputeRho : "Measure actual/predicted"
    
     ComputeRho --> Excellent : "ρ > 0.75"

@@ -1,0 +1,4 @@
+# Exclude local helpers and artifacts not meant for the wiki
+paleae.py
+compitum.wiki.json
+README.txt

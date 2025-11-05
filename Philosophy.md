@@ -19,7 +19,7 @@
 ### Visual Philosophy Map
 
 ```mermaid
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e3f2fd','primaryTextColor':'#01579b','primaryBorderColor':'#1976d2','lineColor':'#1976d2','secondaryColor':'#f3e5f5','tertiaryColor':'#e8f5e9','noteBkgColor':'#fff3e0','noteTextColor':'#e65100'}}}%%
+%%{init: {"theme":"base", "themeVariables": { "primaryColor":"#e3f2fd","primaryTextColor":"#01579b","primaryBorderColor":"#1976d2","lineColor":"#1976d2","secondaryColor":"#f3e5f5","tertiaryColor":"#e8f5e9","noteBkgColor":"#fff3e0","noteTextColor":"#e65100" }}}%%
 graph TB
     subgraph Vision["🌟 THE COMPITUM VISION"]
         Central[<b>Bounded Intelligence</b><br/>Local Signals → Global Emergence<br/>No Judges, Just Geometry]

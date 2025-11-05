@@ -298,11 +298,11 @@ if __name__ == "__main__":
 
 ```mermaid
 graph LR
-    A[H = 0.0<br/>Single Winner<br/>p=[1,0,0,0,0]] 
-    B[H = 0.6<br/>Dominant Leader<br/>p=[0.6,0.2,0.1,0.07,0.03]]
-    C[H = 1.0<br/>⚠️ Threshold<br/>p=[0.4,0.25,0.2,0.1,0.05]]
-    D[H = 1.6<br/>🚩 High Scatter<br/>p=[0.25,0.22,0.2,0.18,0.15]]
-    E[H = 1.61<br/>Maximum<br/>p=[0.2,0.2,0.2,0.2,0.2]]
+    A["H = 0.00<br/>Single Winner<br/>p=[1,0,0,0,0]"] 
+    B["H = 1.15<br/>Dominant Leader<br/>p=[0.6,0.2,0.1,0.07,0.03]"]
+    C["H = 1.41<br/>⚠️ Threshold<br/>p=[0.4,0.25,0.2,0.1,0.05]"]
+    D["H = 1.59<br/>🚩 High Scatter<br/>p=[0.25,0.22,0.2,0.18,0.15]"]
+    E["H = 1.61<br/>Maximum<br/>p=[0.2,0.2,0.2,0.2,0.2]"]
     
     A -->|Clear| B
     B -->|Leaning Clear| C

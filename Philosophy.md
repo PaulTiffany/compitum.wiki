@@ -22,31 +22,31 @@
 %%{init: {"theme":"base", "themeVariables": { "primaryColor":"#e3f2fd","primaryTextColor":"#01579b","primaryBorderColor":"#1976d2","lineColor":"#1976d2","secondaryColor":"#f3e5f5","tertiaryColor":"#e8f5e9","noteBkgColor":"#fff3e0","noteTextColor":"#e65100" }}}%%
 graph TB
     subgraph Vision["🌟 THE COMPITUM VISION"]
-        Central[<b>Bounded Intelligence</b><br/>Local Signals → Global Emergence<br/>No Judges, Just Geometry]
+        Central["<b>Bounded Intelligence</b><br/>Local Signals → Global Emergence<br/>No Judges, Just Geometry"]
     end
     
     subgraph csLG["📊 cs.LG: Learning Theory"]
-        LG1[<b>Instantaneous RL</b><br/>✓ Per-step intrinsic rewards<br/>✓ No horizon bias<br/>✓ Lyapunov-stable updates]
-        LG2[<b>Metric Learning</b><br/>✓ SPD manifolds as curriculum<br/>✓ Warped distances prioritize<br/>✓ Geometry guides exploration]
-        LG3[<b>Safe Exploration</b><br/>✓ Trust region constraints<br/>✓ Entropy-preserving softmax<br/>✓ Provable non-collapse]
+        LG1["<b>Instantaneous RL</b><br/>✓ Per-step intrinsic rewards<br/>✓ No horizon bias<br/>✓ Lyapunov-stable updates"]
+        LG2["<b>Metric Learning</b><br/>✓ SPD manifolds as curriculum<br/>✓ Warped distances prioritize<br/>✓ Geometry guides exploration"]
+        LG3["<b>Safe Exploration</b><br/>✓ Trust region constraints<br/>✓ Entropy-preserving softmax<br/>✓ Provable non-collapse"]
     end
     
     subgraph csCL["💬 cs.CL: Computational Linguistics"]
-        CL1[<b>Judge-Free Selection</b><br/>✓ No LLM-as-oracle evals<br/>✓ Mechanistic coherence signals<br/>✓ Auditable model routing]
-        CL2[<b>Semantic Geometry</b><br/>✓ Embedding manifolds<br/>✓ Context-aware metrics<br/>✓ Interpretable distances]
-        CL3[<b>Prompt Engineering</b><br/>✓ Constraint-guided generation<br/>✓ Bounded diversity<br/>✓ Reproducible traces]
+        CL1["<b>Judge-Free Selection</b><br/>✓ No LLM-as-oracle evals<br/>✓ Mechanistic coherence signals<br/>✓ Auditable model routing"]
+        CL2["<b>Semantic Geometry</b><br/>✓ Embedding manifolds<br/>✓ Context-aware metrics<br/>✓ Interpretable distances"]
+        CL3["<b>Prompt Engineering</b><br/>✓ Constraint-guided generation<br/>✓ Bounded diversity<br/>✓ Reproducible traces"]
     end
     
     subgraph csSY["⚙️ cs.SY: Systems & Control"]
-        SY1[<b>Lyapunov Certificates</b><br/>✓ Energy descent guarantees<br/>✓ V(t+1) ≤ V(t) proofs<br/>✓ Stability without simulation]
-        SY2[<b>Constrained Optimization</b><br/>✓ Feasibility-first routing<br/>✓ Shadow price sensitivity<br/>✓ Real-time QP solving]
-        SY3[<b>Feedback Control</b><br/>✓ SRMF robust updates<br/>✓ Bounded step responses<br/>✓ No oracle required]
+        SY1["<b>Lyapunov Certificates</b><br/>✓ Energy descent guarantees<br/>✓ V(t+1) ≤ V(t) proofs<br/>✓ Stability without simulation"]
+        SY2["<b>Constrained Optimization</b><br/>✓ Feasibility-first routing<br/>✓ Shadow price sensitivity<br/>✓ Real-time QP solving"]
+        SY3["<b>Feedback Control</b><br/>✓ SRMF robust updates<br/>✓ Bounded step responses<br/>✓ No oracle required"]
     end
     
     subgraph statML["📈 stat.ML: Statistical Learning"]
-        ML1[<b>Uncertainty Quantification</b><br/>✓ Boundary-aware routing<br/>✓ Probabilistic certificates<br/>✓ Confidence intervals]
-        ML2[<b>Active Inference</b><br/>✓ Variational free energy<br/>✓ Predictive coding signals<br/>✓ Surprise minimization]
-        ML3[<b>Thompson Sampling</b><br/>✓ Bayesian model selection<br/>✓ Exploration-exploitation<br/>✓ Convergence guarantees]
+        ML1["<b>Uncertainty Quantification</b><br/>✓ Boundary-aware routing<br/>✓ Probabilistic certificates<br/>✓ Confidence intervals"]
+        ML2["<b>Active Inference</b><br/>✓ Variational free energy<br/>✓ Predictive coding signals<br/>✓ Surprise minimization"]
+        ML3["<b>Thompson Sampling</b><br/>✓ Bayesian model selection<br/>✓ Exploration-exploitation<br/>✓ Convergence guarantees"]
     end
     
     Central --> csLG

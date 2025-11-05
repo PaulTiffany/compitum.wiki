@@ -21,34 +21,34 @@
 graph TB
     subgraph Prep["🥘 1. PREPARE INGREDIENTS"]
         direction TB
-        I1[📝 Write Prompt<br/>"Classify quadratic roots"]
-        I2[⚙️ Choose Config<br/>configs/edu_demo.yaml]
-        I3[🎛️ Set Environment<br/>COMPITUM_TRACE=1]
-        I4[🔧 Select Recipe<br/>From catalog below]
+        I1["📝 Write Prompt<br/>'Classify quadratic roots'"]
+        I2["⚙️ Choose Config<br/>configs/edu_demo.yaml"]
+        I3["🎛️ Set Environment<br/>COMPITUM_TRACE=1"]
+        I4["🔧 Select Recipe<br/>From catalog below"]
     end
     
     subgraph Cook["🔥 2. EXECUTE RECIPE"]
         direction TB
-        C1[💻 Run Command<br/>compitum route ...]
-        C2[🔬 Observers Query<br/>Energy, Constraints, Utility]
-        C3[📊 Signals Computed<br/>Drift ΔE, Shadows λi, Coherence]
-        C4[⚡ Selection Made<br/>Model chosen via QP]
+        C1["💻 Run Command<br/>compitum route ..."]
+        C2["🔬 Observers Query<br/>Energy, Constraints, Utility"]
+        C3["📊 Signals Computed<br/>Drift ΔE, Shadows λi, Coherence"]
+        C4["⚡ Selection Made<br/>Model chosen via QP"]
     end
     
     subgraph Serve["🍽️ 3. INSPECT OUTPUT"]
         direction TB
-        S1[📜 Certificate JSON<br/>Full audit trail]
-        S2[📈 Key Metrics<br/>Energy: -0.03, H: 1.8]
-        S3[🚦 Boundary Flags<br/>Gap: 0.15 safe]
-        S4[💡 Shadow Prices<br/>λ_latency: 0.2 okay]
+        S1["📜 Certificate JSON<br/>Full audit trail"]
+        S2["📈 Key Metrics<br/>Energy: -0.03, H: 1.8"]
+        S3["🚦 Boundary Flags<br/>Gap: 0.15 safe"]
+        S4["💡 Shadow Prices<br/>λ_latency: 0.2 okay"]
     end
     
     subgraph Learn["🎓 4. REFLECT & ITERATE"]
         direction TB
-        L1[🔍 Analyze Traces<br/>jq '.drift_signal']
-        L2[📚 Document Insights<br/>Student portfolio]
-        L3[🔄 Adjust Config<br/>Tweak constraints]
-        L4[🚀 Scale Up<br/>Batch processing]
+        L1["🔍 Analyze Traces<br/>jq '.drift_signal'"]
+        L2["📚 Document Insights<br/>Student portfolio"]
+        L3["🔄 Adjust Config<br/>Tweak constraints"]
+        L4["🚀 Scale Up<br/>Batch processing"]
     end
     
     Prep --> Cook

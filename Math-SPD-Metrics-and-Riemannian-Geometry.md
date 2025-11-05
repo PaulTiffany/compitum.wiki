@@ -15,14 +15,14 @@
 
 ```mermaid
 graph LR
-    A[Raw Embeddings<br/>x, y ∈ ℝ^D] --> B{Build SPD<br/>Metric M}
-    B --> C[Low-Rank Factor<br/>L ∈ ℝ^(D×r)]
-    B --> D[Regularization<br/>δI]
-    C --> E[M = LL^T + δI]
+    A["Raw Embeddings<br/>x, y ∈ ℝ^D"] --> B{"Build SPD<br/>Metric M"}
+    B --> C["Low-Rank Factor<br/>L ∈ ℝ^(D×r)"]
+    B --> D["Regularization<br/>δI"]
+    C --> E["M = LL^T + δI"]
     D --> E
-    E --> F[Cholesky<br/>W = chol(M)]
-    F --> G[Whitening<br/>z = W(x-y)]
-    G --> H[Distance<br/>d_M = ||z||₂]
+    E --> F["Cholesky<br/>W = chol(M)"]
+    F --> G["Whitening<br/>z = W(x-y)"]
+    G --> H["Distance<br/>d_M = ||z||₂"]
     
     style A fill:#e1f5ff
     style E fill:#fff4e1
@@ -131,14 +131,14 @@ timeline
 
 ```mermaid
 graph TD
-    A[Start: x, y ∈ ℝ^D] --> B[Learn Low-Rank L]
-    B --> C[Build M = LL^T + δI]
-    C --> D{Is M well-conditioned?}
-    D -->|No: cond > 1e10| E[Increase δ]
+    A["Start: x, y ∈ ℝ^D"] --> B["Learn Low-Rank L"]
+    B --> C["Build M = LL^T + δI"]
+    C --> D{"Is M well-conditioned?"}
+    D -->|"No: cond > 1e10"| E["Increase δ"]
     E --> C
-    D -->|Yes| F[Compute W = cholesky M]
-    F --> G[Whiten: z = W x - y]
-    G --> H[Distance: d = ||z||₂]
+    D -->|Yes| F["Compute W = cholesky M"]
+    F --> G["Whiten: z = W(x - y)"]
+    G --> H["Distance: d = ||z||₂"]
     
     style A fill:#e1f5ff
     style C fill:#fff4e1

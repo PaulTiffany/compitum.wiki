@@ -15,22 +15,22 @@
 
 ```mermaid
 graph TB
-    subgraph Primal Space
-        A[Maximize U x<br/>Subject to Ax ≤ b]
-        B[Feasible Region<br/>x ∈ F]
-        C[Optimal x*]
+    subgraph Primal["Primal Space"]
+        A["Maximize U(x)<br/>Subject to Ax ≤ b"]
+        B["Feasible Region<br/>x ∈ F"]
+        C["Optimal x*"]
     end
     
-    subgraph Dual Space
-        D[Lagrangian<br/>L = U + λᵀb - Ax]
-        E[Shadow Prices λ*]
-        F[Sensitivity ∂U*/∂bᵢ]
+    subgraph Dual["Dual Space"]
+        D["Lagrangian<br/>L = U + λᵀ(b - Ax)"]
+        E["Shadow Prices λ*"]
+        F["Sensitivity ∂U*/∂bᵢ"]
     end
     
-    subgraph KKT Bridge
-        G[Stationarity<br/>∇U = Aᵀλ]
-        H[Complementarity<br/>λᵢb - Ax = 0]
-        I[Feasibility<br/>Ax ≤ b, λ ≥ 0]
+    subgraph KKT["KKT Bridge"]
+        G["Stationarity<br/>∇U = Aᵀλ"]
+        H["Complementarity<br/>λᵢ(b - Ax) = 0"]
+        I["Feasibility<br/>Ax ≤ b, λ ≥ 0"]
     end
     
     A --> B
@@ -44,8 +44,8 @@ graph TB
     H --> D
     I --> B
     
-    F -.->|Guides| J[Constraint Relaxation]
-    F -.->|Informs| K[Ethical Audits]
+    F -.->|Guides| J["Constraint Relaxation"]
+    F -.->|Informs| K["Ethical Audits"]
     
     style C fill:#51cf66,stroke:#2f9e44,color:#fff
     style E fill:#ffd43b,stroke:#fab005
@@ -60,8 +60,8 @@ graph TB
 ```mermaid
 quadrantChart
     title Constraint Binding Analysis
-    x-axis Loose Constraint → Binding Constraint
-    y-axis Low Shadow Price → High Shadow Price
+    x-axis Loose Constraint --> Binding Constraint
+    y-axis Low Shadow Price --> High Shadow Price
     quadrant-1 High Value Bottleneck
     quadrant-2 Critical Path (Target)
     quadrant-3 Free Slack (Ignore)
@@ -90,16 +90,16 @@ Constraints enforce feasibility in Compitum's routing: Linear inequalities **Ax 
 
 ```mermaid
 graph TD
-    A[Lagrange 1788<br/>Equality Multipliers] --> B[Karush 1939<br/>Inequality Extension]
-    B --> C[Kuhn-Tucker 1951<br/>KKT Conditions]
-    C --> D[Rockafellar 1970<br/>Convex Duality]
-    D --> E[Boyd & Vandenberghe 2004<br/>Practical QP]
+    A["Lagrange 1788<br/>Equality Multipliers"] --> B["Karush 1939<br/>Inequality Extension"]
+    B --> C["Kuhn-Tucker 1951<br/>KKT Conditions"]
+    C --> D["Rockafellar 1970<br/>Convex Duality"]
+    D --> E["Boyd & Vandenberghe 2004<br/>Practical QP"]
     
-    E --> F[Compitum Implementation]
+    E --> F["Compitum Implementation"]
     
-    F --> F1[PGD Projection<br/>xᵏ⁺¹ = Π xᵏ - η∇E]
-    F --> F2[Finite Difference<br/>λᵢ ≈ ΔU* / ε]
-    F --> F3[Shadow Logging<br/>Audit & Relaxation]
+    F --> F1["PGD Projection<br/>xᵏ⁺¹ = Π(xᵏ - η∇E)"]
+    F --> F2["Finite Difference<br/>λᵢ ≈ ΔU* / ε"]
+    F --> F3["Shadow Logging<br/>Audit & Relaxation"]
     
     style A fill:#e7f5ff,stroke:#339af0
     style C fill:#fff3bf,stroke:#fab005
@@ -140,10 +140,10 @@ L(x, λ) = U(x) + λᵀ(b - Ax)
 
 ```mermaid
 graph LR
-    A[Primal Optimal<br/>U* = max U x] 
-    B[Dual Optimal<br/>D* = min max L x,λ]
-    C[Zero Gap<br/>U* = D*]
-    D[Direct Sensitivity<br/>∂U*/∂bᵢ = λᵢ*]
+    A["Primal Optimal<br/>U* = max U(x)"] 
+    B["Dual Optimal<br/>D* = min max L(x,λ)"]
+    C["Zero Gap<br/>U* = D*"]
+    D["Direct Sensitivity<br/>∂U*/∂bᵢ = λᵢ*"]
     
     A -.->|Convexity| C
     B -.->|Convexity| C
@@ -535,19 +535,19 @@ mindmap
 
 ```mermaid
 graph TD
-    A{Shadow Price λᵢ}
+    A{"Shadow Price λᵢ"}
     
-    A -->|λ > 0.5| B[🔥 Critical Bottleneck]
-    A -->|0.2 < λ ≤ 0.5| C[⚠️ High Value]
-    A -->|0.05 < λ ≤ 0.2| D[📊 Moderate Impact]
-    A -->|0 < λ ≤ 0.05| E[✓ Low Priority]
-    A -->|λ = 0| F[✓ Loose Constraint]
+    A -->|"λ > 0.5"| B["🔥 Critical Bottleneck"]
+    A -->|"0.2 < λ ≤ 0.5"| C["⚠️ High Value"]
+    A -->|"0.05 < λ ≤ 0.2"| D["📊 Moderate Impact"]
+    A -->|"0 < λ ≤ 0.05"| E["✓ Low Priority"]
+    A -->|"λ = 0"| F["✓ Loose Constraint"]
     
-    B --> B1[Immediate relaxation<br/>High ROI expected]
-    C --> C1[Strong candidate<br/>for relaxation]
-    D --> D1[Monitor closely<br/>May bind soon]
-    E --> E1[Low urgency<br/>Safe to ignore]
-    F --> F1[Non-binding<br/>Has slack]
+    B --> B1["Immediate relaxation<br/>High ROI expected"]
+    C --> C1["Strong candidate<br/>for relaxation"]
+    D --> D1["Monitor closely<br/>May bind soon"]
+    E --> E1["Low urgency<br/>Safe to ignore"]
+    F --> F1["Non-binding<br/>Has slack"]
     
     style B fill:#ff6b6b,stroke:#c92a2a,color:#fff
     style C fill:#ffa94d,stroke:#fd7e14,color:#fff
@@ -564,32 +564,32 @@ graph TD
 
 ```mermaid
 graph TD
-    A[Shadow Price Issue?]
+    A["Shadow Price Issue?"]
     
-    A --> B{All λ ≈ 0?}
-    B -->|Yes| C[No Binding Constraints]
-    C --> C1[Check: Feasible set too large?]
-    C1 --> C2[Tighten b or add constraints]
+    A --> B{"All λ ≈ 0?"}
+    B -->|Yes| C["No Binding Constraints"]
+    C --> C1["Check: Feasible set too large?"]
+    C1 --> C2["Tighten b or add constraints"]
     
-    B -->|No| D{λ > 1000 or negative?}
-    D -->|Yes| E[Numerical Instability]
-    E --> E1[Normalize features: x ~ N0,1]
-    E1 --> E2[Reduce ε: 1e-6 × ‖b‖]
-    E2 --> E3[Use QP solver for convex cases]
+    B -->|No| D{"λ > 1000 or negative?"}
+    D -->|Yes| E["Numerical Instability"]
+    E --> E1["Normalize features: x ~ N(0,1)"]
+    E1 --> E2["Reduce ε: 1e-6 × ‖b‖"]
+    E2 --> E3["Use QP solver for convex cases"]
     
-    D -->|No| F{High variance in λ?}
-    F -->|Yes| G[Non-Convexity Detected]
-    G --> G1[Local approximation only]
-    G1 --> G2[Cross-validate with multiple x₀]
-    G2 --> G3[Consider convex relaxation]
+    D -->|No| F{"High variance in λ?"}
+    F -->|Yes| G["Non-Convexity Detected"]
+    G --> G1["Local approximation only"]
+    G1 --> G2["Cross-validate with multiple x₀"]
+    G2 --> G3["Consider convex relaxation"]
     
-    F -->|No| H{λ inconsistent across runs?}
-    H -->|Yes| I[Stochastic Noise]
-    I --> I1[Average over perturbations]
-    I1 --> I2[Increase ε slightly]
+    F -->|No| H{"λ inconsistent across runs?"}
+    H -->|Yes| I["Stochastic Noise"]
+    I --> I1["Average over perturbations"]
+    I1 --> I2["Increase ε slightly"]
     
-    H -->|No| J[✓ Healthy Shadows]
-    J --> J1[Proceed with audit]
+    H -->|No| J["✓ Healthy Shadows"]
+    J --> J1["Proceed with audit"]
     
     style C fill:#ffe3e3,stroke:#ffa8a8
     style E fill:#fff3bf,stroke:#fab005
@@ -631,26 +631,26 @@ xychart-beta
 
 ```mermaid
 flowchart LR
-    A[Initial Problem] --> B[Solve & Get Shadows]
-    B --> C{Max λ > threshold?}
+    A["Initial Problem"] --> B["Solve & Get Shadows"]
+    B --> C{"Max λ > threshold?"}
     
-    C -->|No| D[✓ Accept Solution]
-    C -->|Yes| E[Identify Top-k Constraints]
+    C -->|No| D["✓ Accept Solution"]
+    C -->|Yes| E["Identify Top-k Constraints"]
     
-    E --> F{Ethical Review}
-    F -->|Approved| G[Relax bᵢ by δ]
-    F -->|Rejected| H[Alternative: Change A]
+    E --> F{"Ethical Review"}
+    F -->|Approved| G["Relax bᵢ by δ"]
+    F -->|Rejected| H["Alternative: Change A"]
     
-    G --> I[Re-solve]
-    I --> J{U improved significantly?}
-    J -->|Yes| K[Log Relaxation]
-    J -->|No| L[Revert & Try Next]
+    G --> I["Re-solve"]
+    I --> J{"U improved significantly?"}
+    J -->|Yes| K["Log Relaxation"]
+    J -->|No| L["Revert & Try Next"]
     
     K --> B
     L --> E
     H --> E
     
-    D --> M[Deploy]
+    D --> M["Deploy"]
     
     style F fill:#ffa94d,stroke:#fd7e14
     style G fill:#74c0fc,stroke:#339af0
@@ -738,20 +738,20 @@ journey
 
 ```mermaid
 graph TB
-    subgraph Core Modules
-        A[constraints.py]
-        B[boundary.py]
-        C[predictors.py]
-        D[selection.py]
+    subgraph Core["Core Modules"]
+        A["constraints.py"]
+        B["boundary.py"]
+        C["predictors.py"]
+        D["selection.py"]
     end
     
-    subgraph Data Flow
-        E[Input: Query + Constraints]
-        F[Feasibility Check]
-        G[Shadow Estimation]
-        H[Boundary Detection]
-        I[Selection with Uncertainty]
-        J[Output: Route + Audit]
+    subgraph Data["Data Flow"]
+        E["Input: Query + Constraints"]
+        F["Feasibility Check"]
+        G["Shadow Estimation"]
+        H["Boundary Detection"]
+        I["Selection with Uncertainty"]
+        J["Output: Route + Audit"]
     end
     
     E --> F
@@ -764,7 +764,7 @@ graph TB
     B -.->|Boundary Flag| D
     C -.->|Uncertainty| B
     
-    K[High λ + Boundary Flag] -.->|Trigger| L[Exploration Mode]
+    K["High λ + Boundary Flag"] -.->|Trigger| L["Exploration Mode"]
     
     style A fill:#4c6ef5,stroke:#364fc7,color:#fff
     style K fill:#ff6b6b,stroke:#c92a2a,color:#fff
@@ -900,9 +900,9 @@ Shadow Prices Over Time:
 **Intuition:**
 ```mermaid
 graph LR
-    A[Perturb b → b+ε] --> B[Optimal shifts x* → x*+Δx]
-    B --> C[Utility changes U* → U*+ΔU]
-    C --> D[First-order: ΔU ≈ λᵀε]
+    A["Perturb b → b+ε"] --> B["Optimal shifts x* → x*+Δx"]
+    B --> C["Utility changes U* → U*+ΔU"]
+    C --> D["First-order: ΔU ≈ λᵀε"]
     
     style D fill:#51cf66,stroke:#2f9e44,color:#fff
 ```
@@ -1104,24 +1104,24 @@ gantt
 
 ```mermaid
 graph LR
-    A[Identify Issue] --> B{Type?}
+    A["Identify Issue"] --> B{"Type?"}
     
-    B -->|Bug| C[Open GitHub Issue]
-    B -->|Feature| D[Discuss in Discussions]
-    B -->|Documentation| E[Direct PR]
+    B -->|Bug| C["Open GitHub Issue"]
+    B -->|Feature| D["Discuss in Discussions"]
+    B -->|Documentation| E["Direct PR"]
     
-    C --> F[Reproduce Locally]
-    D --> G[Design Doc]
-    E --> H[Follow Style Guide]
+    C --> F["Reproduce Locally"]
+    D --> G["Design Doc"]
+    E --> H["Follow Style Guide"]
     
-    F --> I[Submit PR with Tests]
+    F --> I["Submit PR with Tests"]
     G --> I
     H --> I
     
-    I --> J[Code Review]
-    J --> K{Approved?}
-    K -->|Yes| L[Merge 🎉]
-    K -->|No| M[Revise]
+    I --> J["Code Review"]
+    J --> K{"Approved?"}
+    K -->|Yes| L["Merge 🎉"]
+    K -->|No| M["Revise"]
     M --> J
     
     style L fill:#51cf66,stroke:#2f9e44,color:#fff

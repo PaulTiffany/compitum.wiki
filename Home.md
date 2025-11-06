@@ -4,7 +4,7 @@
 > |--------|---------|
 > | **Target User** | Educators igniting classroom curiosities, developers forging custom flows, explorers charting geometric wilds—no gatekeeping, just gears. |
 > | **Core Goal** | Your compass in curved space: Frictionless jumps to bootstrap, tweak, and unpack Compitum's emergent magic. |
-> | **Time to First Nav** | 2 mins: Eye the TOC, leap to [[Getting-Started]] for a spark—cert in hand. |
+> | **Time to First Nav** | 2 mins: Eye the TOC, leap to [Getting-Started] for a spark—cert in hand. |
 > | **Key Analogy** | An OSRS world map reborn: Quest pins (recipes), lore scrolls (philosophy), gear grids (configs)—utility etched in every edge. |
 > | **Live Resources** | Docs: [paultiffany.github.io/compitum](https://paultiffany.github.io/compitum/); Repo: [github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum). |
   
@@ -159,11 +159,11 @@ Compitum: Query alchemist in quadratic quests—prompts alight in SPD-sculpted m
 
 ---
 ## 🚀 Next Steps: Orbit Your Odyssey
-- **Ignite Instant**: Trail [[Getting-Started]]—whisper a quadratic whisper, cradle the cert's cadence.
-- **Node Nomad**: Venture [[Philosophy]] for foundational fire, or [[Cookbook]] for culinary conjurings.
+- **Ignite Instant**: Trail [Getting-Started]—whisper a quadratic whisper, cradle the cert's cadence.
+- **Node Nomad**: Venture [Philosophy] for foundational fire, or [Cookbook] for culinary conjurings.
 - **Forge Forward**: Stub spied? Fork the flame—PR with "wiki-enhance," co-craft the cosmos.
 
-**Cosmic Companions**: TOC tapestry above; [[FAQ]] for fleeting flares; repo/docs for forge-fresh forges.
+**Cosmic Companions**: TOC tapestry above; [FAQ] for fleeting flares; repo/docs for forge-fresh forges.
 
 *Last Lit: November 05, 2025 · Compitum v1.0+ · Eternal Ember*  
 ---  

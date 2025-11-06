@@ -7,35 +7,6 @@
 > | **Time to First Nav** | 2 mins: Eye the TOC, leap to [[Getting-Started]] for a spark—cert in hand. |
 > | **Key Analogy** | An OSRS world map reborn: Quest pins (recipes), lore scrolls (philosophy), gear grids (configs)—utility etched in every edge. |
 > | **Live Resources** | Docs: [paultiffany.github.io/compitum](https://paultiffany.github.io/compitum/); Repo: [github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum). |
-<!-- Hero: Tess Loop – Bounded Emergence in Motion -->
-<div class="hero-tess" style="
-  position: relative; 
-  width: 100%; 
-  height: 60vh; 
-  overflow: hidden; 
-  border-radius: 12px; 
-  margin: 2rem 0;
-  box-shadow: 0 8px 32px rgba(27, 94, 32, 0.2); /* Subtle green glow */
-">
-  <video 
-    autoplay 
-    muted 
-    loop 
-    playsinline 
-    style="
-      width: 100%; 
-      height: 100%; 
-      object-fit: cover; 
-      filter: saturate(1.1) contrast(1.05); /* Manifold mood */
-    "
-    poster="./assets/tess-poster.jpg"  <!-- Optional: Static frame for fast load -->
-  >
-    <source src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4" type="video/mp4">
-    <!-- Fallback: Graceful degrade -->
-    <a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4" style="display:block; text-align:center; padding:2rem;">
-      Tess Loop: Geometric Grace in Motion – <em>Download to Dive</em>
-    </a>
-  </video>
   
   <!-- Overlay: Call to the Curve -->
   <div class="hero-overlay" style="

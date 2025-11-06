@@ -5,7 +5,7 @@
 > | **Target User** | Educators igniting classroom curiosities, developers forging custom flows, explorers charting geometric wilds—no gatekeeping, just gears. |
 > | **Core Goal** | Your compass in curved space: Frictionless jumps to bootstrap, tweak, and unpack Compitum's emergent magic. |
 > | **Time to First Nav** | 2 mins: Eye the TOC, leap to [[Getting-Started]] for a spark—cert in hand. |
-> | **Key Analogy** | An OSRS world map reborn: Quest pins (recipes), lore scrolls (philosophy), gear grids (configs)—utility etched in every edge. |
+> | **Key Analogy** | Control of Error: Methodologies (recipes), anecdotes (philosophy), rubrics (configs)—utility etched in every edge. |
 > | **Live Resources** | Docs: [paultiffany.github.io/compitum](https://paultiffany.github.io/compitum/); Repo: [github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum). |
   
   <!-- Overlay: Call to the Curve -->
@@ -49,7 +49,7 @@
 ## 🎛️ Core Principles Layer: The Manifold Mirror
 This wiki pulses like Compitum itself: A network of bounded nodes (pages) woven by observer links (cross-refs), each unveiling the system's sinews—SPD metrics bending embedding arcs, linear constraints \( A x \leq b \) etching feasible frontiers, process signals (drift pulses, shadow whispers) fueling instantaneous descent. No vaporware vibes; every claim cashes out in code—`router.route()` spits certs with Lyapunov-locked traces, composable as sonnets.
 
-- **Wiki Warp**: Bootstrap at [Getting-Started] for ignition; spiral to [Usage-Guide] for rhythms, [Configuration] for reins. Plumb depths via [Philosophy] (RL's quiet fire) and [Design-Notes] (Riemannian revelations).
+- **Wiki Warp**: Bootstrap at [[Getting-Started]] for ignition; spiral to [[Usage-Guide]] for rhythms, [[Configuration]] for reins. Plumb depths via [[Philosophy]] (RL's quiet fire) and [[Design-Notes]] (Riemannian revelations).
 - **Compitum Core**: Query router in quadratic realms: Prompts embed to \( \mathbb{R}^D \), models sieve through \( A x \leq b \) (cost veils, latency leashes), selections quench free energy \( E = \alpha q - \sum \beta c \) with mechanistic murmurs—no judges, just evidence etched (coherence constellations, boundary beacons).
 - **Living Lattice**: Markdown-forged, GitHub-galvanized; PRs polish like gradient graces—low-rank for lightning scans, full SPD for starlit dives.
 
@@ -57,19 +57,19 @@ This wiki pulses like Compitum itself: A network of bounded nodes (pages) woven 
 
 ```mermaid
 graph TD
-    GS[Getting-Started] --> UG[Usage-Guide]
-    UG --> CONF[Configuration]
-    CONF --> API[API-Reference]
-    GS --> PHIL[Philosophy]
-    PHIL --> DN[Design-Notes]
-    DN --> VER[Verification]
-    UG --> COOK[Cookbook]
-    COOK --> TROU[Troubleshooting]
-    CONF --> OF[Output-Format]
-    OF --> GLOSS[Glossary]
-    API --> INTG[Integration-Guide]
-    VER --> ROAD[Roadmap]
-    PHIL --> ACC[Accessibility]
+    GS[[Getting-Started]] --> UG[[Usage-Guide]]
+    UG --> CONF[[Configuration]]
+    CONF --> API[[API-Reference]]
+    GS --> PHIL[[Philosophy]]
+    PHIL --> DN[[Design-Notes]]
+    DN --> VER[[Verification]]
+    UG --> COOK[[Cookbook]]
+    COOK --> TROU[[Troubleshooting]]
+    CONF --> OF[[Output-Format]]
+    OF --> GLOSS[[Glossary]]
+    API --> INTG[[Integration-Guide]]
+    VER --> ROAD[[Roadmap]]
+    PHIL --> ACC[[Accessibility]]
     subgraph "Onboard Orbit"
         GS
         UG
@@ -114,16 +114,16 @@ A route's JSON cert? The system's haiku—compact cosmos:
 }
 ```
 
-*Pro Tip:* `grep -r "certificate" .` in repo? Unearths 20+ threads—e.g., [Output-Format] schemas, ripe for remix.
+*Pro Tip:* `grep -r "certificate" .` in repo? Unearths 20+ threads—e.g., [[Output-Format]] schemas, ripe for remix.
 </details>
 
 ---
 ## 👥 Approachable Layer: Sparks for the Classroom Cartographer
-Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—zero bloat, all blueprints. Recipes in [Cookbook]? Your lab stations. "Why this setup?" in [Philosophy]? The fireside chat on flow. Educators: It's your facilitation forge—route prompts to unearth themes, signals as living rubrics (drift dips = discovery dawns). Echoes OSRS wiki's charm: Gear glyphs for glances (infoboxes), lore lairs for lore (expands).
+Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—zero bloat, all blueprints. Recipes in [[Cookbook]]? Your lab stations. "Why this setup?" in [[Philosophy]]? The fireside chat on flow. Educators: It's your facilitation forge—route prompts to unearth themes, signals as living rubrics (drift dips = discovery dawns). 
 
-- **Classroom Constellation**: Dispatch [Getting-Started] as warm-up—students route riddles, dissect shadows: "Ease the budget bound for bolder brains?"
+- **Classroom Constellation**: Dispatch [[Getting-Started]] as warm-up—students route riddles, dissect shadows: "Ease the budget bound for bolder brains?"
 - **Analogy Aurora**: TOC as skill constellation: Core crafts unlock advanced auras—forge your flow, one facet at a time.
-- **Hurdle Halo**: Link labyrinth? Anchor at [Glossary]—your lexicon lantern, illuminating "SPD" to "signal symphony."
+- **Hurdle Halo**: Link labyrinth? Anchor at [[Glossary]]—your lexicon lantern, illuminating "SPD" to "signal symphony."
 
 *Educator Ember:* Batch a cohort's curios—portfolios bloom with bespoke drifts. From abstract arcs to animated assemblies.
 

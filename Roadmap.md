@@ -2,15 +2,15 @@
 > **Quick-Scan Infobox**
 > | Aspect | Details |
 > |--------|---------|
-> | **Target User** | Educators planning integrations, developers tracking features, enterprise evaluators assessing stability |
-> | **Core Goal** | Outline phased progress—from signal hardening to multi-domain applications—aligned with instantaneous RL and geometric guards |
-> | **Time to First Milestone** | **v0.1.1 (Pedagogy Pack)**: Imminent release; track via [GitHub Projects](https://github.com/PaulTiffany/compitum/projects) |
-> | **Key Analogy** | Like a quadratic trajectory: Each version builds on the last, maintaining Lyapunov stability (ΔE ≤ 0) while exploring new constraint regions |
-> | **Community Authority** | PRs shape direction—label "roadmap-update" | Issues welcome—label "roadmap-proposal" |
+> | **Target User** | Educators weaving Compitum into lessons, developers iterating on geometric tools, enterprise teams eyeing secure scaling |
+> | **Core Goal** | Chart a stable path from classroom proofs to verified emergence—each step Lyapunov-guarded, community-fueled |
+> | **Time to First Milestone** | **v0.1.1 (Pedagogy Pack)**: Dropping soon; follow the sprint at [GitHub Projects](https://github.com/PaulTiffany/compitum/projects) |
+> | **Key Analogy** | A curved trajectory in design space: Momentum builds without overshoot, tracing feasible arcs toward unbounded insight |
+> | **Community Authority** | Shape via PRs ("roadmap-update") or issues ("roadmap-proposal")—your voice sets the vector |
 ---
 ## 🌟 CENTERPIECE: The Evolution of Bounded Intelligence
 <details open>
-<summary><strong>🗺️ Visual Roadmap Journey</strong> — From research prototype to production ecosystem</summary>
+<summary><strong>🗺️ Visual Roadmap Journey</strong> — From symbolic spark to ecosystem glow</summary>
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e8f5e9','primaryTextColor':'#1b5e20','primaryBorderColor':'#43a047','lineColor':'#66bb6a','secondaryColor':'#fff3e0','tertiaryColor':'#e3f2fd'}}}%%
 timeline
@@ -57,37 +57,42 @@ timeline
                 : Adaptive metric learning
                 : Community extension ecosystem
 ```
-**Figure 1**: The roadmap as geometric trajectory. Each phase builds on prior work, maintaining Lyapunov stability while exploring new regions of the constraint space. Progress flows: **Research** → **Pedagogy** → **Enterprise** → **Generalization** → **Formal Verification**.
+**Figure 1**: A Lyapunov-stable arc through constraint space. Phases cascade like observer reflections: **Foundation** grounds the math, **Pedagogy** amplifies it in human contexts, **Enterprise** shields it at scale, **Domains** extends it semantically, **Emergence** verifies its self-sustaining spark.
 </details>
 ---
 ## 🎯 Current Phase: v0.1.1 (Pedagogy Pack) — **IMMINENT RELEASE**
 ### Vision Statement
-**Transform Compitum from research prototype to classroom companion** while maintaining mathematical rigor. Every educator deserves tools that respect student intelligence through transparent, auditable signals.
+**Elevate Compitum from theorem to teaching aid**: A toolkit that honors the geometry of learning—transparent traces for every student's "aha," auditable paths for every lesson pivot. No more black-box grading; just bounded, beautiful signals.
 ### Key Deliverables
 <details open>
 <summary><strong>📚 Education-Focused Enhancements</strong></summary>
-**1. Configurable Reward Aggregator**
+**1. Configurable Reward Aggregator**  
+Tune signals like a lesson plan: Weight drift descent for steady progress, slacks for boundary respect, coherence for creative sparks.  
 ```yaml
 # configs/reward_aggregator.yaml
 aggregator:
   weights:
-    delta_E: -1.0 # Primary Lyapunov descent
-    slacks: -0.5 # Constraint violation penalty
-    coherence: 0.1 # Evidence alignment bonus
+    delta_E: -1.0 # Anchor: Lyapunov's gentle pull downward
+    slacks: -0.5 # Guard: Soft nudge from constraint edges
+    coherence: 0.1 # Spark: Reward for aligned insights
   thresholds:
-    min_r: -1.0 # Clip floor
-    max_r: 0.0 # Non-positive ideal
-  mode: "pedagogical" # Emphasize interpretability
+    min_r: -1.0 # Floor: No free lunch on violations
+    max_r: 0.0 # Ceiling: Descent only, no ascent
+  mode: "pedagogical" # Lens: Prioritize human-readable traces
 ```
-**Why It Matters**: Teachers can tune reward signals to emphasize different learning objectives—prioritize exploration (↑coherence weight) or constraint adherence (↑slacks weight).
-**2. Accessible Visualization Defaults**
-- **Viridis colormap**: Colorblind-friendly, perceptually uniform
-- **Marker variety**: `['o', 's', '^', 'D']` for overlapping series
-- **Linestyle options**: `['-', '--', '-.', ':']` for B&W printing
-- **High-contrast themes**: Works on projectors and printed handouts
-**3. Batch Processing Pipeline**
+**Educator Angle**: Swap weights mid-semester—boost coherence for poetry units, tighten slacks for math proofs. See how student portfolios evolve.
+
+**2. Accessible Visualization Defaults**  
+Plots that print clean and project bright: Viridis for color safety, varied markers/linestyles for quick scans.  
+- Markers: `['o', 's', '^', 'D']` (circle for baselines, square for interventions)  
+- Lines: `['-', '--', '-.', ':']` (solid for actuals, dashed for predicts)  
+- Themes: High-contrast dark/light, export-ready PNG/SVG.  
+**Educator Angle**: Handouts for parent nights; dashboards for reflection circles.
+
+**3. Batch Processing Pipeline**  
+Feed in a class's queries, get out polished portfolios—effortless scaling for group work.  
 ```bash
-# Process entire classroom
+# From query dump to insight gallery
 compitum batch \
   --prompts classroom_queries.jsonl \
   --output results/ \
@@ -97,175 +102,138 @@ compitum batch \
 **Output Structure**:
 ```
 results/
-├── summary.csv # Quick metrics overview
-├── traces/
-│ ├── student_001.json
-│ ├── student_002.json
-│ └── ...
-└── portfolios/
-    ├── alice_smith.html # Individual reflection pages
-    └── bob_jones.html
+├── summary.csv # Class averages: entropy, violations, coherence scores
+├── traces/     # Raw JSON per student
+│   ├── alice.json
+│   └── bob.json
+└── portfolios/ # Rendered HTML: Visual journeys with reflection prompts
+    ├── alice.html
+    └── bob.html
 ```
-**4. Trace Gallery Templates**
-Pre-built HTML/Markdown galleries for common scenarios:
-- Quadratic routing (math problem-solving)
-- Literature analysis (theme coherence tracking)
-- Debate routing (argument diversity preservation)
-- Group projects (constraint negotiation certificates)
+**Educator Angle**: One command turns debate logs into shareable growth stories.
+
+**4. Trace Gallery Templates**  
+Ready-made views for real lessons:  
+- **Quadratics Quest**: Route math explorations, track entropy in solution diversity.  
+- **Lit Labyrinth**: Coherence webs for theme hunts in novels.  
+- **Debate Drift**: Preserve argument entropy without toxicity spikes.  
+- **Project Prism**: Certificates for team constraint negotiations.  
+**Educator Angle**: Drop-in scaffolds—tweak for your curriculum, no code required.
 </details>
 ### Success Metrics (Exit Criteria)
 | Metric | Target | Rationale |
 |--------|--------|-----------|
-| **Signal Coverage** | >95% | All certificates include drift, slacks, coherence |
-| **Entropy Preservation** | H > log(2) | Exploration diversity maintained |
-| **Violation Rate** | <1% | Constraints respected |
-| **Documentation Completeness** | 100% | Every config option documented |
-| **Classroom Pilot Success** | 3+ educators | Real-world validation |
+| **Signal Coverage** | >95% traces with full drift/slacks/coherence | Every route tells a complete story |
+| **Entropy Preservation** | H ≥ log(2) across batches | Diversity blooms, not bottlenecks |
+| **Violation Rate** | <1% constraint breaks | Boundaries honored, like class rules |
+| **Doc Completeness** | 100% options explained | No guesswork for first-time users |
+| **Pilot Feedback** | 3+ educator runs shared | Real rooms, real reflections |
 ### Community Callouts
-**We Need Your Help!** 🙋
-- **Educators**: Try classroom demos, share reflection prompts
-- **Developers**: Contribute plotting themes, batch utilities
-- **Researchers**: Validate aggregator configurations on your datasets
-**How to Contribute**:
-```bash
-# Label your PRs
-git commit -m "feat(pedagogy): Add histogram trace viz"
-# Propose enhancements
-# Open issue with label "pedagogy-enhancement"
-```
+**Your Classroom, Our Catalyst** 🙋  
+- **Educators**: Run a demo lesson, log traces in an issue ("pedagogy-pilot").  
+- **Developers**: Polish a viz theme, PR with "viz-enhance".  
+- **Researchers**: Stress-test aggregators on toy curricula.  
+**Jump In**: Fork the sprint board at [GitHub Projects](https://github.com/PaulTiffany/compitum/projects)—drag cards as you go.
 ---
 ## 🔒 Next Phase: v0.1.2 (Enterprise Hardening)
 ### Vision Statement
-**Make Compitum production-ready for enterprise deployment** while maintaining research transparency. Security, compliance, and scale—without sacrificing geometric principles.
+**Fortify Compitum for the wild**: Production armor over geometric elegance—secure, scalable, compliant—without dimming the research flame. Trust as theorem: Verifiable at every layer.
 ### Strategic Shift
-**From Academic Acceptance → Enterprise Applicability**
-v0.1.0-v0.1.1 proved the mathematics. v0.1.2 proves the **trustworthiness** for:
-- Healthcare systems (HIPAA compliance)
-- Financial services (audit trails)
-- Government agencies (FedRAMP requirements)
-- Educational institutions (FERPA compliance)
+**From Proofs in Playgrounds → Shields in the Storm**  
+v0.1.x nailed the math in safe spaces. v0.1.2 steels it for:  
+- Clinics (HIPAA traces)  
+- Banks (audit-invariant ledgers)  
+- Agencies (FedRAMP-feasible flows)  
+- Schools (FERPA-fenced portfolios)  
 ### Key Focus Areas
 <details>
 <summary><strong>🔐 Security Infrastructure</strong></summary>
-**1. Data-at-Rest Encryption**
-- All certificates, traces, and trained models encrypted by default
-- User-specific encryption keys stored in OS keychain
-- Zero plaintext PII on disk
-**Implementation**:
+**1. Data-at-Rest Encryption**  
+Traces and certs locked tight—keys in your keychain, zero PII leaks.  
 ```python
 from cryptography.fernet import Fernet
 from keyring import get_password
+
 class EncryptedStorage:
     def save_trace(self, trace: dict, user_id: str):
-        key = get_password("compitum", user_id)
-        encrypted = Fernet(key).encrypt(json.dumps(trace))
-        self.write_encrypted(encrypted)
+        key = get_password("compitum", user_id)  # OS-secure fetch
+        f = Fernet(key)
+        encrypted = f.encrypt(json.dumps(trace).encode())
+        self.write_encrypted(encrypted)  # Disk as cipher
 ```
-**2. Secure Secrets Management**
-- API tokens never in config files
-- OAuth2 flows for third-party integrations
-- Rotation policies for credentials
-**3. Pickle Hardening**
-- Integrity checks (SHA-256) before deserialization
-- Sandbox evaluation for untrusted models
-- Migration path to safer formats (JSON + schema)
-**4. Audit Logging**
-- Immutable append-only logs
-- Cryptographic signatures on certificates
-- Tamper-evident traces for compliance
-**Exit Criteria**:
-- ✅ OWASP Top 10 mitigations implemented
-- ✅ Security whitepaper published
-- ✅ Third-party security audit passed
+**Enterprise Angle**: Audit-ready: Decrypt only on demand, log access.
+
+**2. Secure Secrets Management**  
+Tokens vaulted, OAuth danced—no config leaks. Auto-rotate creds.  
+**3. Pickle Safeguards**  
+SHA-256 hashes pre-unpickle; sandbox evals; JSON migrations.  
+**4. Audit Forges**  
+Append-only chains, sigs on certs—tamper? Alarms ring.  
+**Exit Gates**: OWASP clears, whitepaper drops, external audit greenlights.
 </details>
 <details>
 <summary><strong>📊 Production-Grade Operations</strong></summary>
-**1. Deployment Patterns**
-- Docker images with multi-stage builds
-- Kubernetes Helm charts
-- AWS/GCP/Azure reference architectures
-**2. Observability**
-- Prometheus metrics export
-- OpenTelemetry tracing
-- Structured logging (JSON format)
-**3. High Availability**
-- Horizontal scaling for API endpoints
-- Redis-backed certificate cache
-- Graceful degradation under load
-**4. Performance Optimization**
-- Batch embedding inference
-- SPD metric caching
-- Async/await throughout
+**1. Deployment Blueprints**  
+Multi-stage Docker, Helm for K8s, cloud-agnostic arches (AWS/GCP/Azure).  
+**2. Observability Stack**  
+Prometheus pulses, OTEL spans, JSON logs—trace every descent.  
+**3. Resilience Rig**  
+Horizontal pods, Redis caches, degrade-gracefully under storms.  
+**4. Speed Surges**  
+Batch embeds, SPD caches, async everywhere.  
+**Enterprise Angle**: SLOs etched: 99.9% up, <500ms p95—bet your ops on it.
 </details>
 <details>
 <summary><strong>📜 Compliance & Documentation</strong></summary>
-**1. Regulatory Frameworks**
-- GDPR compliance guide
-- HIPAA documentation (BAA template)
-- SOC 2 Type II preparation
-**2. Enterprise Evaluation Toolkit**
-- Security questionnaire responses
-- Architecture decision records (ADRs)
-- Threat modeling documentation
-**3. SLA Commitments**
-- Uptime guarantees (99.9% target)
-- Response time SLOs (<500ms p95)
-- Support tier definitions
+**1. Reg Guides**  
+GDPR checklists, HIPAA BAA stubs, SOC2 ramps.  
+**2. Eval Arsenal**  
+Q&A packs, ADRs, threat models—POC in a sprint.  
+**3. SLA Steel**  
+Uptime vows, response bounds, tiered support.  
+**Enterprise Angle**: From eval to embed—docs as deployable.
 </details>
 ### Community Engagement
-**Enterprise Adopters Wanted** 🏢
-We're seeking **pilot partners** for v0.1.2 beta:
-- Early access to security features
-- Dedicated support channel
-- Influence on compliance roadmap
-- Co-marketing opportunities
-**Apply**: Open an issue with label "enterprise-pilot"
-**Open Source Commitment**: All security features remain MIT licensed. Enterprise features are **additive**, not restrictive.
+**Beta Shields for Pioneers** 🏢  
+Pilot v0.1.2: Early encryptions, custom support, roadmap sway.  
+**Apply**: Issue "enterprise-beta"—we'll triage and triage together.  
+**Open Oath**: MIT stays sacred; enterprise adds, never gates.
 ---
 ## 🌐 Future Phases: Community-Driven Expansion
 ### v0.2.0 — Multi-Domain Applications
-**Vision**: Prove geometric routing generalizes beyond LLM selection.
-**Flagship Example: LinkedIn Engagement Router**
-- Same SPD metrics, different buckets
-- Route draft posts → [Great | Good | Needs-Work | Off-Brand]
-- Demonstrates: **Same math, different semantics**
-**Community Opportunities**:
-- Domain adapters (Twitter, email, code review)
-- Constraint libraries (accessibility, brand safety, compliance)
-- Cross-domain benchmark datasets
+**Vision**: Geometry unbound—route anything with observer fidelity.  
+**Spotlight: LinkedIn Post Router**  
+SPD the drafts: [Polish | Pivot | Park | Purge]. Math holds; semantics shift.  
+**Your Plays**:  
+- Adapters for feeds (X, email, PRs).  
+- Constraint crates (safety nets, equity edges).  
+- Benchmarks blending domains.  
+**Educator Tie**: Route student essays to "Revise | Reflect | Refine."
+
 ### v0.3.0+ — Emergence & Formal Verification
-**Vision**: Close the loop from empirical validation to mathematical proof.
-**Key Initiatives**:
-1. **Multi-Agent Self-Play Curricula**
-   - Routers generate training tasks via bounded simulations
-   - Lyapunov convergence proofs for curriculum learning
-   - Automated discovery of constraint trade-offs
-2. **Formal Invariant Verification**
-   - Coq/Lean proofs for core properties:
-     - `∀t: ΔE_t ≤ 0` (energy descent)
-     - `∀t: feasible(t) = true` (constraint satisfaction)
-   - Proof-carrying certificates for high-stakes applications
-3. **Adaptive Metric Learning**
-   - Online SPD matrix updates with stability guarantees
-   - Thompson sampling in geometric spaces
-   - Automatic rank selection for efficiency
-**Community Role**: This is **research frontier**. We need:
-- Theorem provers (Coq/Lean expertise)
-- RL theorists (regret bounds, PAC guarantees)
-- Educators (self-play in classroom settings)
+**Vision**: Theorems from traces—prove the spark self-sustains.  
+**Core Quests**:  
+1. **Self-Play Symphonies**  
+   Routers birth tasks in sims; Lyapunov proofs pace the curriculum; auto-spot trade-offs.  
+2. **Invariant Inscriptions**  
+   Coq/Lean carves: `∀t: ΔE_t ≤ 0 ∧ feasible(t)`. Certs carry proofs for stakes.  
+3. **Metric Metamorphosis**  
+   Online SPDs with guards; Thompson in curves; rank auto-prunes.  
+**Your Frontier**: Prov ers (Coq kin), regret wranglers, self-play sages.  
+**Educator Tie**: Class sims where kids "route" peer feedback, entropy alive.
 ---
 ## 🛠️ Quick-Reference: Version Comparison Matrix
 | Feature | v0.1.0 | v0.1.1 (Pedagogy) | v0.1.2 (Enterprise) | v0.2.0+ (Future) |
 |---------|--------|-------------------|---------------------|------------------|
-| **Core CLI** | ✅ Basic | ✅ Enhanced | ✅ Production | ✅ Multi-domain |
-| **Trace Signals** | ✅ JSON | ✅ + Aggregator | ✅ + Encryption | ✅ + Cross-domain |
-| **Plotting** | ⚠️ Basic | ✅ Accessible | ✅ + Dashboards | ✅ + Comparative |
-| **Batch Processing** | ❌ | ✅ JSONL | ✅ + Async | ✅ + Distributed |
-| **Security** | ⚠️ Basic | ⚠️ Basic | ✅ Enterprise | ✅ Formal proofs |
-| **Documentation** | ✅ Core | ✅ + Pedagogy | ✅ + Compliance | ✅ + Proofs |
-| **API Stability** | ⚠️ Alpha | ✅ Beta | ✅ Stable | ✅ Versioned |
-| **Deployment** | 🏠 Local | 🏫 Classroom | 🏢 Enterprise | ☁️ Cloud-native |
-| **Community Tools** | ⚠️ Few | ✅ Templates | ✅ + SDKs | ✅ Ecosystem |
+| **Core CLI** | ✅ Rudiments | ✅ Lesson-tuned | ✅ Ops-hardened | ✅ Domain-fluid |
+| **Trace Signals** | ✅ JSON basics | ✅ Aggregated insights | ✅ Encrypted audits | ✅ Cross-realm weaves |
+| **Plotting** | ⚠️ Sparse | ✅ Inclusive defaults | ✅ Dashboard depth | ✅ Multi-view merges |
+| **Batch Processing** | ❌ None | ✅ JSONL flows | ✅ Async swarms | ✅ Distributed dances |
+| **Security** | ⚠️ Minimal | ⚠️ As-is | ✅ Fortified stack | ✅ Proven invariants |
+| **Documentation** | ✅ Essentials | ✅ Pedagogy paths | ✅ Compliance compendia | ✅ Proof portfolios |
+| **API Stability** | ⚠️ Evolving | ✅ Beta bounds | ✅ Release-ready | ✅ Semantic shifts |
+| **Deployment** | 🏠 Solo spins | 🏫 Class clusters | 🏢 Scaled shields | ☁️ Emergent edges |
+| **Community Tools** | ⚠️ Starters | ✅ Template troves | ✅ SDK scaffolds | ✅ Extension empires |
 ---
 ## 📊 Development Philosophy: Bounded Progress
 ### Our Guiding Principles
@@ -307,15 +275,11 @@ graph TB
     style Outcomes fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
 ```
 ### Why Phased Releases?
-**Bounded Horizons Prevent Overload**:
-- **v0.1.x**: Prove concepts (signal correlation, entropy preservation)
-- **v0.2.x**: Explore domains (generalization, transfer learning)
-- **v0.3.x**: Verify emergence (formal proofs, guaranteed properties)
-Each phase is **Lyapunov-stable**: We never break what works. Every release maintains:
-- ✅ Backward compatibility (SemVer)
-- ✅ Test coverage >95%
-- ✅ Documentation completeness
-- ✅ Philosophy alignment
+**Horizons as Heuristics**: Bound the blast radius—prove in pockets before panoramas.  
+- **v0.1.x**: Concepts crystallized (signals sync, entropy endures).  
+- **v0.2.x**: Domains discovered (transfers thrive).  
+- **v0.3.x**: Emergence etched (invariants inked).  
+**Stability Spell**: SemVer seals, tests tower >95%, docs dance complete, philosophy pulses true.
 ---
 ## 🗳️ Community Governance: How Roadmap Evolves
 ### Decision-Making Process
@@ -354,11 +318,11 @@ sequenceDiagram
         M->>C: Suggest alternatives
     end
 ```
-**Key Criteria for Acceptance**:
-1. **Philosophy Fit**: Does it embody bounded observation, geometric routing, or instantaneous feedback?
-2. **Community Value**: Does it solve a real problem for multiple users?
-3. **Technical Soundness**: Can we implement it without compromising stability?
-4. **Maintenance Burden**: Can we support it long-term?
+**Acceptance Anchors**:  
+1. **Fit the Frame**: Echoes bounded obs, geo routes, instant RL?  
+2. **Value the Village**: Solves shared puzzles?  
+3. **Sound the Structure**: Stable sans scars?  
+4. **Bear the Burden**: Sustainable stewardship?  
 </details>
 ### Proposal Template
 ```markdown
@@ -367,61 +331,51 @@ sequenceDiagram
 **Proposer**: @github_handle
 **Date**: YYYY-MM-DD
 ### Problem Statement
-What user need does this address?
+What itch in the ecosystem?
 ### Proposed Solution
-High-level design (no code yet)
+Sketch sans syntax—high arcs.
 ### Philosophy Alignment
-How does this relate to:
-- Instantaneous feedback RL?
-- Geometric curriculum design?
-- Bounded observation?
+Ties to instant RL? Geo curricula? Bounded gazes?
 ### Success Metrics
-How do we know this worked?
+Gauges for "got it"?
 ### Community Impact
-Who benefits? (educators, devs, researchers, enterprise)
+Waves for whom? (Teachers tuning, devs debugging...)
 ### Implementation Estimate
-Rough complexity (S/M/L/XL)
+Scale: S/M/L/XL
 ### Open Questions
-What needs research/discussion?
+Gaps to grok together?
 ```
-**Submit via**: [GitHub Issues](https://github.com/PaulTiffany/compitum/issues/new?labels=roadmap-proposal)
+**Launch Pad**: [New Issue](https://github.com/PaulTiffany/compitum/issues/new?labels=roadmap-proposal)—propose, prototype, propel.
 ---
 ## 🎯 Milestone Tracking
 ### GitHub Projects Integration
-We use [GitHub Projects](https://github.com/PaulTiffany/compitum/projects) for transparent tracking:
-**Boards**:
-- **v0.1.1 Pedagogy Pack** (Current Sprint)
-- **v0.1.2 Enterprise Hardening** (Next Phase)
-- **v0.2.0 Multi-Domain** (Future)
-- **Research Backlog** (Long-term ideas)
-**Status Labels**:
-- 🟢 `in-progress`: Actively being developed
-- 🟡 `review`: Awaiting PR review
-- 🔵 `testing`: In QA phase
-- 🟣 `documented`: Code done, docs in progress
-- ✅ `done`: Shipped in release
+Transparency as default: [Projects Board](https://github.com/PaulTiffany/compitum/projects) maps the motion.  
+**Active Boards**:  
+- **v0.1.1 Pedagogy Pack** (Now: Cards fly)  
+- **v0.1.2 Enterprise Hardening** (Next: Shields forge)  
+- **v0.2.0 Multi-Domain** (Soon: Arcs extend)  
+- **Research Backlog** (Ever: Sparks simmer)  
+**Label Legends**:  
+- 🟢 `in-progress`: Hands on deck  
+- 🟡 `review`: Eyes on entry  
+- 🔵 `testing`: Trials in trace  
+- 🟣 `documented`: Words weave code  
+- ✅ `done`: Milestone minted
 ---
 ## ⚠️ Gotchas & Risk Management
 <details>
 <summary><strong>🚧 Common Roadmap Pitfalls</strong></summary>
 | Issue | Symptom | Mitigation | Status Check |
 |-------|---------|------------|--------------|
-| **Scope Creep** | Milestones balloon beyond estimates | Gate by eval criteria (e.g., >95% signal coverage) | Weekly GitHub Projects review |
-| **Timeline Drift** | Release slips multiple cycles | Shadow-price priorities: What's blocking? | Bi-weekly maintainer sync |
-| **Eval Gaps** | Features shipped without validation | Seed micro-league benchmarks early | Pre-release checklist |
-| **Philosophy Drift** | Features feel un-Compitum-like | RFC process enforces alignment check | Community review period |
-| **Community Disconnect** | Few external contributions | Office hours, pair programming sessions | Monthly contributor survey |
+| **Scope Creep** | Sprints swell past bounds | Eval gates (signal cov >95%) | Weekly board sweeps |
+| **Timeline Drift** | Cycles cascade delays | Shadow-price blockers | Bi-weekly maintainer musings |
+| **Eval Gaps** | Ships sans proofs | Micro-league seeds early | Pre-drop checklists |
+| **Philosophy Drift** | Feels off-axis | RFC alignments enforced | Review rounds communal |
+| **Community Disconnect** | Echoes fade quiet | Office hours, pair traces | Monthly vibe polls |
 </details>
 ### Adaptive Planning
-**We embrace uncertainty**:
-- Timelines are **estimates**, not commitments
-- Features can **shift versions** based on dependencies
-- Community needs can **bump priorities**
-**Transparency Promise**: If a milestone shifts, we'll:
-1. Announce in Discussions within 1 week
-2. Explain root cause (tech debt? dependency? scope change?)
-3. Propose revised approach or descope options
-4. Seek community input on trade-offs
+**Uncertainty as Ally**: Estimates, not edicts—features flux on feedback, needs nudge norms.  
+**Shift Oath**: Spot a slide? Discussions drop details (why, what next, your say) within a week. Trade-offs? We trace them together.
 ---
 ## 🌟 Vision: The Compitum Ecosystem
 ### Where We're Heading
@@ -455,110 +409,87 @@ mindmap
       API SDKs
 ```
 ### Success Looks Like...
-**For Educators** 🎓:
-- Compitum in classrooms worldwide
-- Curriculum units built on geometric routing
-- Student portfolios as learning artifacts
-**For Enterprise** 🏢:
-- Deployed in Fortune 500 companies
-- SOC 2 Type II certified
-- 99.9% uptime SLA met
-**For Research** 🔬:
-- Peer-reviewed publications
-- Formal proofs of core invariants
-- Widely cited in ML literature
-**For Community** 🌐:
-- Thriving contributor base
-- Domain-specific extensions
-- Active user forums and meetups
+**Educators** 🎓: Compitum in curricula coasts, geo-routes as lesson lore, portfolios as pride.  
+**Enterprise** 🏢: Fortune fleets deploy, SOC seals shine, SLAs as stone.  
+**Research** 🔬: Papers peer-praised, proofs paradigm-pivoting, cites cascade.  
+**Community** 🌐: Contributors crest, extensions entwine, forums flicker alive.
 ---
 ## 🚀 Get Involved: Your Role in the Roadmap
 ### I'm an Educator 🎓
-**Contribute**:
-- Share classroom use cases (label: `pedagogy-use-case`)
-- Test beta releases
-- Submit reflection prompt templates
-- Pilot batch processing tools
-**Get Support**:
-- Monthly "Office Hours" discussions in GitHub Discussions
-- Example lesson plans in wiki
+**Spark It**:  
+- Case drops ("pedagogy-use-case")  
+- Beta bashes  
+- Prompt palettes  
+- Batch betas  
+**Fuel Up**: Discussions for hours, wiki for plans.
+
 ### I'm a Developer 💻
-**Contribute**:
-- Implement plotting themes (label: `viz-enhancement`)
-- Build CLI plugins (label: `cli-tool`)
-- Write domain adapters (label: `domain-extension`)
-- Performance optimizations (label: `perf`)
-**Get Support**:
-- [Developer Docs](https://github.com/PaulTiffany/compitum/tree/main/docs)
-- API reference
-- Contributing guide
+**Forge It**:  
+- Viz vibes ("viz-enhancement")  
+- CLI crafts ("cli-tool")  
+- Domain drafts ("domain-extension")  
+- Perf polishes ("perf")  
+**Gear Up**: Docs dive, API atlas, contrib compass.
+
 ### I'm a Researcher 🔬
-**Contribute**:
-- Validate mathematical claims (label: `theory-validation`)
-- Propose benchmark datasets (label: `benchmark`)
-- Submit formal proofs (label: `verification`)
-- Comparative studies (label: `research`)
-**Get Support**:
-- Research discussions in GitHub Discussions
-- Preprint repository access
-- Co-authorship opportunities
+**Probe It**:  
+- Theory trials ("theory-validation")  
+- Bench blueprints ("benchmark")  
+- Proof parcels ("verification")  
+- Study scopes ("research")  
+**Ignite**: Discussions deep-dive, preprints pooled, co-crafts open.
+
 ### I'm an Enterprise Evaluator 🏢
-**Contribute**:
-- Security feedback (label: `security-feedback`)
-- Compliance requirements (label: `compliance`)
-- Deployment patterns (label: `devops`)
-- Feature requests (label: `enterprise`)
-**Get Support**:
-- Reference architectures in Discussions
-- Dedicated Discussions category
+**Shield It**:  
+- Sec scans ("security-feedback")  
+- Comp checks ("compliance")  
+- Deploy designs ("devops")  
+- Feat flags ("enterprise")  
+**Armor Up**: Arches in Discussions, cats curated.
 ---
 ## 📚 Roadmap Resources
 ### Key Documents
-- **[[Philosophy]]**: Understand the "why" behind every decision
-- **[[Cookbook]]**: See how features fit into workflows
-- **[[Contributing]]**: Step-by-step PR guide
-- **[[Release-Process]]**: How versions are shipped
+- **[[Philosophy]]**: The "why" that warps worlds  
+- **[[Cookbook]]**: Recipes routing real runs  
+- **[[Contributing]]**: PR paths paved plain  
+- **[[Release-Process]]**: Drops decoded  
 ### External Links
-- **GitHub Projects**: [compitum/projects](https://github.com/PaulTiffany/compitum/projects)
-- **Discussion Board**: [compitum/discussions](https://github.com/PaulTiffany/compitum/discussions)
+- **GitHub Projects**: [compitum/projects](https://github.com/PaulTiffany/compitum/projects)  
+- **Discussion Board**: [compitum/discussions](https://github.com/PaulTiffany/compitum/discussions)  
 ---
 ## 🎨 ASCII Art: The Roadmap Journey
 ```
     ╔═══════════════════════════════════════════════════════╗
-    ║ ║
-    ║ T H E C O M P I T U M T R A J E C T O R Y ║
-    ║ ║
-    ║ v0.1.0 ─────────→ v0.1.1 ──────────→ v0.1.2 ║
-    ║ Research Pedagogy Enterprise ║
-    ║ Foundation Adoption Trust ║
-    ║ │ │ │ ║
-    ║ ↓ ↓ ↓ ║
-    ║ Prove Math Empower Teachers Scale Systems ║
-    ║ ║
-    ║ v0.2.0+ ──────────→ v0.3.0+ ──────────→ ∞ ║
-    ║ Multi-Domain Formal Verify Ecosystem ║
-    ║ Generalize Guarantee Flourish ║
-    ║ ║
-    ║ Each phase: Lyapunov-stable (ΔE ≤ 0) ║
-    ║ Every release: Community-shaped ║
-    ║ All progress: Geometrically principled ║
-    ║ ║
-    ║ "Bounded evolution, unbounded impact" ║
-    ║ ║
+    ║                                                       ║
+    ║     T H E   C O M P I T U M   T R A J E C T O R Y     ║
+    ║                                                       ║
+    ║  v0.1.0 ────────→ v0.1.1 ────────→ v0.1.2             ║
+    ║ Research    Pedagogy      Enterprise                   ║
+    ║ Foundation  Empowerment   Fortification                ║
+    ║  │            │             │                          ║
+    ║  ↓            ↓             ↓                          ║
+    ║ Prove    Teach     Secure                           ║
+    ║  ║                                                       ║
+    ║  v0.2.0+ ──────────→ v0.3.0+ ──────────→ ∞              ║
+    ║ Multi-Domain     Emergence     Ecosystem                ║
+    ║ Generalize       Guarantee     Flourish                 ║
+    ║                                                       ║
+    ║ Each arc: Lyapunov-locked (ΔE ≤ 0)                     ║
+    ║ Every bend: Community-carved                           ║
+    ║ All ascent: Geometrically true                         ║
+    ║                                                       ║
+    ║ "Bounded evolution, unbounded emergence"               ║
+    ║                                                       ║
     ╚═══════════════════════════════════════════════════════╝
 ```
 ---
 ## 💡 Final Thought: Roadmaps as Living Documents
-This roadmap isn't set in stone—it's a **bounded trajectory** through design space. Like our geometric routing, it:
-- **Respects constraints** (maintainer bandwidth, user needs, mathematical rigor)
-- **Preserves entropy** (diverse contributions, unexpected innovations)
-- **Descends energy** (each release improves on the last)
-- **Admits boundaries** (what we don't know, what needs research)
-**You shape this path**. Every issue, PR, discussion, and deployment informs where we go next.
-**Join us in building bounded intelligence, one geometric step at a time.** 🚀
+Not marble, but manifold: This chart curves with contributions, constraints as curves, entropy as invitation. We descend together—energy ebbs, insights ignite.  
+**Your vector?** Issue it, PR it, discuss it. Bounded steps, emergent bounds.  
+**Build with us: One reflection at a time.** 🚀
 ---
-**Navigation**: [[Home]] · [[Philosophy]] · [[Quickstart]] · [[Cookbook]] · [[Contributing]]
-**Community**: [GitHub](https://github.com/PaulTiffany/compitum) · [Discussions](https://github.com/PaulTiffany/compitum/discussions)
-*Last updated: Rolling · Compitum Project · Vers. Roadmap 2.0 · Living Document*
----
-*Every contribution, no matter how small, shapes the geometric trajectory of bounded intelligence.*
+**Navigation**: [[Home]] · [[Philosophy]] · [[Quickstart]] · [[Cookbook]] · [[Contributing]]  
+**Community**: [GitHub](https://github.com/PaulTiffany/compitum) · [Discussions](https://github.com/PaulTiffany/compitum/discussions)  
+*Last updated: November 05, 2025 · Compitum Project · Vers. Roadmap 2.1 · Living Arc*  
+---  
+*Every trace, every tweak, traces the trajectory of bounded minds unbound.*

@@ -78,7 +78,7 @@
 ## 🎛️ Core Principles Layer: The Manifold Mirror
 This wiki pulses like Compitum itself: A network of bounded nodes (pages) woven by observer links (cross-refs), each unveiling the system's sinews—SPD metrics bending embedding arcs, linear constraints \( A x \leq b \) etching feasible frontiers, process signals (drift pulses, shadow whispers) fueling instantaneous descent. No vaporware vibes; every claim cashes out in code—`router.route()` spits certs with Lyapunov-locked traces, composable as sonnets.
 
-- **Wiki Warp**: Bootstrap at [[Getting-Started]] for ignition; spiral to [[Usage-Guide]] for rhythms, [[Configuration]] for reins. Plumb depths via [[Philosophy]] (RL's quiet fire) and [[Design-Notes]] (Riemannian revelations).
+- **Wiki Warp**: Bootstrap at [Getting-Started] for ignition; spiral to [[Usage-Guide]] for rhythms, [[Configuration]] for reins. Plumb depths via [[Philosophy]] (RL's quiet fire) and [[Design-Notes]] (Riemannian revelations).
 - **Compitum Core**: Query router in quadratic realms: Prompts embed to \( \mathbb{R}^D \), models sieve through \( A x \leq b \) (cost veils, latency leashes), selections quench free energy \( E = \alpha q - \sum \beta c \) with mechanistic murmurs—no judges, just evidence etched (coherence constellations, boundary beacons).
 - **Living Lattice**: Markdown-forged, GitHub-galvanized; PRs polish like gradient graces—low-rank for lightning scans, full SPD for starlit dives.
 

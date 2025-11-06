@@ -18,7 +18,72 @@
 
 > | \*\*Live Resources\*\* | Docs: \[https://paultiffany.github.io/compitum/](https://paultiffany.github.io/compitum/); Repo: \[https://github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum). |  
 
-
+<!-- Hero: Tess Loop – Bounded Emergence in Motion -->
+<div class="hero-tess" style="
+  position: relative; 
+  width: 100%; 
+  height: 60vh; 
+  overflow: hidden; 
+  border-radius: 12px; 
+  margin: 2rem 0;
+  box-shadow: 0 8px 32px rgba(27, 94, 32, 0.2); /* Subtle green glow */
+">
+  <video 
+    autoplay 
+    muted 
+    loop 
+    playsinline 
+    style="
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      filter: saturate(1.1) contrast(1.05); /* Manifold mood */
+    "
+    poster="./assets/tess-poster.jpg"  <!-- Optional: Static frame for fast load -->
+  >
+    <source src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4" type="video/mp4">
+    <!-- Fallback: Graceful degrade -->
+    <a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4" style="display:block; text-align:center; padding:2rem;">
+      Tess Loop: Geometric Grace in Motion – <em>Download to Dive</em>
+    </a>
+  </video>
+  
+  <!-- Overlay: Call to the Curve -->
+  <div class="hero-overlay" style="
+    position: absolute; 
+    top: 0; left: 0; right: 0; bottom: 0; 
+    background: linear-gradient(135deg, rgba(232, 245, 233, 0.8), rgba(255, 243, 224, 0.6)); /* Ethereal wash */
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-align: center; 
+    color: #1b5e20; 
+    padding: 2rem;
+  ">
+    <h1 style="font-size: 3rem; margin: 0; font-weight: 300; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      Compitum: Routes in Curved Insight
+    </h1>
+    <p style="font-size: 1.2rem; margin: 1rem 0; max-width: 600px; line-height: 1.5;">
+      Geometric guards, mechanistic murmurs—unleash bounded emergence, one facet at a time.
+    </p>
+    <a href="[[Getting-Started]]" 
+       style="
+         background: #1b5e20; 
+         color: white; 
+         padding: 1rem 2rem; 
+         border-radius: 50px; 
+         text-decoration: none; 
+         font-weight: 500; 
+         transition: transform 0.2s ease; 
+       "
+       onmouseover="this.style.transform='scale(1.05)'"
+       onmouseout="this.style.transform='scale(1)'"
+    >
+      Ignite Your First Route → 
+    </a>
+  </div>
+</div>
 
 \## Core Principles Layer (Technical Backbone)
 

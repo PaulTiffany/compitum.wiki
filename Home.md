@@ -27,7 +27,7 @@
     <p style="font-size: 1.2rem; margin: 1rem 0; max-width: 600px; line-height: 1.5;">
       Geometric guards, mechanistic murmurs—unleash bounded emergence, one facet at a time.
     </p>
-    <a href="[[Getting-Started]]" 
+    <a href="[Getting-Started]" 
        style="
          background: #1b5e20; 
          color: white; 
@@ -49,7 +49,7 @@
 ## 🎛️ Core Principles Layer: The Manifold Mirror
 This wiki pulses like Compitum itself: A network of bounded nodes (pages) woven by observer links (cross-refs), each unveiling the system's sinews—SPD metrics bending embedding arcs, linear constraints \( A x \leq b \) etching feasible frontiers, process signals (drift pulses, shadow whispers) fueling instantaneous descent. No vaporware vibes; every claim cashes out in code—`router.route()` spits certs with Lyapunov-locked traces, composable as sonnets.
 
-- **Wiki Warp**: Bootstrap at [Getting-Started] for ignition; spiral to [[Usage-Guide]] for rhythms, [[Configuration]] for reins. Plumb depths via [[Philosophy]] (RL's quiet fire) and [[Design-Notes]] (Riemannian revelations).
+- **Wiki Warp**: Bootstrap at [Getting-Started] for ignition; spiral to [Usage-Guide] for rhythms, [Configuration] for reins. Plumb depths via [Philosophy] (RL's quiet fire) and [Design-Notes] (Riemannian revelations).
 - **Compitum Core**: Query router in quadratic realms: Prompts embed to \( \mathbb{R}^D \), models sieve through \( A x \leq b \) (cost veils, latency leashes), selections quench free energy \( E = \alpha q - \sum \beta c \) with mechanistic murmurs—no judges, just evidence etched (coherence constellations, boundary beacons).
 - **Living Lattice**: Markdown-forged, GitHub-galvanized; PRs polish like gradient graces—low-rank for lightning scans, full SPD for starlit dives.
 
@@ -57,19 +57,19 @@ This wiki pulses like Compitum itself: A network of bounded nodes (pages) woven 
 
 ```mermaid
 graph TD
-    GS[[Getting-Started]] --> UG[[Usage-Guide]]
-    UG --> CONF[[Configuration]]
-    CONF --> API[[API-Reference]]
-    GS --> PHIL[[Philosophy]]
-    PHIL --> DN[[Design-Notes]]
-    DN --> VER[[Verification]]
-    UG --> COOK[[Cookbook]]
-    COOK --> TROU[[Troubleshooting]]
-    CONF --> OF[[Output-Format]]
-    OF --> GLOSS[[Glossary]]
-    API --> INTG[[Integration-Guide]]
-    VER --> ROAD[[Roadmap]]
-    PHIL --> ACC[[Accessibility]]
+    GS[Getting-Started] --> UG[Usage-Guide]
+    UG --> CONF[Configuration]
+    CONF --> API[API-Reference]
+    GS --> PHIL[Philosophy]
+    PHIL --> DN[Design-Notes]
+    DN --> VER[Verification]
+    UG --> COOK[Cookbook]
+    COOK --> TROU[Troubleshooting]
+    CONF --> OF[Output-Format]
+    OF --> GLOSS[Glossary]
+    API --> INTG[Integration-Guide]
+    VER --> ROAD[Roadmap]
+    PHIL --> ACC[Accessibility]
     subgraph "Onboard Orbit"
         GS
         UG
@@ -114,16 +114,16 @@ A route's JSON cert? The system's haiku—compact cosmos:
 }
 ```
 
-*Pro Tip:* `grep -r "certificate" .` in repo? Unearths 20+ threads—e.g., [[Output-Format]] schemas, ripe for remix.
+*Pro Tip:* `grep -r "certificate" .` in repo? Unearths 20+ threads—e.g., [Output-Format] schemas, ripe for remix.
 </details>
 
 ---
 ## 👥 Approachable Layer: Sparks for the Classroom Cartographer
-Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—zero bloat, all blueprints. Recipes in [[Cookbook]]? Your lab stations. "Why this setup?" in [[Philosophy]]? The fireside chat on flow. Educators: It's your facilitation forge—route prompts to unearth themes, signals as living rubrics (drift dips = discovery dawns). Echoes OSRS wiki's charm: Gear glyphs for glances (infoboxes), lore lairs for lore (expands).
+Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—zero bloat, all blueprints. Recipes in [Cookbook]? Your lab stations. "Why this setup?" in [Philosophy]? The fireside chat on flow. Educators: It's your facilitation forge—route prompts to unearth themes, signals as living rubrics (drift dips = discovery dawns). Echoes OSRS wiki's charm: Gear glyphs for glances (infoboxes), lore lairs for lore (expands).
 
-- **Classroom Constellation**: Dispatch [[Getting-Started]] as warm-up—students route riddles, dissect shadows: "Ease the budget bound for bolder brains?"
+- **Classroom Constellation**: Dispatch [Getting-Started] as warm-up—students route riddles, dissect shadows: "Ease the budget bound for bolder brains?"
 - **Analogy Aurora**: TOC as skill constellation: Core crafts unlock advanced auras—forge your flow, one facet at a time.
-- **Hurdle Halo**: Link labyrinth? Anchor at [[Glossary]]—your lexicon lantern, illuminating "SPD" to "signal symphony."
+- **Hurdle Halo**: Link labyrinth? Anchor at [Glossary]—your lexicon lantern, illuminating "SPD" to "signal symphony."
 
 *Educator Ember:* Batch a cohort's curios—portfolios bloom with bespoke drifts. From abstract arcs to animated assemblies.
 
@@ -131,22 +131,22 @@ Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—z
 ## 📋 Quick-Reference Toolkit: Constellation Compass
 | Category | Pages | Focus | Jump If... |
 |----------|--------|-------|------------|
-| **Onboarding** | [[Getting-Started]], [[Usage-Guide]] | Ignite installs, CLI cantrips, cert conjurings. | "Spark my first route?" |
-| **Tuning** | [[Configuration]], [[Output-Format]], [[Trace-Glossary]] | YAML yokes, JSON jewels, signal lexicons. | "Reign in the reins?" |
-| **Practical** | [[Cookbook]], [[Integration-Guide]], [[Troubleshooting]] | Recipe runes, bench bindings, snag sorcery. | "Remix or rescue?" |
-| **Core** | [[API-Reference]], [[Verification]] | Module mysteries, invariant incantations. | "Extend the ether?" |
-| **Deeper** | [[Philosophy]], [[Design-Notes]], [[Accessibility]] | Ethereal ethos, rationale runes, inclusive incantations. | "Unveil the veil?" |
-| **Meta** | [[Roadmap]], [[Release-Process]], [[FAQ]], [[Glossary]] | Horizon hexes, deploy dances, query quells, term tomes. | "Horizons or hints?" |
+| **Onboarding** | [Getting-Started], [Usage-Guide] | Ignite installs, CLI cantrips, cert conjurings. | "Spark my first route?" |
+| **Tuning** | [Configuration], [Output-Format], [Trace-Glossary] | YAML yokes, JSON jewels, signal lexicons. | "Reign in the reins?" |
+| **Practical** | [Cookbook], [Integration-Guide], [Troubleshooting] | Recipe runes, bench bindings, snag sorcery. | "Remix or rescue?" |
+| **Core** | [API-Reference], [Verification] | Module mysteries, invariant incantations. | "Extend the ether?" |
+| **Deeper** | [Philosophy], [Design-Notes], [Accessibility] | Ethereal ethos, rationale runes, inclusive incantations. | "Unveil the veil?" |
+| **Meta** | [Roadmap], [Release-Process], [FAQ], [Glossary] | Horizon hexes, deploy dances, query quells, term tomes. | "Horizons or hints?" |
 
 <details>
 <summary>⚠️ Nav Nebula: Snags & Stars (Unveil for Wayward Wanderers)</summary>
 
 | Snag | Symptom | Starshot | Metaphor |
 |------|---------|----------|----------|
-| **Link Eclipse** | 404 fog on [[Page]]. | Repo TOC trawl; "filename.md" hunt. | Faded flare—refocus the field. |
+| **Link Eclipse** | 404 fog on [Page]. | Repo TOC trawl; "filename.md" hunt. | Faded flare—refocus the field. |
 | **Tab Tempest** | Browser barrage. | Orbit order: Start → Usage → Config cadence. | Feast frenzy—savor one course. |
-| **Term Twilight** | "Shadow?" Shrouded. | [[Glossary]] glow-up—Ctrl+F clarity. | Lexicon lost—lamp the ledger. |
-| **Version Vortex** | v1.0 drift. | Tag tether; [[Roadmap]] radar. | Trail twist—scry the signs. |
+| **Term Twilight** | "Shadow?" Shrouded. | [Glossary] glow-up—Ctrl+F clarity. | Lexicon lost—lamp the ledger. |
+| **Version Vortex** | v1.0 drift. | Tag tether; [Roadmap] radar. | Trail twist—scry the signs. |
 
 *Nav Nectar:* Seed searches with "site:github.com/PaulTiffany/compitum [term]"—wiki whispers widen.
 </details>

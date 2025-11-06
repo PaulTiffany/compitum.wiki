@@ -4,7 +4,7 @@
 > |--------|---------|
 > | **Target User** | Educators igniting classroom curiosities, developers forging custom flows, explorers charting geometric wilds—no gatekeeping, just gears. |
 > | **Core Goal** | Your compass in curved space: Frictionless jumps to bootstrap, tweak, and unpack Compitum's emergent magic. |
-> | **Time to First Nav** | 2 mins: Eye the TOC, leap to [Getting-Started] for a spark—cert in hand. |
+> | **Time to First Nav** | 2 mins: Eye the TOC, leap to [[Getting-Started]] for a spark—cert in hand. |
 > | **Key Analogy** | An OSRS world map reborn: Quest pins (recipes), lore scrolls (philosophy), gear grids (configs)—utility etched in every edge. |
 > | **Live Resources** | Docs: [paultiffany.github.io/compitum](https://paultiffany.github.io/compitum/); Repo: [github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum). |
   

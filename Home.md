@@ -131,22 +131,22 @@ Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—z
 ## 📋 Quick-Reference Toolkit: Constellation Compass
 | Category | Pages | Focus | Jump If... |
 |----------|--------|-------|------------|
-| **Onboarding** | [Getting-Started], [Usage-Guide] | Ignite installs, CLI cantrips, cert conjurings. | "Spark my first route?" |
-| **Tuning** | [Configuration], [Output-Format], [Trace-Glossary] | YAML yokes, JSON jewels, signal lexicons. | "Reign in the reins?" |
-| **Practical** | [Cookbook], [Integration-Guide], [Troubleshooting] | Recipe runes, bench bindings, snag sorcery. | "Remix or rescue?" |
-| **Core** | [API-Reference], [Verification] | Module mysteries, invariant incantations. | "Extend the ether?" |
-| **Deeper** | [Philosophy], [Design-Notes], [Accessibility] | Ethereal ethos, rationale runes, inclusive incantations. | "Unveil the veil?" |
-| **Meta** | [Roadmap], [Release-Process], [FAQ], [Glossary] | Horizon hexes, deploy dances, query quells, term tomes. | "Horizons or hints?" |
+| **Onboarding** | [[Getting-Started]], [[Usage-Guide]] | Ignite installs, CLI cantrips, cert conjurings. | "Spark my first route?" |
+| **Tuning** | [[Configuration]], [[Output-Format]], [[Trace-Glossary]] | YAML yokes, JSON jewels, signal lexicons. | "Reign in the reins?" |
+| **Practical** | [[Cookbook]], [[Integration-Guide]], [[Troubleshooting]] | Recipe runes, bench bindings, snag sorcery. | "Remix or rescue?" |
+| **Core** | [[API-Reference]], [[Verification]] | Module mysteries, invariant incantations. | "Extend the ether?" |
+| **Deeper** | [[Philosophy]], [[Design-Notes]], [[Accessibility]] | Ethereal ethos, rationale runes, inclusive incantations. | "Unveil the veil?" |
+| **Meta** | [[Roadmap]], [[Release-Process]], [[FAQ]], [[Glossary]] | Horizon hexes, deploy dances, query quells, term tomes. | "Horizons or hints?" |
 
 <details>
 <summary>⚠️ Nav Nebula: Snags & Stars (Unveil for Wayward Wanderers)</summary>
 
 | Snag | Symptom | Starshot | Metaphor |
 |------|---------|----------|----------|
-| **Link Eclipse** | 404 fog on [Page]. | Repo TOC trawl; "filename.md" hunt. | Faded flare—refocus the field. |
+| **Link Eclipse** | 404 fog on [[Page]]. | Repo TOC trawl; "filename.md" hunt. | Faded flare—refocus the field. |
 | **Tab Tempest** | Browser barrage. | Orbit order: Start → Usage → Config cadence. | Feast frenzy—savor one course. |
-| **Term Twilight** | "Shadow?" Shrouded. | [Glossary] glow-up—Ctrl+F clarity. | Lexicon lost—lamp the ledger. |
-| **Version Vortex** | v1.0 drift. | Tag tether; [Roadmap] radar. | Trail twist—scry the signs. |
+| **Term Twilight** | "Shadow?" Shrouded. | [[Glossary]] glow-up—Ctrl+F clarity. | Lexicon lost—lamp the ledger. |
+| **Version Vortex** | v1.0 drift. | Tag tether; [[Roadmap]] radar. | Trail twist—scry the signs. |
 
 *Nav Nectar:* Seed searches with "site:github.com/PaulTiffany/compitum [term]"—wiki whispers widen.
 </details>
@@ -159,11 +159,11 @@ Compitum: Query alchemist in quadratic quests—prompts alight in SPD-sculpted m
 
 ---
 ## 🚀 Next Steps: Orbit Your Odyssey
-- **Ignite Instant**: Trail [Getting-Started]—whisper a quadratic whisper, cradle the cert's cadence.
-- **Node Nomad**: Venture [Philosophy] for foundational fire, or [Cookbook] for culinary conjurings.
+- **Ignite Instant**: Trail [[Getting-Started]]—whisper a quadratic whisper, cradle the cert's cadence.
+- **Node Nomad**: Venture [[Philosophy]] for foundational fire, or [[Cookbook]] for culinary conjurings.
 - **Forge Forward**: Stub spied? Fork the flame—PR with "wiki-enhance," co-craft the cosmos.
 
-**Cosmic Companions**: TOC tapestry above; [FAQ] for fleeting flares; repo/docs for forge-fresh forges.
+**Cosmic Companions**: TOC tapestry above; [[FAQ]] for fleeting flares; repo/docs for forge-fresh forges.
 
 *Last Lit: November 05, 2025 · Compitum v1.0+ · Eternal Ember*  
 ---  

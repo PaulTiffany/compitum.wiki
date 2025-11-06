@@ -365,7 +365,7 @@ mindmap
 
 - **📖 Full Documentation**: [https://paultiffany.github.io/compitum/](https://paultiffany.github.io/compitum/)
 - **💻 Repository**: [https://github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum)
-- **🔍 CLI Deep-Dive**: [[CLI-Reference]]
+- **🔍 CLI Deep-Dive**: [[API-Reference]]
 - **⚙️ Post-Install Configuration**: [[Configuration]]  
 - **📖 Term Definitions**: [[Glossary]] for "certificate" and more
 

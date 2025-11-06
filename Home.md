@@ -27,7 +27,7 @@
     <p style="font-size: 1.2rem; margin: 1rem 0; max-width: 600px; line-height: 1.5;">
       Geometric guards, mechanistic murmurs—unleash bounded emergence, one facet at a time.
     </p>
-    <a href="[Getting-Started]" 
+    <a href="https://github.com/PaulTiffany/compitum/wiki/Getting-Started" 
        style="
          background: #1b5e20; 
          color: white; 

@@ -718,7 +718,7 @@ This roadmap isn't set in stone—it's a **bounded trajectory** through design s
 
 ---
 
-**Navigation**: [[Home]] · [[Philosophy]] · [[Quickstart]] · [[Cookbook]] · [[Contributing]]
+**Navigation**: [[Home]] · [[Philosophy]] · [[Getting-Started]] · [[Cookbook]] · [[Contributing]]
 
 **Community**: [GitHub](https://github.com/PaulTiffany/compitum) · [Discussions](https://github.com/PaulTiffany/compitum/discussions)
 

@@ -164,7 +164,7 @@ Use this wiki's style: patient explanations, Mermaid for flows, Quick-Scan Infob
 
 ## 6) How to Submit
 
-- **Issues**: Use the [tracker](https://github.com/PaulTiffey/compitum/issues). Template: Describe the signal drift or constraint gap; include a prompt example and certificate JSON.
+- **Issues**: Use the [tracker](https://github.com/PaulTiffany/compitum/issues/new/choose). Template: Describe the signal drift or constraint gap; include a prompt example and certificate JSON.
 - **Pull Requests**: Link to an issue if possible. Title: "Add [feature]: [brief why]". Body: Changes, tests passed, shadow price impacts (if any).
 - **Wiki Edits**: Click "Edit" on any page; preview Mermaid rendering.
 

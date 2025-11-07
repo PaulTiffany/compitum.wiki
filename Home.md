@@ -14,7 +14,7 @@
 
 <hr>
 
-## 1) What Compitum Is
+# 1) What Compitum Is
 
 Compitum is a **bounded model router**.  
 It chooses a model for a prompt by solving a small, constrained problem with **local signals** instead of judge-dependent rewards.
@@ -27,7 +27,7 @@ This wiki teaches the ideas and how to use them, one page at a time.
 
 <hr>
 
-## 2) Five-Minute Quickstart
+# 2) Five-Minute Quickstart
 
 ### Code (minimal example)
 

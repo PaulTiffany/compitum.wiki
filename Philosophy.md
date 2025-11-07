@@ -577,54 +577,32 @@ Echoing Montessori's "control of error" (1912: Intrinsic feedback via task desig
 
 ```mermaid
 graph TB
-    subgraph Input["Input Layer"]
-        P[Prompt/Query]
-        E[Embedding Space<br/>SPD Metric M]
-    end
-    subgraph Observers["Bounded Observers"]
-        EO[Energy Observer<br/>Delta E <= 0]
-        CO[Constraint Observer<br/>A x <= b, slacks s_i]
-        UO[Utility Observer<br/>coherence, entropy]
-    end
-    subgraph Signals["Mechanistic Signals"]
-        D[Drift Signal<br/>r_t = -Delta E]
-        S["Shadow Prices<br/>lambda_i > 0.1 -> relax"]
-        C["Coherence Score<br/>log p(x|evidence)"]
-        B[Boundary Flags<br/>gap < 0.05]
-    end
-    subgraph Decision["Selection Engine"]
-        QP[Quadratic Program<br/>trust radius r_t]
-        SM["Softmax Router<br/>tau > 0.5 entropy"]
-        SE["Model Selection<br/>pi(model|signals)"]
-    end
-    subgraph Output["Output Layer"]
-        R[Response]
-        CT[Certificate Trace<br/>auditable proof]
-        F[Feedback Loop]
-    end
-    P --> E
-    E --> EO
-    E --> CO
-    E --> UO
-    EO --> D
-    CO --> S
-    CO --> B
-    UO --> C
-    D --> QP
-    S --> QP
-    C --> SM
-    B --> SM
-    QP --> SE
-    SM --> SE
-    SE --> R
-    SE --> CT
-    CT --> F
-    F -.->|"instantaneous<br/>update"| E
-    style Input fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style Observers fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style Signals fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Decision fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style Output fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+  subgraph Posterior["Belief State"]
+    Mean["Mean: μₜ<br>best estimate"]
+    Cov["Covariance: Σₜ<br>uncertainty"]
+  end
+
+  subgraph Sample["Thompson Sample"]
+    Draw["Sample θ̃ ~ N(μₜ, Σₜ)"]
+    Eval["Evaluate all models<br>under θ̃"]
+    Pick["Pick argmax"]
+  end
+
+  subgraph Update["Bayesian Update"]
+    Obs["Observe utility rₜ"]
+    Post["Update posterior<br>μₜ₊₁, Σₜ₊₁"]
+    Shrink["Uncertainty ↓<br>Σₜ₊₁ ≺ Σₜ"]
+  end
+
+  Posterior --> Sample
+  Sample --> Eval
+  Eval --> Pick
+  Pick --> Update
+  Update --> Posterior
+
+  style Posterior fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+  style Sample fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+  style Update fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
 **Figure:** The instantaneous feedback loop. Each observer queries locally (no global oracle), emitting mechanistic signals that feed directly into selection—no waiting for end-game rewards.

@@ -588,14 +588,14 @@ graph TB
     end
     subgraph Signals["Mechanistic Signals"]
         D[Drift Signal<br/>r_t = -Delta E]
-        S[Shadow Prices<br/>lambda_i > 0.1 -> relax]
-        C[Coherence Score<br/>log p(x|evidence)]
+        S["Shadow Prices<br/>lambda_i > 0.1 -> relax"]
+        C["Coherence Score<br/>log p(x|evidence)"]
         B[Boundary Flags<br/>gap < 0.05]
     end
     subgraph Decision["Selection Engine"]
         QP[Quadratic Program<br/>trust radius r_t]
-        SM[Softmax Router<br/>tau > 0.5 entropy]
-        SE[Model Selection<br/>pi(model|signals)]
+        SM["Softmax Router<br/>tau > 0.5 entropy"]
+        SE["Model Selection<br/>pi(model|signals)"]
     end
     subgraph Output["Output Layer"]
         R[Response]
@@ -619,7 +619,7 @@ graph TB
     SE --> R
     SE --> CT
     CT --> F
-    F -.->|instantaneous<br/>update| E
+    F -.->|"instantaneous<br/>update"| E
     style Input fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
     style Observers fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
     style Signals fill:#fff3e0,stroke:#f57c00,stroke-width:2px

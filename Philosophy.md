@@ -15,7 +15,7 @@
 ## The Compitum Vision: Four Research Domains
 
 ```mermaid
-%%{init: {"theme":"base", "themeVariables": { "primaryColor":"#e3f2fd","primaryTextColor":"#01579b","primaryBorderColor":"#1976d2","lineColor":"#1976d2","secondaryColor":"#f3e5f5","tertiaryColor":"#e8f5e9","noteBkgColor":"#fff3e0","noteTextColor":"#e65100" }}}%%
+%%{init: {"theme":"base"}}%%
 graph TB
 subgraph Vision["THE COMPITUM VISION"]
 Central["<b>Bounded Intelligence</b><br/>Local Signals → Global Emergence<br/>No Judges, Just Geometry"]
@@ -53,15 +53,12 @@ Central --> statML
 csLG --> LG1
 csLG --> LG2
 csLG --> LG3
-
 csCL --> CL1
 csCL --> CL2
 csCL --> CL3
-
 csSY --> SY1
 csSY --> SY2
 csSY --> SY3
-
 statML --> ML1
 statML --> ML2
 statML --> ML3
@@ -420,27 +417,32 @@ Regret = O(√(T log T)) sublinear
 
 ```mermaid
 graph TB
-    subgraph Posterior["Belief State"]
-        Mean[Mean: mu_t<br/>best estimate]
-        Cov[Covariance: Sigma_t<br/>uncertainty]
-    end
-    subgraph Sample["Thompson Sample"]
-        Draw[Sample theta_tilde ~ N(mu_t, Sigma_t)]
-        Eval[Evaluate all models<br/>under theta_tilde]
-        Pick[Pick argmax]
-    end
-    subgraph Update["Bayesian Update"]
-        Obs[Observe utility r_t]
-        Post[Update posterior<br/>mu_{t+1}, Sigma_{t+1}]
-        Shrink[Uncertainty down<br/>Sigma_{t+1} prec Sigma_t]
-    end
-    Posterior --> Sample
-    Sample --> Pick
-    Pick --> Update
-    Update --> Posterior
-    style Posterior fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style Sample fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style Update fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+  subgraph Posterior["Belief State"]
+    Mean["Mean: μₜ<br/>best estimate"]
+    Cov["Covariance: Σₜ<br/>uncertainty"]
+  end
+
+  subgraph Sample["Thompson Sample"]
+    Draw["Sample θ̃ ∼ N(μₜ, Σₜ)"]
+    Eval["Evaluate all models<br/>under θ̃"]
+    Pick["Pick argmax"]
+  end
+
+  subgraph Update["Bayesian Update"]
+    Obs["Observe utility rₜ"]
+    Post["Update posterior<br/>μₜ₊₁, Σₜ₊₁"]
+    Shrink["Uncertainty ↓<br/>Σₜ₊₁ ≺ Σₜ"]
+  end
+
+  Posterior --> Sample
+  Sample --> Eval
+  Eval --> Pick
+  Pick --> Update
+  Update --> Posterior
+
+  style Posterior fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+  style Sample fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+  style Update fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
 ```
 
 **Novel Insight:** Thompson sampling respects manifold structure, not just Euclidean neighborhoods.

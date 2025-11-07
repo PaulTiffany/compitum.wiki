@@ -1,170 +1,215 @@
-# Home: Compitum Wiki Landing—Your Bounded Map to Routing Insights
-> **Quick-Scan Infobox**
-> | Aspect | Details |
-> |--------|---------|
-> | **Target User** | Educators igniting classroom curiosities, developers forging custom flows, explorers charting geometric wilds—no gatekeeping, just gears. |
-> | **Core Goal** | Your compass in curved space: Frictionless jumps to bootstrap, tweak, and unpack Compitum's emergent magic. |
-> | **Time to First Nav** | 2 mins: Eye the TOC, leap to [[Getting-Started]] for a spark—cert in hand. |
-> | **Key Analogy** | Control of Error: Methodologies (recipes), anecdotes (philosophy), rubrics (configs)—utility etched in every edge. |
-> | **Live Resources** | Docs: [paultiffany.github.io/compitum](https://paultiffany.github.io/compitum/); Repo: [github.com/PaulTiffany/compitum](https://github.com/PaulTiffany/compitum). |
-  
-  <!-- Overlay: Call to the Curve -->
-  <div class="hero-overlay" style="
-    position: absolute; 
-    top: 0; left: 0; right: 0; bottom: 0; 
-    background: linear-gradient(135deg, rgba(232, 245, 233, 0.8), rgba(255, 243, 224, 0.6)); /* Ethereal wash */
-    display: flex; 
-    flex-direction: column; 
-    justify-content: center; 
-    align-items: center; 
-    text-align: center; 
-    color: #1b5e20; 
-    padding: 2rem;
-  ">
-    <h1 style="font-size: 3rem; margin: 0; font-weight: 300; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
-      Compitum: Routes in Curved Insight
-    </h1>
-    <p style="font-size: 1.2rem; margin: 1rem 0; max-width: 600px; line-height: 1.5;">
-      Geometric guards, mechanistic murmurs—unleash bounded emergence, one facet at a time.
-    </p>
-    <a href="https://github.com/PaulTiffany/compitum/wiki/Getting-Started" 
-       style="
-         background: #1b5e20; 
-         color: white; 
-         padding: 1rem 2rem; 
-         border-radius: 50px; 
-         text-decoration: none; 
-         font-weight: 500; 
-         transition: transform 0.2s ease; 
-       "
-       onmouseover="this.style.transform='scale(1.05)'"
-       onmouseout="this.style.transform='scale(1)'"
-    >
-      Ignite Your First Route → 
-    </a>
-  </div>
-</div>
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Home · Compitum Wiki</h1>
+<h2>Quick-Scan Infobox</h2>
 
----
-## 🎛️ Core Principles Layer: The Manifold Mirror
-This wiki pulses like Compitum itself: A network of bounded nodes (pages) woven by observer links (cross-refs), each unveiling the system's sinews—SPD metrics bending embedding arcs, linear constraints \( A x \leq b \) etching feasible frontiers, process signals (drift pulses, shadow whispers) fueling instantaneous descent. No vaporware vibes; every claim cashes out in code—`router.route()` spits certs with Lyapunov-locked traces, composable as sonnets.
+Aspect | Details
+-- | --
+Target user | Educators designing principled activities; developers building stable, auditable routing systems
+Core goal | Explain what Compitum is, how it works, and where to start—without requiring RL background
+Time to first insight | 5 minutes: run the quickstart and read the certificate
+What you get | A router that makes verifiable choices using mechanistic signals (free energy, constraint slacks, coherence) and clear certificates
+Limitations | Early-stage research code; small set of observers out of the box; performance depends on your embedding/model pool
+Live resources | Docs site and repo links on the project README
 
-- **Wiki Warp**: Bootstrap at [[Getting-Started]] for ignition; spiral to [[Usage-Guide]] for rhythms, [[Configuration]] for reins. Plumb depths via [[Philosophy]] (RL's quiet fire) and [[Design-Notes]] (Riemannian revelations).
-- **Compitum Core**: Query router in quadratic realms: Prompts embed to \( \mathbb{R}^D \), models sieve through \( A x \leq b \) (cost veils, latency leashes), selections quench free energy \( E = \alpha q - \sum \beta c \) with mechanistic murmurs—no judges, just evidence etched (coherence constellations, boundary beacons).
-- **Living Lattice**: Markdown-forged, GitHub-galvanized; PRs polish like gradient graces—low-rank for lightning scans, full SPD for starlit dives.
 
-*Why this weave?* Bounded bites (infobox beacons, table trails) unlock unbounded burrows (collapsible caverns)—mirroring Compitum's gaze: Local precision, emergent panoramas, zero overload eclipses.
+<hr>
+<h2>1) What Compitum Is</h2>
+<p>Compitum is a <strong>bounded model router</strong>.<br>
+It chooses a model for a prompt by solving a small, constrained problem with <strong>local signals</strong> instead of judge-dependent rewards.</p>
+<ul>
+<li>
+<p><strong>Signals</strong> (measured every step): free energy change, constraint slacks, entropy, and a geometry-based coherence score.</p>
+</li>
+<li>
+<p><strong>Constraints</strong>: latency, cost, diversity, safety, or your domain rules, encoded as linear bounds.</p>
+</li>
+<li>
+<p><strong>Certificate</strong>: a machine-readable explanation of the decision (what was selected, <strong>why</strong>, and what would change if a constraint were relaxed—its <strong>shadow price</strong>).</p>
+</li>
+</ul>
+<p>This wiki teaches the ideas and how to use them, one page at a time.</p>
+<hr>
+<h2>2) Five-Minute Quickstart</h2>
+<h3>Code (minimal example)</h3>
+<pre><code class="language-python">from compitum import Router, Observers, Constraints, EmbeddingPool
 
-```mermaid
-graph TD
-    GS[[Getting-Started]] --> UG[[Usage-Guide]]
-    UG --> CONF[[Configuration]]
-    CONF --> API[[API-Reference]]
-    GS --> PHIL[[Philosophy]]
-    PHIL --> DN[[Design-Notes]]
-    DN --> VER[[Verification]]
-    UG --> COOK[[Cookbook]]
-    COOK --> TROU[[Troubleshooting]]
-    CONF --> OF[[Output-Format]]
-    OF --> GLOSS[[Glossary]]
-    API --> INTG[[Integration-Guide]]
-    VER --> ROAD[[Roadmap]]
-    PHIL --> ACC[[Accessibility]]
-    subgraph "Onboard Orbit"
-        GS
-        UG
-        CONF
-    end
-    subgraph "Practical Pulses"
-        COOK
-        TROU
-        INTG
-    end
-    subgraph "Deep Dives"
-        PHIL
-        DN
-        VER
-        ACC
-    end
-    subgraph "Meta Maps"
-        OF
-        GLOSS
-        ROAD
-    end
-    
-    style GS fill:#e8f5e9,stroke:#1b5e20
-    style PHIL fill:#fff3e0,stroke:#ef6c00
-    style COOK fill:#e1f5fe,stroke:#01579b
-```
+# 1) Pool and constraints
+pool = EmbeddingPool.from_defaults()              # small set of text models
+constraints = Constraints(
+    latency_s_max=2.0,
+    cost_usd_max=0.01,
+    diversity_k_min=2,
+)
 
-**Figure 1**: Wiki as Wayfinder Graph—Core orbits spawn practical pulses, deep dives, meta maps. Click a node? Your quest awaits.
+# 2) Observers (mechanistic signals)
+observers = Observers.default()                   # energy, coherence (KDE), boundary, entropy
 
-<details>
-<summary>🔍 Cert Snapshot: Wiki in Miniature (Unfurl for Code Cravers)</summary>
+# 3) Router
+router = Router(pool=pool, observers=observers, constraints=constraints)
 
-A route's JSON cert? The system's haiku—compact cosmos:
+# 4) Route a prompt
+prompt = "Summarize the key differences between mitosis and meiosis for grade 9."
+decision = router.route(prompt)
 
-```json
-{
-  "prompt": "Quadratic quest: Solve x² + 2x - 3 = 0",
-  "free_energy": -0.15,  // Quenched quest cost
-  "shadow_prices": [0.2], // Slack's secret value
-  "drift_signal": 0.03,   // Stability's soft sigh
-  "boundary": false       // Frontier? Not yet.
+# 5) Read the certificate
+print(decision.certificate.to_json(indent=2))
+</code></pre>
+<h3>Expected output (trimmed)</h3>
+<pre><code class="language-json">{
+  "selected_model": "model_B",
+  "utility": 7.9,
+  "signals": {
+    "free_energy": -0.18,
+    "coherence": -0.9,
+    "entropy": 1.7
+  },
+  "constraints": {
+    "latency_s": {"bound": 2.0, "actual": 1.6, "slack": 0.4},
+    "cost_usd": {"bound": 0.01, "actual": 0.008, "slack": 0.002},
+    "diversity_k": {"bound": 2, "actual": 2, "slack": 0}
+  },
+  "shadow_price": {
+    "cost_usd": 0.62
+  },
+  "boundary_flag": false
 }
-```
+</code></pre>
+<p><strong>How to read this:</strong> The choice met all constraints. The <strong>shadow price</strong> on cost is moderate, meaning loosening cost slightly might yield more utility.</p>
+<hr>
+<h2>3) The One-Page Picture</h2>
+<p><strong>Alt text:</strong> Flow from prompt to decision with observers supplying signals; constraints bound the optimization; certificate explains the outcome.</p>
+<pre><code class="language-mermaid">%% GitHub-safe; &lt;=15 nodes; palette applied in styles
+graph TB
+  A["Prompt"] --&gt; B["Embed prompt"]
+  B --&gt; C["Evaluate candidate models"]
+  C --&gt; D["Collect signals&lt;br/&gt;(free energy, coherence, entropy)"]
+  D --&gt; E["Check constraints&lt;br/&gt;(latency, cost, diversity)"]
+  E --&gt; F["Select model"]
+  F --&gt; G["Certificate&lt;br/&gt;(decision + shadow price)"]
 
-*Pro Tip:* `grep -r "certificate" .` in repo? Unearths 20+ threads—e.g., [[Output-Format]] schemas, ripe for remix.
-</details>
+  subgraph Obs["Observers (signals)"]
+    O1["Energy drift"]
+    O2["KDE coherence"]
+    O3["Entropy"]
+    O4["Boundary check"]
+  end
 
----
-## 👥 Approachable Layer: Sparks for the Classroom Cartographer
-Slip into Compitum like a fresh module drop: Wiki as your weathered syllabus—zero bloat, all blueprints. Recipes in [[Cookbook]]? Your lab stations. "Why this setup?" in [[Philosophy]]? The fireside chat on flow. Educators: It's your facilitation forge—route prompts to unearth themes, signals as living rubrics (drift dips = discovery dawns). 
+  D --- O1
+  D --- O2
+  D --- O3
+  D --- O4
 
-- **Classroom Constellation**: Dispatch [[Getting-Started]] as warm-up—students route riddles, dissect shadows: "Ease the budget bound for bolder brains?"
-- **Analogy Aurora**: TOC as skill constellation: Core crafts unlock advanced auras—forge your flow, one facet at a time.
-- **Hurdle Halo**: Link labyrinth? Anchor at [[Glossary]]—your lexicon lantern, illuminating "SPD" to "signal symphony."
+  style Obs fill:#fff3e0,stroke:#ef6c00,stroke-width:2px     %% Signals
+  style A fill:#e3f2fd,stroke:#1565c0                         %% Learning
+  style B fill:#e3f2fd,stroke:#1565c0
+  style C fill:#e3f2fd,stroke:#1565c0
+  style D fill:#fff3e0,stroke:#ef6c00
+  style E fill:#e8f5e9,stroke:#2e7d32                         %% Control
+  style F fill:#e8f5e9,stroke:#2e7d32
+  style G fill:#fce4ec,stroke:#c2185b                         %% Output
+</code></pre>
+<p><strong>Caption:</strong> Signals are local and mechanistic; constraints bound the search; the certificate makes the decision auditable.</p>
+<hr>
+<h2>4) Montessori Parallel (For Educators)</h2>
+<p><strong>Montessori:</strong> “Prepared environment” with <strong>control of error</strong>—materials and task design make the next step obvious.<br>
+<strong>Compitum:</strong> A prepared <strong>geometric environment</strong>—an <strong>SPD metric</strong> shapes what is “near,” and constraints define safe exploration. Signals mark progress, not a grader.</p>
+<p><strong>Alt text:</strong> Side-by-side mapping from classroom ideas to router concepts.</p>
+<pre><code class="language-mermaid">graph LR
+  subgraph Classroom
+    M1["Prepared environment"]
+    M2["Control of error"]
+    M3["Freedom within limits"]
+  end
 
-*Educator Ember:* Batch a cohort's curios—portfolios bloom with bespoke drifts. From abstract arcs to animated assemblies.
+  subgraph Router
+    R1["SPD metric (what counts as near)"]
+    R2["Signals (free energy, coherence)"]
+    R3["Constraints (latency, cost, diversity)"]
+  end
 
----
-## 📋 Quick-Reference Toolkit: Constellation Compass
-| Category | Pages | Focus | Jump If... |
-|----------|--------|-------|------------|
-| **Onboarding** | [[Getting-Started]], [[Usage-Guide]] | Ignite installs, CLI cantrips, cert conjurings. | "Spark my first route?" |
-| **Tuning** | [[Configuration]], [[Output-Format]], [[Trace-Glossary]] | YAML yokes, JSON jewels, signal lexicons. | "Reign in the reins?" |
-| **Practical** | [[Cookbook]], [[Integration-Guide]], [[Troubleshooting]] | Recipe runes, bench bindings, snag sorcery. | "Remix or rescue?" |
-| **Core** | [[API-Reference]], [[Verification]] | Module mysteries, invariant incantations. | "Extend the ether?" |
-| **Deeper** | [[Philosophy]], [[Design-Notes]], [[Accessibility]] | Ethereal ethos, rationale runes, inclusive incantations. | "Unveil the veil?" |
-| **Meta** | [[Roadmap]], [[Release-Process]], [[FAQ]], [[Glossary]] | Horizon hexes, deploy dances, query quells, term tomes. | "Horizons or hints?" |
+  M1 --&gt; R1
+  M2 --&gt; R2
+  M3 --&gt; R3
 
-<details>
-<summary>⚠️ Nav Nebula: Snags & Stars (Unveil for Wayward Wanderers)</summary>
-
-| Snag | Symptom | Starshot | Metaphor |
-|------|---------|----------|----------|
-| **Link Eclipse** | 404 fog on [[Page]]. | Repo TOC trawl; "filename.md" hunt. | Faded flare—refocus the field. |
-| **Tab Tempest** | Browser barrage. | Orbit order: Start → Usage → Config cadence. | Feast frenzy—savor one course. |
-| **Term Twilight** | "Shadow?" Shrouded. | [[Glossary]] glow-up—Ctrl+F clarity. | Lexicon lost—lamp the ledger. |
-| **Version Vortex** | v1.0 drift. | Tag tether; [[Roadmap]] radar. | Trail twist—scry the signs. |
-
-*Nav Nectar:* Seed searches with "site:github.com/PaulTiffany/compitum [term]"—wiki whispers widen.
-</details>
-
----
-## 🌟 What is Compitum? (Elevator Ember: Ignite the Pitch)
-Compitum: Query alchemist in quadratic quests—prompts alight in SPD-sculpted manifolds, models muster through \( A x \leq b \) veils (cost cloaks, latency lassos), paths picked by free-energy fades \( E = \alpha q - \sum \beta c \), audited by signal symphonies (sans sage judges). Updates orbit trust rings, explorations etch entropy—certificates chronicle the *why* of the way, not mere *whats*. Tailored for teaching titans: Abstract axioms to animated assemblies, local logics birthing boundless blooms.
-
-*In a Breath:* Bounded router for boundless minds—geometric grace, mechanistic murmurs, emergent edges.
-
----
-## 🚀 Next Steps: Orbit Your Odyssey
-- **Ignite Instant**: Trail [[Getting-Started]]—whisper a quadratic whisper, cradle the cert's cadence.
-- **Node Nomad**: Venture [[Philosophy]] for foundational fire, or [[Cookbook]] for culinary conjurings.
-- **Forge Forward**: Stub spied? Fork the flame—PR with "wiki-enhance," co-craft the cosmos.
-
-**Cosmic Companions**: TOC tapestry above; [[FAQ]] for fleeting flares; repo/docs for forge-fresh forges.
-
-*Last Lit: November 05, 2025 · Compitum v1.0+ · Eternal Ember*  
----  
-*Wiki as waypoint: Wander, weave, wonder—the manifold awaits your mark.*
+  style Classroom fill:#e8f5e9,stroke:#2e7d32
+  style Router fill:#e3f2fd,stroke:#1565c0
+</code></pre>
+<p><strong>Classroom starter:</strong> Route a short-answer prompt. Ask students to interpret the <strong>certificate</strong>: Which constraint was tight? What does the <strong>shadow price</strong> suggest?</p>
+<hr>
+<h2>5) Where To Go Next</h2>
+<ul>
+<li>
+<p><strong>Getting Started</strong> — install, run the quick demo, and read your first <strong>certificate</strong>.</p>
+</li>
+<li>
+<p><strong>Usage Guide</strong> — routing options, observers, and outputs.</p>
+</li>
+<li>
+<p><strong>Configuration</strong> — constraints, temperature, and SPD <strong>metric</strong> settings.</p>
+</li>
+<li>
+<p><strong>Philosophy</strong> — why local signals and bounded control are preferable to judge-dependent rewards.</p>
+</li>
+<li>
+<p><strong>Cookbook</strong> — worked examples (education, summarization, tool use).</p>
+</li>
+<li>
+<p><strong>Verification</strong> — invariants and tests; how we check the signals.</p>
+</li>
+<li>
+<p><strong>Glossary</strong> — definitions for terms used throughout the docs.</p>
+</li>
+</ul>
+<blockquote>
+<p>Time estimates<br>
+• 5–10 minutes: Quickstart + certificate<br>
+• 20–30 minutes: Configure constraints and re-route a small set<br>
+• 45–60 minutes: Classroom pilot or integration into a simple app</p>
+</blockquote>
+<hr>
+<h2>6) Terminology (used consistently in this wiki)</h2>
+<ul>
+<li>
+<p><strong>shadow price</strong> — marginal utility gained if a bound is relaxed.</p>
+</li>
+<li>
+<p><strong>free energy</strong> — the scalar we try to decrease step-by-step.</p>
+</li>
+<li>
+<p><strong>SPD metric</strong> — a positive-definite matrix that defines distance in embedding space.</p>
+</li>
+<li>
+<p><strong>certificate</strong> — the machine-readable explanation of a routing decision.</p>
+</li>
+</ul>
+<hr>
+<h2>7) Known Limitations</h2>
+<ul>
+<li>
+<p>Certificates explain the router’s <strong>choice</strong>, not the internals of the external models you route to.</p>
+</li>
+<li>
+<p>Coherence uses embedding geometry; results depend on the embedding model you select.</p>
+</li>
+<li>
+<p>Current observers focus on text tasks; domain-specific observers are encouraged and documented in the extension guide.</p>
+</li>
+</ul>
+<hr>
+<h2>8) Reproducibility Notes</h2>
+<ul>
+<li>
+<p>Set random seeds in your embedding or scoring layers when available.</p>
+</li>
+<li>
+<p>Log certificates to a directory per run.</p>
+</li>
+<li>
+<p>Keep constraint files in version control; compare <strong>shadow price</strong> trends across runs.</p>
+</li>
+</ul>
+<hr>
+<p><em>Last updated: 2025-11-07 · Compitum Wiki Home</em></p></body></html><!--EndFragment-->
+</body>
+</html>

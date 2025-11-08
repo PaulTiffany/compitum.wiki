@@ -1,24 +1,24 @@
 **Compitum Wiki**
 
+### Getting Started
 - [[Home]]
 - [[Getting-Started]]
+- [[Examples]]
+- [[Educators]]
+
+### Usage Guide
 - [[Usage-Guide]]
-- [[Trace-Glossary]]
-- [[Output-Format]]
-- [[Configuration]]
 - [[Cookbook]]
-- [[Integration-Guide]]
-- [[Verification]]
-- [[Troubleshooting]]
-- [[Roadmap]]
-- [[FAQ]]
----
-- [[API-Reference]]
+- [[Configuration]]
+- [[Output-Format]]
+- [[Trace-Glossary]]
+
+### Core Concepts
 - [[Philosophy]]
-- [[Accessibility]]
-- [[Release-Process]]
-- [[Glossary]]
 - [[Design-Notes]]
+- [[Control of Error in Practice]]
+
+### Mathematics
 - [[Mathematics]]
   - [[Math-SPD-Metrics-and-Riemannian-Geometry]]
   - [[Math-Lyapunov-Stability]]
@@ -28,3 +28,17 @@
   - [[Math-Uncertainty-and-Calibration]]
   - [[Math-Boundary-Gap-and-Entropy]]
   - [[Math-EMA-and-Integral-Control]]
+
+### Development & Integration
+- [[API-Reference]]
+- [[Integration-Guide]]
+- [[Verification]]
+- [[Release-Process]]
+- [[Contributing]]
+
+### Community & Support
+- [[Roadmap]]
+- [[FAQ]]
+- [[Troubleshooting]]
+- [[Accessibility]]
+- [[Glossary]]

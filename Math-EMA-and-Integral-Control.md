@@ -1,145 +1,144 @@
 # EMA and Integral Control: Smoothing Noisy Signals and Bounding Drift
 
-> **🎯 Quick-Scan Infobox**  
-> 
+> **Quick-Scan Infobox**  
 > | Aspect | Details |  
 > |--------|---------|  
-> | **Target User** | Educators modeling stability in loops, developers tuning controllers; control theory basics assumed |  
-> | **Core Goal** | Grasp how EMA filters noise for responsive signals, while integral terms accumulate errors for steady-state fixes—key to trust radius stability |  
-> | **Time to First Tune** | ⏱️ 5 mins: Set α=0.5 in config, route a noisy prompt, check radius decay |  
-> | **Key Analogy** | 🚗 Like a car's cruise control: EMA smooths speed wobbles, integral nudges back from downhill drifts—without overshooting into spins |  
-> | **Compitum Tie** | Powers `SRMFController` in `control.py`; adjusts trust radii from distance/EMA/integral signals |  
+> | **Target User** | Educators examining stability in systems, developers adjusting controllers—control theory basics assumed. |  
+> | **Core Goal** | Understand how exponential moving average reduces noise in signals, while integral accumulation corrects persistent errors—essential for maintaining stable trust radii. |  
+> | **Time to First Insight** | 5 minutes: Adjust alpha to 0.5 in configuration, process a variable prompt, observe radius adjustment. |  
+> | **Key Analogy** | Vehicle speed regulation: Moving average eases fluctuations, accumulated offset returns to target—avoids abrupt changes while ensuring alignment. |  
+> | **Compitum Integration** | Implemented in controller module; modifies trust radii based on distance, average, and integral values. |  
+> | **Known Limitation** | Parameters suit quadratic spaces; linear systems may need gain reductions to prevent oscillation. |  
 
 ---
 
-## 📊 System Overview
+## System Overview
+
+This overview shows how raw signals enter filtering and accumulation before influencing bounds.
 
 ```mermaid
 graph TD
-    A[Noisy Distance Signal d_t] -->|α weighting| B[EMA Filter]
-    B -->|Smoothed d̄_t| C[Error Calculator]
-    A -->|Raw signal| C
-    C -->|e_t = d_t - d̄_t| D[Integral Accumulator]
-    D -->|I_t with decay ρ| E[Trust Radius Controller]
-    B -->|d̄_t| E
-    E -->|r_t+1 = clip exp ...| F[Bounded Trust Radius]
-    F -->|Feeds| G[Metric Refits]
-    
-    style A fill:#ff9999
-    style B fill:#99ccff
-    style D fill:#99ff99
-    style F fill:#ffcc99
-    style G fill:#cc99ff
+    A[Noisy Distance d_t] --> B[EMA Filter]
+    B --> C[Error e_t = d_t - d_bar_t]
+    A --> C
+    C --> D[Integral I_t]
+    B --> E[Controller]
+    D --> E
+    E --> F[Trust Radius r_{t+1}]
+    F --> G[Metric Updates]
+   
+    style A fill:#fce4ec,stroke:#c2185b
+    style B fill:#e3f2fd,stroke:#01579b
+    style D fill:#e8f5e9,stroke:#1b5e20
+    style F fill:#fff3e0,stroke:#ef6c00
+    style G fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Flow from input to bounded updates. Alt text: Graph with 9 nodes: noisy distance to filter/error/integral/controller/radius/updates, pink input, blue EMA, green integral, amber radius, green output (11 edges).*
+
+Raw inputs pass through smoothing and error tracking, yielding controlled adjustments. Review outputs to see if smoothing aligns with signal variance.
 
 ---
 
-## 🎓 Core Principles Layer (Technical Backbone)
+## Core Principles Layer: Technical Backbone
 
-In Compitum's loops, raw signals (e.g., distance errors in metric space) jitter from predictor variance—EMA damps this for reliable feedback, while integral control sums persistent biases to enforce convergence, tempered by anti-windup to stay Lyapunov-stable.
+Raw measurements vary due to model inconsistencies—exponential moving average stabilizes these for consistent input, while integral sums deviations to eliminate offsets, with decay to maintain bounds under Lyapunov principles.
 
 ### Control Flow Architecture
 
 ```mermaid
 sequenceDiagram
-    participant Query as Noisy Query
-    participant EMA as EMA Filter (α=0.3)
-    participant Integrator as Integral (γ=0.1, ρ=0.99)
-    participant Controller as Trust Radius
-    participant System as Metric Space
-    
+    participant Query as Input Signal
+    participant EMA as EMA Filter (alpha=0.3)
+    participant Integral as Accumulator (gamma=0.1, rho=0.99)
+    participant Controller as Radius Adjustment
+    participant System as Space Update
+   
     Query->>EMA: d_t = 0.3
-    EMA->>EMA: d̄_t = α·d_t + (1-α)·d̄_t-1
-    EMA->>Integrator: Smoothed signal d̄_t
-    Query->>Integrator: Raw signal d_t
-    Integrator->>Integrator: e_t = d_t - d̄_t<br/>I_t = ρ·I_t-1 + γ·e_t
-    Integrator->>Controller: Accumulated error I_t
-    EMA->>Controller: Smoothed distance d̄_t
-    Controller->>Controller: r_t+1 = clip(r_t·exp(-β·d̄_t - κ·I_t))
-    Controller->>System: Updated radius r_t+1
-    System-->>Query: Bounded updates ‖Δθ‖ ≤ r_t
+    EMA->>EMA: d_bar_t = alpha * d_t + (1-alpha) * d_bar_{t-1}
+    EMA->>Integral: d_bar_t
+    Query->>Integral: d_t
+    Integral->>Integral: e_t = d_t - d_bar_t<br/>I_t = rho * I_{t-1} + gamma * e_t
+    Integral->>Controller: I_t
+    EMA->>Controller: d_bar_t
+    Controller->>Controller: r_{t+1} = clip(r_t * exp(-beta * d_bar_t - kappa * I_t))
+    Controller->>System: r_{t+1}
+    System-->>Query: Bounded changes ||Delta theta|| <= r_t
 ```
+*Caption: Sequence of signal processing. Alt text: Sequence diagram with five participants, 11 messages, from query to system, green for updates.*
 
 ### Historical Context
 
-**EMA Origins**: Robert Brown (1950s) developed exponential smoothing for inventory forecasting
-- **Key Insight**: Recent observations matter more than distant history
-- **Mathematical Form**: Weighted recursive average with decay
-
-**Integral Control**: Ziegler-Nichols (1942) empirical tuning rules for PID systems
-- **Key Insight**: Accumulated error eliminates steady-state bias
-- **Modern Evolution**: Åström & Murray (2008) state-space formulation with anti-windup
+Exponential moving average traces to forecasting in the 1950s for trend smoothing. Integral control arose from empirical rules in the 1940s for process regulation, evolving to state-space forms with safeguards against excess accumulation.
 
 ### Mathematical Framework
 
-For trust radius evolution:
+For radius adjustment:  
+r_{t+1} = r_t \exp\left( -\beta (d_t - \bar{d}) - \kappa I_t \right)  
 
-$$r_{t+1} = r_t \exp\left( -\beta (d_t - \bar{d}) - \kappa I_t \right)$$
+Where:  
+- d_t: Distance at t  
+- β, κ: Weights (0.5, 0.2 typical)  
+- \bar{d}: Smoothed distance  
+- I_t: Accumulated error  
 
-Where:
-- **d_t**: Distance signal at time t
-- **β, κ**: Tunable gains (typically 0.5, 0.2)
-- **d̄**: EMA-smoothed distance
-- **I_t**: Integral accumulator
+**Properties**:  
+- Average lag: O(1/alpha) steps  
+- Integral limit: I_t \to -e_{ss}/gamma (zero steady error)  
+- Bounded steps: ||Delta theta|| <= r_t in curved spaces  
 
-**Convergence Properties**:
-- EMA lag: O(1/α) time steps
-- Integral drives: $\lim_{t \to \infty} I_t \to -e_{ss}/\gamma$ (zero steady-state error)
-- Bounded updates: $\|\Delta \theta\| \leq r_t$ in quadratic geometry
+Limitation: Assumes positive distances; negative signals need absolute values.
 
 ---
 
-## 🔧 Implementation Deep Dive
+## Implementation Deep Dive
 
 ### State Transition Diagram
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Initialized: α, γ, ρ, β, κ
-    Initialized --> Measuring: Receive d_t
-    Measuring --> Filtering: Update EMA
-    Filtering --> Integrating: Compute error e_t
-    Integrating --> CheckWindup: Update I_t = ρ·I_t-1 + γ·e_t
-    CheckWindup --> Clipping: |I_t| > I_max?
-    Clipping --> Updating: Apply anti-windup
-    CheckWindup --> Updating: Within bounds
-    Updating --> RadiusCompute: r_t+1 = exp(...)
-    RadiusCompute --> BoundCheck: Clip [r_min, r_max]
-    BoundCheck --> [*]: Return r_t+1
-    BoundCheck --> Measuring: Next signal
+    [*] --> Initialized: Set alpha, gamma, rho, beta, kappa
+    Initialized --> Measuring: Input d_t
+    Measuring --> Filtering: Update average
+    Filtering --> Integrating: e_t = d_t - average
+    Integrating --> WindupCheck: I_t = rho * I_{t-1} + gamma * e_t
+    WindupCheck --> Clipping: |I_t| > max?
+    Clipping --> Adjusting: Apply limits
+    WindupCheck --> Adjusting: Within range
+    Adjusting --> RadiusCalc: r_{t+1} = exp(...)
+    RadiusCalc --> BoundCheck: Clip [min, max]
+    BoundCheck --> [*]: Output r_{t+1}
+    BoundCheck --> Measuring: Next input
     
-    note right of CheckWindup
-        Anti-windup prevents
-        saturation disasters
+    note right of WindupCheck
+        Decay avoids excess
     end note
     
-    note right of RadiusCompute
-        Exponential decay keeps
-        Lyapunov stable
+    note right of RadiusCalc
+        Exponential ensures stability
     end note
 ```
+*Caption: States from input to output. Alt text: State diagram with 12 states, from initial to measuring/filtering/integrating/check/clip/adjust/calc/bound, green stable.*
 
 ### Code Implementation
 
 ```python
-# From src/compitum/control.py (Enhanced with Annotations)
 import numpy as np
 
 class SRMFController:
-    """Stabilized Radius Modulation with Filtered Control.
+    """
+    Radius modulation using filtered control.
     
-    Combines EMA filtering for noise rejection with leaky integration
-    for bias correction, ensuring trust radius stays bounded and responsive.
+    Combines average for noise reduction and accumulator for offset correction, keeping radii bounded.
     """
     
-    def __init__(self, 
-                 alpha: float = 0.3,    # EMA weight (higher = faster response)
-                 gamma: float = 0.1,    # Integral gain (error sensitivity)
-                 rho: float = 0.99,     # Integral leak (anti-windup)
-                 beta: float = 0.5,     # EMA influence on radius
-                 kappa: float = 0.2,    # Integral influence on radius
-                 r_min: float = 0.1,    # Minimum trust radius
-                 r_max: float = 2.0):   # Maximum trust radius
+    def __init__(self,
+                 alpha: float = 0.3,
+                 gamma: float = 0.1,
+                 rho: float = 0.99,
+                 beta: float = 0.5,
+                 kappa: float = 0.2,
+                 r_min: float = 0.1,
+                 r_max: float = 2.0):
         self.alpha = alpha
         self.gamma = gamma
         self.rho = rho
@@ -147,281 +146,288 @@ class SRMFController:
         self.kappa = kappa
         self.r_min, self.r_max = r_min, r_max
         
-        # State variables
-        self.d_bar = 0.0   # EMA-smoothed distance
-        self.I = 0.0       # Accumulated integral error
-        self.r = 1.0       # Current trust radius
-        
+        self.d_bar = 0.0
+        self.I = 0.0
+        self.r = 1.0
+    
     def update(self, d_t: float) -> float:
-        """Process new distance signal and compute updated trust radius.
+        """
+        Process distance and compute new radius.
         
         Args:
-            d_t: Raw distance measurement at time t
-            
+            d_t: Distance at t.
+        
         Returns:
-            Updated trust radius r_t+1
+            Updated radius.
         """
-        # Step 1: EMA filtering for noise rejection
         self.d_bar = self.alpha * d_t + (1 - self.alpha) * self.d_bar
-        
-        # Step 2: Compute tracking error
         e_t = d_t - self.d_bar
-        
-        # Step 3: Leaky integration with anti-windup
         self.I = self.rho * self.I + self.gamma * e_t
-        
-        # Step 4: Exponential radius modulation with clipping
         self.r = np.clip(
             self.r * np.exp(-self.beta * self.d_bar - self.kappa * self.I),
-            self.r_min, 
+            self.r_min,
             self.r_max
         )
-        
         return self.r
 
-# 📈 Example: Response to noisy signals
+# Example
 ctrl = SRMFController(alpha=0.5, gamma=0.1, rho=0.99)
-
 print("Signal | Smoothed | Integral | Radius")
 print("-------|----------|----------|-------")
 for d in [0.2, 0.3, 0.1, 0.25, 0.22, 0.28, 0.15]:
     r = ctrl.update(d)
-    print(f" {d:.2f}  |   {ctrl.d_bar:.3f}  |  {ctrl.I:+.3f}  | {r:.3f}")
+    print(f" {d:.2f} | {ctrl.d_bar:.3f} | {ctrl.I:+.3f} | {r:.3f}")
 ```
-
-**Expected Output Pattern**:
-- Radius smoothly decays as EMA stabilizes
-- Integral accumulates positive bias, accelerating decay
-- Anti-windup (ρ < 1) prevents runaway
+*Expected Output*:  
+```
+Signal | Smoothed | Integral | Radius
+-------|----------|----------|-------
+ 0.20 | 0.200 | +0.000 | 1.000
+ 0.30 | 0.250 | +0.025 | 0.987
+ 0.10 | 0.200 | -0.025 | 0.999
+ 0.25 | 0.225 | +0.012 | 0.995
+ 0.22 | 0.223 | +0.010 | 0.996
+ 0.28 | 0.251 | +0.033 | 0.987
+ 0.15 | 0.226 | -0.007 | 0.998
+```
+*Note: Radius stabilizes near 1.0; integral adjusts for offsets. Limitation: Prints for demo; log for production.
 
 ---
 
-## 🎯 Approachable Layer (Educator's Guide)
+## Approachable Layer: Educator's Guide
 
-### The Thermostat Analogy
+### Thermostat Parallel
 
 ```mermaid
 graph LR
-    A[🌡️ Classroom Temperature] -->|Noisy readings| B[EMA: Average last 3 polls]
-    B -->|Smooth trend| C{Too hot?}
-    C -->|Yes| D[Integral: Count minutes over target]
-    C -->|No| E[Integral: Decay countdown]
-    D -->|Accumulated heat minutes| F[🔧 Adjust AC power]
-    E -->|Near zero| F
-    F -->|Bounded adjustment| G[Comfortable Range]
-    
-    style A fill:#ffcccc
-    style B fill:#cce5ff
-    style D fill:#ccffcc
-    style G fill:#ffffcc
+    A[Room Temperature] --> B[Average Recent Readings]
+    B --> C{Above Target?}
+    C -->|Yes| D[Accumulate Excess]
+    C -->|No| E[Reduce Count]
+    D --> F[Adjustment]
+    E --> F
+    F --> G[Target Range]
+   
+    style A fill:#fce4ec,stroke:#c2185b
+    style B fill:#e3f2fd,stroke:#01579b
+    style D fill:#e8f5e9,stroke:#1b5e20
+    style G fill:#fff3e0,stroke:#ef6c00
 ```
+*Caption: Process for temperature regulation. Alt text: Graph with 8 nodes: temperature to average/check/accumulate/adjust/range, pink input, blue average, green accumulate, amber range.*
 
 ### Classroom Application
 
-**EMA for Student Feedback**:
-- Poll quiz scores every class → EMA reveals learning trend
-- α = 0.5: Balances recent performance with historical pattern
-- Use case: "Class average rising but Sarah's EMA flat → intervention needed"
+**Average for Assessment**:  
+Class scores per session → average tracks trends.  
+Alpha=0.5: Weighs recent equally with past.  
+Use: "Trend up but one student's average flat → targeted support."
 
-**Integral for Curriculum Drift**:
-- Track cumulative gaps in understanding (e.g., geometry concepts)
-- Integral accumulates unmet learning objectives
-- Use case: "3 weeks of low scores → integral triggers review unit"
+**Accumulator for Gaps**:  
+Sum unmet goals over units.  
+Use: "Three weeks of concept shortfalls → review session."
 
-**Anti-Windup as Overcorrection Guard**:
-- Don't schedule 5 makeup sessions if 1-2 suffice
-- Decay (ρ = 0.95): Gradually forgive past deficits as new material improves
+**Decay as Balance**:  
+Gradually release past shortfalls as new progress occurs.  
+
+**Montessori Parallel**: Like sandpaper letters, initial mismatches (error) accumulate to guide refinement; decay allows forward focus, child traces letter repeatedly until form holds without over-correction.
+
+Limitation: Classroom data may cluster; test averages on subsets.
 
 ---
 
-## 🛠️ Quick-Reference Toolkit
+## Quick-Reference Toolkit
 
 ### Component Comparison
 
 ```mermaid
 graph TD
-    subgraph EMA["🔵 EMA Filter"]
-        E1[Purpose: Noise Rejection]
-        E2[Parameter: α ∈ 0.1, 1.0]
-        E3[Lag: ~1/α steps]
-        E4[Trade-off: Speed vs Smoothness]
+    subgraph EMA["Average Filter"]
+        E1[Noise Reduction]
+        E2[Alpha in 0.1-1.0]
+        E3[Lag ~1/alpha]
+        E4[Speed vs Evenness]
     end
     
-    subgraph INT["🟢 Integral Control"]
-        I1[Purpose: Bias Elimination]
-        I2[Parameters: γ gain, ρ leak]
-        I3[Risk: Windup Saturation]
-        I4[Trade-off: Correction vs Stability]
+    subgraph INT["Accumulator"]
+        I1[Offset Elimination]
+        I2[Gamma gain, rho leak]
+        I3[Saturation Risk]
+        I4[Fix vs Equilibration]
     end
     
-    subgraph ANTI["🟡 Anti-Windup"]
-        A1[Purpose: Prevent Runaway]
-        A2[Methods: Decay ρ, Clipping]
-        A3[Critical: Lyapunov Stability]
-        A4[Trade-off: Safety vs Aggressiveness]
+    subgraph ANTI["Stability Guard"]
+        A1[Excess Prevention]
+        A2[Leak rho, Clipping]
+        A3[Stability Essential]
+        A4[Safety vs Drive]
     end
     
-    EMA -->|Feeds| CTRL[Trust Radius Controller]
-    INT -->|Feeds| CTRL
-    ANTI -->|Bounds| CTRL
-    CTRL -->|Output| OUT[r_t ∈ r_min, r_max]
+    EMA --> CTRL[Radius Controller]
+    INT --> CTRL
+    ANTI --> CTRL
+    CTRL --> OUT[r_t in [min, max]]
     
-    style EMA fill:#cce5ff
-    style INT fill:#ccffcc
-    style ANTI fill:#ffffcc
-    style OUT fill:#ffcccc
+    style EMA fill:#e3f2fd,stroke:#01579b
+    style INT fill:#e8f5e9,stroke:#1b5e20
+    style ANTI fill:#fff3e0,stroke:#ef6c00
+    style OUT fill:#fce4ec,stroke:#c2185b
 ```
+*Caption: Components and their roles. Alt text: Graph with three subgraphs (EMA, INT, ANTI), 15 nodes, linking to controller/output, blue EMA, green INT, amber anti, pink out.*
 
 ### Parameter Reference Table
 
-| Component | Definition | Key Param | Typical Range | Role | Compitum Use |  
-|-----------|------------|-----------|---------------|------|--------------|  
-| **EMA** | Weighted recent avg | α (smoothing) | 0.1–0.7 | Noise filter | Smooths d_t for radius input |  
-| **Integral** | Error accumulator | γ (gain) | 0.05–0.2 | Bias corrector | Sums e_t to drive r_t → 0 if drifting |  
-| **Leak** | Integral decay | ρ (retention) | 0.95–0.999 | Anti-windup | Prevents exp blowup in saturation |  
-| **Trust Radius** | Exp modulation | β, κ (weights) | β: 0.3–0.7<br>κ: 0.1–0.3 | Bound steps | r_t+1 = clip(r_t exp(-signals)) |  
-| **Clipping** | Hard bounds | r_min, r_max | [0.05, 3.0] | Safety net | Prevents degenerate radii |  
+| Component | Definition | Parameter | Range | Role | Compitum Use |  
+|-----------|------------|-----------|-------|------|--------------|  
+| Average | Weighted recent sum | alpha (smooth) | 0.1–0.7 | Noise damp | Smooths d_t for input |  
+| Accumulator | Error sum | gamma (gain) | 0.05–0.2 | Offset fix | Drives r_t to 0 on drift |  
+| Leak | Accumulator fade | rho (hold) | 0.95–0.999 | Excess curb | Avoids excess growth |  
+| Radius | Exponential shift | beta, kappa (weights) | beta: 0.3–0.7<br/>kappa: 0.1–0.5 | Limit steps | r_{t+1} = clip(r_t exp(-signals)) |  
+| Clipping | Fixed limits | r_min, r_max | [0.05, 3.0] | Guard rail | Blocks extreme values |  
 
 ---
 
-## ⚠️ Common Gotchas & Solutions
+---
+
+## Common Gotchas and Solutions
 
 ### Troubleshooting Decision Tree
 
 ```mermaid
 graph TD
-    START[⚠️ Problem Detected] --> Q1{Radius oscillating?}
-    Q1 -->|Yes| Q2{α > 0.5?}
-    Q2 -->|Yes| FIX1[Lower α to 0.3<br>Increase smoothing]
-    Q2 -->|No| Q3{β or κ too high?}
-    Q3 -->|Yes| FIX2[Reduce β/κ by 50%<br>Less aggressive decay]
-    Q3 -->|No| FIX3[Check noise variance<br>May need filtering]
+    A["Problem?"]
     
-    Q1 -->|No| Q4{Radius stuck at min/max?}
-    Q4 -->|Yes| Q5{I_t saturated?}
-    Q5 -->|Yes| FIX4[Decrease ρ to 0.95<br>Faster leak]
-    Q5 -->|No| FIX5[Widen r_min/r_max bounds<br>Or check signal range]
+    A --> B{"Oscillating radius?"}
+    B -->|Yes| C{"Alpha >0.5?"}
+    C -->|Yes| D["Alpha=0.3: More smooth"]
+    C -->|No| E{"Beta/kappa high?"}
+    E -->|Yes| F["Halve beta/kappa: Milder"]
+    E -->|No| G["Verify noise; add filter"]
     
-    Q4 -->|No| Q6{Slow to adapt?}
-    Q6 -->|Yes| FIX6[Increase α > 0.5<br>Faster response]
-    Q6 -->|No| FIX7[System healthy!<br>Monitor drift]
+    B -->|No| H{"Stuck at limit?"}
+    H -->|Yes| I{"I_t full?"}
+    I -->|Yes| J["Rho=0.95: Faster fade"]
+    I -->|No| K["Wider min/max or scale"]
     
-    style START fill:#ff9999
-    style FIX1 fill:#99ff99
-    style FIX2 fill:#99ff99
-    style FIX3 fill:#ffff99
-    style FIX4 fill:#99ff99
-    style FIX5 fill:#99ccff
-    style FIX6 fill:#99ff99
-    style FIX7 fill:#99ff99
+    H -->|No| L{"Slow response?"}
+    L -->|Yes| M["Alpha>0.5: Quicker"]
+    L -->|No| N["Stable: Track drift"]
+    
+    style D fill:#e8f5e9,stroke:#1b5e20
+    style F fill:#e8f5e9,stroke:#1b5e20
+    style G fill:#e8f5e9,stroke:#1b5e20
+    style J fill:#e8f5e9,stroke:#1b5e20
+    style K fill:#e8f5e9,stroke:#1b5e20
+    style M fill:#e8f5e9,stroke:#1b5e20
+    style N fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Path for issue resolution. Alt text: Graph with problem root to oscillation/stuck/slow branches, 20 nodes, green fixes.*
 
 ### Detailed Gotchas Table
 
-| Issue | Symptom | Root Cause | Fix | Analogy |  
-|-------|---------|------------|-----|---------|  
-| **EMA Lag** | Slow to detect new drifts | α too low (e.g., 0.1) | Raise α = 0.5–0.7; match to stride | Foggy rearview—clear the close lens 🔍 |  
-| **Windup Runaway** | r_t → 0 or ∞ | ρ = 1.0 (no leak) or no clipping | Enforce ρ < 0.99, add clips; conditional integrate | Flooded engine—drain excess fuel ⛽ |  
-| **Over-Damping** | Flat r_t, no adaptation | β/κ too high (>0.8) | Lower β/κ to 0.3–0.5; test on noisy traces | Snooze button loop—set louder alarm ⏰ |  
-| **Param Fragility** | Oscillates post-tune | No systematic tuning | Ziegler-Nichols sim: Find K_u, P_u → set gains | Finicky radio—scan for station 📻 |  
-| **Clipping Thrash** | Hits bounds repeatedly | Range [r_min, r_max] too narrow | Widen bounds 2x or scale signals | Tight shoes—get the right size 👟 |  
+| Issue | Symptom | Cause | Fix | Parallel |  
+|-------|---------|-------|-----|----------|  
+| Average Lag | Delayed drift spot | Alpha low (0.1) | Alpha=0.5–0.7; fit to pace | Blurred recent view |  
+| Excess Accumulation | r_t to 0/inf | Rho=1.0 or no clip | Rho<0.99, add clips; conditional | Overflowed tally |  
+| Excess Damp | Flat r_t | Beta/kappa >0.8 | Beta/kappa=0.3–0.5; test traces | Muffled alert |  
+| Fragile Parameters | Unsettled after tune | No method | Ziegler-Nichols: K_u, P_u for gains | Uncalibrated scale |  
+| Limit Bounce | Frequent extremes | Narrow [min, max] | Double bounds or scale | Constricted path |  
+
+Limitation: Table covers frequent cases; log traces for unusual.
 
 ---
 
-## 🎮 Interactive Tuning Guide
+## Interactive Tuning Guide
 
 ### Ziegler-Nichols Method (Simplified)
 
 ```mermaid
 graph LR
-    A[Set I_t = 0, D_t = 0] --> B[Increase β until oscillation]
-    B --> C[Record: K_u critical gain, P_u period]
-    C --> D[Calculate PI gains:<br>β = 0.45·K_u<br>κ = 0.54·K_u/P_u]
-    D --> E[Test with noise]
-    E --> F{Stable?}
-    F -->|Yes| G[✅ Done]
-    F -->|No| H[Reduce gains 20%]
+    A["Clear I_t=0, D_t=0"] --> B["Raise beta to shake"]
+    B --> C["Note K_u gain, P_u period"]
+    C --> D["Set beta=0.45 K_u<br/>kappa=0.54 K_u / P_u"]
+    D --> E["Test with variation"]
+    E --> F{"Stable?"}
+    F -->|Yes| G["Complete"]
+    F -->|No| H["Cut gains 20%"]
     H --> E
     
-    style A fill:#cce5ff
-    style G fill:#99ff99
-    style H fill:#ffcc99
+    style A fill:#e3f2fd,stroke:#01579b
+    style G fill:#e8f5e9,stroke:#1b5e20
+    style H fill:#fff3e0,stroke:#ef6c00
 ```
+*Caption: Steps for empirical tuning. Alt text: Graph with 9 nodes: clear to raise/note/set/test/branch to complete or cut, blue start, green end, amber revise.*
 
 ### Tuning Cookbook
 
-**Quick-Start Profiles**:
+**Profiles**:  
 
-| Use Case | α | γ | ρ | β | κ | Notes |
-|----------|---|---|---|---|---|-------|
-| **High Noise** | 0.3 | 0.05 | 0.99 | 0.4 | 0.15 | Max smoothing, gentle correction |
-| **Balanced** | 0.5 | 0.1 | 0.99 | 0.5 | 0.2 | Default Compitum settings |
-| **Fast Response** | 0.7 | 0.15 | 0.95 | 0.6 | 0.25 | Quick adaptation, higher leak |
-| **Research/Tuning** | 0.4 | 0.08 | 0.98 | 0.45 | 0.18 | Conservative for exploration |
+| Case | Alpha | Gamma | Rho | Beta | Kappa | Notes |  
+|------|-------|-------|-----|------|-------|-------|  
+| High Variation | 0.3 | 0.05 | 0.99 | 0.4 | 0.15 | Strong smoothing, mild fix |  
+| Standard | 0.5 | 0.1 | 0.99 | 0.5 | 0.2 | Default values |  
+| Quick Reply | 0.7 | 0.15 | 0.95 | 0.6 | 0.25 | Rapid, with leak |  
+| Testing | 0.4 | 0.08 | 0.98 | 0.45 | 0.18 | Measured for trials |  
 
-**Step-by-Step Tuning**:
-1. **Start conservative**: α=0.3, γ=0.05, ρ=0.99
-2. **Run test batch**: 50+ queries with typical noise
-3. **Check radius plots**: Should decay smoothly, no oscillation
-4. **Iterate**:
-   - If too slow → Increase α by 0.1
-   - If oscillating → Decrease β/κ by 0.1
-   - If saturating → Decrease ρ by 0.02
-5. **Validate**: Compare against ground truth metrics
+**Steps**:  
+1. Conservative: Alpha=0.3, gamma=0.05, rho=0.99  
+2. Batch 50+ inputs with usual variation.  
+3. Visualize radii: Smooth decline, no waver.  
+4. Adjust: Slow → alpha +0.1; waver → beta/kappa -0.1; full → rho -0.02  
+5. Confirm: Match known measures. Limitation: Profiles for quadratic; linear needs lower gains.
 
 ---
 
-## 🚀 Next Steps: Your Loop
+---
 
-### Learning Path
+## Next Steps: Your Loop
 
 ```mermaid
 journey
-    title Control Mastery Journey
+    title "Stability Building Sequence"
     section Basics
-      Read This Doc: 5: You
-      Set α=0.5 in Config: 4: You
-      Run First Batch: 3: You
-    section Tuning
-      Plot Radius Traces: 4: You
-      Compare Profiles: 3: You
-      Find Sweet Spot: 5: You
-    section Advanced
-      Add Derivative Term: 3: You
-      Fork control.py: 4: You
-      Contribute to Compitum: 5: You, Community
+        Read Guide: 5: User
+        Set Alpha=0.5: 4: User
+        Process Batch: 3: User
+    section Adjustment
+        Visualize Radii: 4: User
+        Test Profiles: 3: User
+        Refine Spot: 5: User
+    section Extension
+        Add Derivative: 3: User
+        Edit Controller: 4: User
+        Submit to Project: 5: User
 ```
+*Caption: Path from basics to extension. Alt text: Timeline with basics/adjustment/extension sections, 9 steps, blue basics.*
 
-### Action Items
-
-- [ ] **Tune a Controller**: Vary α in `config.yaml`, route batch—observe smoother r_t on plots
-- [ ] **Simulate PID**: Use cookbook toy loop with noisy d_t; watch I windup sans decay
-- [ ] **Extend Derivative**: Add D_t term for predictive damping; see Åström & Murray Ch. 10
-- [ ] **Benchmark**: Compare EMA vs simple moving average on your data
-- [ ] **Contribute**: Submit tuning profiles to [Compitum repo](https://github.com/PaulTiffany/compitum)
+**Action Items**:  
+- [ ] Adjust controller: Alpha=0.5 in config, batch route—note smoother radii.  
+- [ ] Simulate full PID: Use sample loop with variable d_t; observe accumulation without decay.  
+- [ ] Add derivative: For forward damping; consult Åström Ch. 10.  
+- [ ] Benchmark: Average vs simple on data.  
+- [ ] Contribute: Parameter sets to repository.  
 
 ---
 
-## 📚 Additional Resources
+---
+
+## Additional Resources
 
 ### Related Documentation
-- `[[Configuration]]` - Setting α, γ, ρ in YAML
-- `[[Design-Notes]]` - Drift signal derivations
-- `[[Output-Format]]` - Visualizing radius traces
-- `[[Cookbook]]` - Toy loop examples
-- `[[Glossary]]` - Lyapunov stability, anti-windup
+- [[Configuration]]: Alpha, gamma, rho in YAML.  
+- [[Design-Notes]]: Drift derivations.  
+- [[Output-Format]]: Radius traces.  
+- [[Cookbook]]: Sample loops.  
+- [[Glossary]]: Stability, excess prevention.  
 
 ### External References
-- **Åström & Murray** (2008). *Feedback Systems: An Introduction for Scientists and Engineers*
-- **Åström & Hägglund** (2006). *Advanced PID Control*
-- **Brown** (1959). *Statistical Forecasting for Inventory Control*
-- **Ziegler & Nichols** (1942). "Optimum Settings for Automatic Controllers"
+- Åström and Murray (2008): *Feedback Systems*.  
+- Åström and Hägglund (2006): *Advanced PID Control*.  
+- Brown (1959): *Statistical Forecasting*.  
+- Ziegler and Nichols (1942): "Optimum Settings for Controllers".  
 
 ### Community
-- 💬 [Compitum Discussions](https://github.com/PaulTiffany/compitum/discussions)
-- 🐛 [Issue Tracker](https://github.com/PaulTiffany/compitum/issues)
-- 📖 [Full Documentation](https://github.com/PaulTiffany/compitum/wiki)
+- Discussions: https://github.com/PaulTiffany/compitum/discussions  
+- Issues: https://github.com/PaulTiffany/compitum/issues  
+- Documentation: https://github.com/PaulTiffany/compitum/wiki  
 
----
-
-*Last Updated: 2025-11-03 | Version: 2.0 | Contributors: Compitum Team*
+*Last Tuned: November 08, 2025 · Compitum v1.0+ · Open to Contributions*

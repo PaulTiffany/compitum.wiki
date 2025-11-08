@@ -86,22 +86,22 @@ Boundaries occur where utilities align closely, indicating selection risk: Narro
 ```mermaid
 flowchart TB
     subgraph Margin Roots
-        A1[Margin γ = 2/‖w‖]
+        A1["Margin gamma = 2 / ||w||"]
         A2[Maximize Separation]
         A3[Generalization Aid]
     end
    
     subgraph Entropy Base
-        B1[H = -Σ pᵢ log pᵢ]
+        B1["H = - sum p_i log p_i"]
         B2[Expected Information]
         B3[Uncertainty Measure]
     end
    
     subgraph Compitum Use
-        C1[Gap g = U₁ - U₂]
-        C2[Softmax p = exp(τU) / Z]
+        C1["Gap g = U1 - U2"]
+        C2["Softmax p = exp(tau U) / Z"]
         C3[Joint Check]
-        C4[Flag: g < δ_g AND H > δ_h]
+        C4["Flag: g < delta_g AND H > delta_h"]
     end
    
     A3 -.-> C1

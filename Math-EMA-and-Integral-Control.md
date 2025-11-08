@@ -24,7 +24,7 @@ graph TD
     C --> D[Integral I_t]
     B --> E[Controller]
     D --> E
-    E --> F[Trust Radius r_{t+1}]
+    E --> F["Trust Radius r_{t+1}"]
     F --> G[Metric Updates]
    
     style A fill:#fce4ec,stroke:#c2185b

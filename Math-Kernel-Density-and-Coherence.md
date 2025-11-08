@@ -460,40 +460,34 @@ Limitation: Parallels simplify; apply with domain data.
 ### Component Architecture
 
 ```mermaid
-graph TD
-    subgraph Input[Inputs]
-        I1[Traces X n x d]
-        I2[Query q d-vector]
-        I3[Metric M d x d SPD]
+graph LR
+    subgraph Tight
+        T0[h = 0.01 (Narrow)]
+        A1[Fragmented Detail]
+        A2[Noise Amplification]
+        A3[Uneven Estimates]
     end
-```
-    
-    subgraph Processing[Pipeline]
-        P1[Whitening Z = X M{-1/2}]
-        P2[KDE Fit h, K]
-        P3[Density p-hat_q]
-        P4[Log p-hat_q]
+
+    subgraph Balanced
+        B0[h = 0.1 (Appropriate)]
+        B1[Clear Forms]
+        B2[Balanced Detail]
+        B3[Consistent Scores]
     end
-    
-    subgraph Output[Outputs]
-        O1[Log Evidence Real]
-        O2[Label high/mod/low]
-        O3[Utility Weight beta_s]
+
+    subgraph Wide
+        C0[h = 1.0 (Broad)]
+        C1[Over-Smoothed]
+        C2[Lost Edges]
+        C3[Uniform Levels]
     end
-    
-    I1 --> P1
-    I2 --> P1
-    I3 --> P1
-    P1 --> P2
-    P2 --> P3
-    P3 --> P4
-    P4 --> O1
-    O1 --> O2
-    O2 --> O3
-    
-    style Input fill:#e3f2fd,stroke:#01579b
-    style Processing fill:#e8f5e9,stroke:#1b5e20
-    style Output fill:#fff3e0,stroke:#ef6c00
+
+    Tight -.-> Balanced
+    Balanced -.-> Wide
+
+    style Tight fill:#fce4ec,stroke:#c2185b
+    style Balanced fill:#e8f5e9,stroke:#1b5e20
+    style Wide fill:#e3f2fd,stroke:#01579b
 
 Caption: From inputs to weights. Alt text: Graph with three subgraphs, 15 nodes, blue inputs, green processing, amber outputs.
 

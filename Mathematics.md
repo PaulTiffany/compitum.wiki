@@ -115,7 +115,7 @@ This design mirrors how teachers structure learning environments: define the spa
 **Key pages**:
 - [[Math-Kernel-Density-and-Coherence]]
 - [[Math-Uncertainty-and-Calibration]]
-- [[Math-Boundary-Detection=Gap-and-Entropy]]
+- [[Math-Boundary-Detection-Gap-and-Entropy]]
 - [[Math-EMA-and-Integral-Control]]
 
 **Practical outcome**: You'll understand how the system knows when it's confident versus uncertain, and how it learns from patterns of success.

@@ -81,8 +81,8 @@ This design mirrors how teachers structure learning environments: define the spa
 **Why start here**: You can't understand routing decisions without understanding the geometry they operate in and the rules they must follow.
 
 **Key pages**:
-- [[Math: SPD Metrics and Riemannian Geometry]]
-- [[Math: Constraints, Duality, and Shadow Prices]]
+- [[Math-SPD-Metrics-and-Riemannian-Geometry]]
+- [[Math-Constraints-Duality-and-Shadow-Prices]]
 
 **Practical outcome**: You'll understand why two queries might be "close" even when their text differs, and why certain models are immediately ruled out.
 
@@ -97,8 +97,8 @@ This design mirrors how teachers structure learning environments: define the spa
 **Why second**: Once you know the space and rules, you need to understand how the system safely adapts over time.
 
 **Key pages**:
-- [[Math: Lyapunov Stability]]
-- [[Math: Trust Regions and Optimization]]
+- [[Math-Lyapunov-Stability]]
+- [[Math-Trust-Regions-and-Optimization]]
 
 **Practical outcome**: You'll understand why metric updates are bounded and what the "drift status" in certificates means.
 
@@ -113,10 +113,10 @@ This design mirrors how teachers structure learning environments: define the spa
 **Why last**: These components refine the core decision-making established in Stages 1 and 2.
 
 **Key pages**:
-- [[Math: Kernel Density and Coherence]]
-- [[Math: Uncertainty and Calibration]]
-- [[Math: Boundary Detection (Gap and Entropy)]]
-- [[Math: EMA and Integral Control]]
+- [[Math-Kernel-Density-and-Coherence]]
+- [[Math-Uncertainty-and-Calibration]]
+- [[Math-Boundary-Detection=Gap-and-Entropy]]
+- [[Math-EMA-and-Integral-Control]]
 
 **Practical outcome**: You'll understand how the system knows when it's confident versus uncertain, and how it learns from patterns of success.
 
@@ -204,7 +204,7 @@ For full proofs and ablation studies, see our technical reports in `docs/theory/
 A: No. The system works out of the box. This section exists for those who want to understand *why* it works or need to debug unusual behavior.
 
 **Q: Which topic should I read first?**  
-A: Start with [[Math: SPD Metrics and Riemannian Geometry]]. Everything else builds on understanding that distance isn't Euclidean.
+A: Start with [[Math-SPD-Metrics-and-Riemannian-Geometry]]. Everything else builds on understanding that distance isn't Euclidean.
 
 **Q: Can I skip the formal sections?**  
 A: Yes. Read intuition and Compitum implementation. Return to formal sections only when you need deeper understanding.
@@ -231,7 +231,7 @@ A: Open an issue on GitHub. Mathematical rigor requires community scrutiny.
 
 ## Next Steps
 
-**If you're new**: Start with [[Math: SPD Metrics and Riemannian Geometry]], then work through Stage 1.
+**If you're new**: Start with [[Math-SPD-Metrics-and-Riemannian-Geometry]], then work through Stage 1.
 
 **If you're debugging**: Check the pitfall column in the reference table, then read the relevant topic page.
 

@@ -19,11 +19,11 @@ This process starts with candidate utilities and ends with a flag if conditions 
 ```mermaid
 graph TD
     A[Utility Vector U] --> B[Sort Descending]
-    B --> C[Gap g = U₁ - U₂]
-    B --> D[Softmax p = exp(τU) / Σ exp(τU)]
-    D --> E[Entropy H = -Σ pᵢ log pᵢ]
-    C --> F{g < δ_g?}
-    E --> G{H > δ_h OR unc_winner > 0.1?}
+    B --> C[Gap g = U1 - U2]
+    B --> D["Softmax p = exp(tau U) / sum exp(tau U)"]
+    D --> E["Entropy H = - sum p_i log p_i"]
+    C --> F{g &lt; delta_g?}
+    E --> G{H &gt; delta_h OR unc_winner &gt; 0.1?}
     F --> H[Boundary Evaluation]
     G --> H
     H -->|Both True| I[Flag: Boundary Detected]

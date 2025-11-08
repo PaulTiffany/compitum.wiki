@@ -16,7 +16,7 @@
 
 This structure processes traces and queries through transformation and estimation to yield a coherence value.
 
-mermaid
+```mermaid
 graph TD
     A[Traces X] --> B[SPD Metric M]
     B --> C[Whitening Z = M{-1/2} X]
@@ -28,6 +28,7 @@ graph TD
     G --> |"> -1"| H[High: On-Manifold]
     G --> |"-1 to -3"| I[Moderate: Edge]
     G --> |" -3"| J[Low: Off-Manifold]
+```
     
     H --> K[Utility Boost]
     I --> K
@@ -53,7 +54,7 @@ Coherence evaluates if a query matches a model's local structure: Kernel density
 
 ### Density Estimation Pipeline
 
-mermaid
+```mermaid
 sequenceDiagram
     participant Raw as Traces (n x d)
     participant Metric as SPD M
@@ -61,6 +62,7 @@ sequenceDiagram
     participant KDE as Density Estimator
     participant Query as Query q
     participant Score as Coherence Value
+```
     
     Raw->>Metric: Request M
     Metric->>White: SPD M (d x d)
@@ -96,12 +98,13 @@ log hat{p}(z) = - log n - frac{d}{2} log (2 pi h2) - frac{1}{2 h2} min_i |z - z_
 
 ### Historical Context
 
-mermaid
+```mermaid
 graph TD
     A1956[Rosenblatt 1956nHistogram Smoother] --> A1962[Parzen 1962nKernel Extension]
     A1962 --> A1986[Silverman 1986nBandwidth Optimization]
     A1986 --> A1992[Scott 1992nMultivariate Refinements]
     A1992 --> A2000[Riemannian KDE 2000snCompitum Approach]
+```
 
 Caption: Key milestones. Alt text: Timeline with five entries from 1956 to 2000s, descriptions.
 
@@ -131,12 +134,13 @@ Compitum:
 
 ### Whitening Transformation Process
 
-mermaid
+```mermaid
 graph LR
     subgraph Input[Input Space]
         A[AnisotropicnSPD Metric M]
         B[DistortednCoordinates]
     end
+```
     
     subgraph Transform[Whitening]
         C[EigendecompositionnM = U Lambda UT]
@@ -164,13 +168,14 @@ Caption: From metric to isotropic space. Alt text: Graph with three subgraphs, 9
 
 ### Bandwidth Selection Strategies
 
-mermaid
+```mermaid
 graph TD
     START[Select Bandwidth h] --> Q1{Validation Set}
     Q1 -->|Yes| CV[Cross-Validation]
     CV --> GRID[h in 0.05-0.5]
     GRID --> EV[Max Log-Likelihood]
     EV --> DONE[Optimal h]
+```
     
     Q1 -->|No| RULE{Known n, sigma}
     RULE -->|Yes| SIL[Silverman Rule]
@@ -361,13 +366,14 @@ Note: Values from seed; visualization shows contours if uncommented. Limitation:
 
 ### Gathering Density Parallel
 
-mermaid
+```mermaid
 graph TD
     subgraph Space[Raw Space]
         A[Dense Cluster]
         B[Sparse Areas]
         C[Central Group]
     end
+```
     
     subgraph Estimation[Smoothing]
         D[Local Counts]
@@ -414,13 +420,14 @@ Cluster by density for instruction.
 
 ### Bandwidth as a Lens
 
-mermaid
+```mermaid
 graph LR
     subgraph Tight[h = 0.01 (Narrow)]
         A1[Fragmented Detail]
         A2[Noise Amplification]
         A3[Uneven Estimates]
     end
+```
     
     subgraph Balanced[h = 0.1 (Appropriate)]
         B1[Clear Forms]
@@ -455,13 +462,14 @@ Limitation: Parallels simplify; apply with domain data.
 
 ### Component Architecture
 
-mermaid
+```mermaid
 graph TD
     subgraph Input[Inputs]
         I1[Traces X n x d]
         I2[Query q d-vector]
         I3[Metric M d x d SPD]
     end
+```
     
     subgraph Processing[Pipeline]
         P1[Whitening Z = X M{-1/2}]
@@ -509,7 +517,7 @@ Caption: From inputs to weights. Alt text: Graph with three subgraphs, 15 nodes,
 
 ## Coherence Score Interpretation
 
-mermaid
+```mermaid
 graph LR
     A[Log Evidence] --> B{Score Range}
     B -->|> -0.5| C[Exceptional: Core Structure]
@@ -517,6 +525,7 @@ graph LR
     B -->|-1.0 to -2.0| E[Moderate: Perimeter]
     B -->|-2.0 to -3.0| F[Low: Dubious]
     B -->| -3.0| G[Very Low: Divergent]
+```
     
     C --> H[Weight x 2.0]
     D --> I[Weight x 1.0]
@@ -540,9 +549,10 @@ Caption: Ranges and weights. Alt text: Graph with log to ranges to weights, 15 n
 
 ### Diagnostic Decision Tree
 
-mermaid
+```mermaid
 graph TD
     START[Problem] --> Q1{"Density Off"}
+```
     
     Q1 -->|Flat| Q2{"h >0.5"}
     Q2 -->|Yes| FIX1[h=0.1; n>20]
@@ -596,8 +606,9 @@ Limitation: Fixes for standard cases; log for unique.
 
 ### Bandwidth Optimization Workflow
 
-mermaid
+```mermaid
  Unsupported Mermaid diagram type removed for GitHub Wiki 
+```
 
 Caption: h selection process. Alt text: Flowchart with start to split/grid/eval/max/vis/check, 18 nodes, blue start, amber grid, green max/done, amber revise.
 
@@ -643,11 +654,12 @@ Limitation: Rule for Gaussian; Epanechnikov adjusts by 0.9.
 
 ### Validation Checklist
 
-mermaid
+```mermaid
 graph TD
     A[Checklist] --> B{"Visual"}
     B -->|Pass| C{"Numeric"}
     B -->|Fail| D[h 50]
+```
     
     C -->|Pass| E{"Threshold"}
     C -->|Fail| F[Clip/whiten]
@@ -693,12 +705,13 @@ Items:
 
 ### Dimensionality Reduction Integration
 
-mermaid
+```mermaid
 graph TD
     subgraph HighD[High d>10]
         A[Traces X n x 50]
         B[Sparsity Curse]
     end
+```
     
     subgraph PCA[Projection]
         C[Covariance]
@@ -771,7 +784,7 @@ Limitation: PCA loses variance; use for d>10.
 
 ### Alternative Kernels Comparison
 
-mermaid
+```mermaid
 graph LR
     subgraph Kernels[Functions]
         G[Gaussian: Smooth, Infinite Support]
@@ -779,6 +792,7 @@ graph LR
         T[Triangular: Simple, Linear]
         U[Uniform: Box, Discontinuous]
     end
+```
     
     subgraph Properties[Trade-offs]
         P1[Smoothness]
@@ -823,7 +837,7 @@ Guide:
 
 ### Learning Path
 
-mermaid
+```mermaid
 graph TD
     F1[Fundamentals] --> F2[Run Sample]
     F2 --> F3[Visualize Density]
@@ -834,6 +848,7 @@ graph TD
     A1 --> A2[Test Epanechnikov]
     A2 --> P1[Production: Track Coherence]
     P1 --> P2[Benchmark Utility]
+```
 
 Caption: From fundamentals to production. Alt text: Timeline with four sections, 12 steps, blue fundamentals.
 

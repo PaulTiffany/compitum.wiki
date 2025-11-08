@@ -97,20 +97,11 @@ K(u) = (2 \pi)^{-d/2} \exp\left( - \frac{\|u\|^2}{2} \right)
 ### Historical Context
 
 ```mermaid
-timeline
-    title "Kernel Density Estimation Timeline"
-    1956 : Rosenblatt Histogram Smoother
-         : Nonparametric base
-    1962 : Parzen Kernel Extension
-         : Continuous estimation
-    1986 : Silverman Bandwidth Optimization
-         : Cross-validation for h
-         : h ~ n^{-1/5}
-    1992 : Scott Multivariate Refinements
-         : High-dimensional handling
-    2000s : Riemannian KDE
-         : Curved space adaptations
-         : Compitum approach
+graph TD
+    A1956[Rosenblatt 1956<br/>Histogram Smoother] --> A1962[Parzen 1962<br/>Kernel Extension]
+    A1962 --> A1986[Silverman 1986<br/>Bandwidth Optimization]
+    A1986 --> A1992[Scott 1992<br/>Multivariate Refinements]
+    A1992 --> A2000[Riemannian KDE 2000s<br/>Compitum Approach]
 ```
 *Caption: Key milestones. Alt text: Timeline with five entries from 1956 to 2000s, descriptions.*
 
@@ -142,18 +133,18 @@ timeline
 
 ```mermaid
 graph LR
-    subgraph Input["Input Space"]
+    subgraph Input[Input Space]
         A[Anisotropic<br/>SPD Metric M]
         B[Distorted<br/>Coordinates]
     end
     
-    subgraph Transform["Whitening"]
+    subgraph Transform[Whitening]
         C[Eigendecomposition<br/>M = U Lambda U^T]
         D[Inverse Square Root<br/>M^{-1/2} = U Lambda^{-1/2} U^T]
         E[Transform<br/>Z = X M^{-1/2}]
     end
     
-    subgraph Output["Whitened Space"]
+    subgraph Output[Whitened Space]
         F[Isotropic<br/>Identity Metric]
         G[Even<br/>Distances]
     end
@@ -177,19 +168,19 @@ graph LR
 graph TD
     START[Select Bandwidth h] --> Q1{Validation Set?}
     Q1 -->|Yes| CV[Cross-Validation]
-    CV --> GRID["h in 0.05-0.5"]
-    GRID --> EV["Max Log-Likelihood"]
+    CV --> GRID[h in 0.05-0.5]
+    GRID --> EV[Max Log-Likelihood]
     EV --> DONE[Optimal h]
     
     Q1 -->|No| RULE{Known n, sigma?}
-    RULE -->|Yes| SIL["Silverman Rule"]
-    SIL --> FORM["h = 1.06 sigma n^{-1/5}"]
+    RULE -->|Yes| SIL[Silverman Rule]
+    SIL --> FORM[h = 1.06 sigma n^{-1/5}]
     FORM --> DONE
     
-    RULE -->|No| DEF["h = 0.1"]
+    RULE -->|No| DEF[h = 0.1]
     DEF --> TEST{Visual?}
-    TEST -->|Spiky| INC["h +50%"]
-    TEST -->|Flat| DEC["h -50%"]
+    TEST -->|Spiky| INC[h +50%]
+    TEST -->|Flat| DEC[h -50%]
     TEST -->|Fine| DONE
     INC --> DONE
     DEC --> DONE
@@ -372,19 +363,19 @@ Interpretation:
 
 ```mermaid
 graph TD
-    subgraph Space["Raw Space"]
+    subgraph Space[Raw Space]
         A[Dense Cluster]
         B[Sparse Areas]
         C[Central Group]
     end
     
-    subgraph Estimation["Smoothing"]
+    subgraph Estimation[Smoothing]
         D[Local Counts]
         E[Kernel Average]
         F[Density Map]
     end
     
-    subgraph Query["Query Placement"]
+    subgraph Query[Query Placement]
         G[In Cluster: High]
         H[Near Edge: Medium]
         I[Outside: Low]
@@ -425,19 +416,19 @@ Cluster by density for instruction.
 
 ```mermaid
 graph LR
-    subgraph Tight["h = 0.01 (Narrow)"]
+    subgraph Tight[h = 0.01 (Narrow)]
         A1[Fragmented Detail]
         A2[Noise Amplification]
         A3[Uneven Estimates]
     end
     
-    subgraph Balanced["h = 0.1 (Appropriate)"]
+    subgraph Balanced[h = 0.1 (Appropriate)]
         B1[Clear Forms]
         B2[Balanced Detail]
         B3[Consistent Scores]
     end
     
-    subgraph Wide["h = 1.0 (Broad)"]
+    subgraph Wide[h = 1.0 (Broad)]
         C1[Over-Smoothed]
         C2[Lost Edges]
         C3[Uniform Levels]
@@ -466,20 +457,20 @@ Limitation: Parallels simplify; apply with domain data.
 
 ```mermaid
 graph TD
-    subgraph Input["Inputs"]
+    subgraph Input[Inputs]
         I1[Traces X n x d]
         I2[Query q d-vector]
         I3[Metric M d x d SPD]
     end
     
-    subgraph Processing["Pipeline"]
+    subgraph Processing[Pipeline]
         P1[Whitening Z = X M^{-1/2}]
         P2[KDE Fit h, K]
         P3[Density p-hat_q]
         P4[Log p-hat_q]
     end
     
-    subgraph Output["Outputs"]
+    subgraph Output[Outputs]
         O1[Log Evidence Real]
         O2[Label high/mod/low]
         O3[Utility Weight beta_s]
@@ -527,11 +518,11 @@ graph LR
     B -->|-2.0 to -3.0| F[Low: Dubious]
     B -->|< -3.0| G[Very Low: Divergent]
     
-    C --> H["Weight x 2.0"]
-    D --> I["Weight x 1.0"]
-    E --> J["Weight x 0.5"]
-    F --> K["Weight x 0.2"]
-    G --> L["Weight x 0.0"]
+    C --> H[Weight x 2.0]
+    D --> I[Weight x 1.0]
+    E --> J[Weight x 0.5]
+    F --> K[Weight x 0.2]
+    G --> L[Weight x 0.0]
     
     style C fill:#e8f5e9,stroke:#1b5e20
     style D fill:#e8f5e9,stroke:#1b5e20
@@ -551,25 +542,25 @@ graph LR
 
 ```mermaid
 graph TD
-    START["Problem?"] --> Q1{"Density Off?"}
+    START[Problem?] --> Q1{"Density Off?"}
     
     Q1 -->|Flat| Q2{"h >0.5?"}
-    Q2 -->|Yes| FIX1["h=0.1; n>20"]
-    Q2 -->|No| FIX2["More traces"]
+    Q2 -->|Yes| FIX1[h=0.1; n>20]
+    Q2 -->|No| FIX2[More traces]
     
     Q1 -->|Spiky| Q3{"h <0.05?"}
-    Q3 -->|Yes| FIX3["h=0.2; clip p=1e-10"]
-    Q3 -->|No| FIX4["Outliers; filter"]
+    Q3 -->|Yes| FIX3[h=0.2; clip p=1e-10]
+    Q3 -->|No| FIX4[Outliers; filter]
     
     Q1 -->|Skewed| Q4{"Whitened?"}
-    Q4 -->|No| FIX5["Apply M^{-1/2}"]
+    Q4 -->|No| FIX5[Apply M^{-1/2}]
     Q4 -->|Yes| Q5{"M Stable?"}
-    Q5 -->|No| FIX6["M + lambda I"]
-    Q5 -->|Yes| FIX7["Metric Check"]
+    Q5 -->|No| FIX6[M + lambda I]
+    Q5 -->|Yes| FIX7[Metric Check]
     
     Q1 -->|NaN| Q6{"Log Zero?"}
-    Q6 -->|Yes| FIX8["p >=1e-10"]
-    Q6 -->|No| FIX9["Eigenvalues >0"]
+    Q6 -->|Yes| FIX8[p >=1e-10]
+    Q6 -->|No| FIX9[Eigenvalues >0]
     
     style START fill:#fce4ec,stroke:#c2185b
     style FIX1 fill:#e8f5e9,stroke:#1b5e20
@@ -607,28 +598,28 @@ Limitation: Fixes for standard cases; log for unique.
 
 ```mermaid
 flowchart TD
-    START["Start KDE Tuning"] --> SPLIT["Split: 80% train, 20% val"]
-    SPLIT --> GRID["Grid h"]
-    GRID --> H1["h=0.05"]
-    GRID --> H2["h=0.1"]
-    GRID --> H3["h=0.2"]
-    GRID --> H4["h=0.5"]
+    START[Start KDE Tuning] --> SPLIT[Split: 80% train, 20% val]
+    SPLIT --> GRID[Grid h]
+    GRID --> H1[h=0.05]
+    GRID --> H2[h=0.1]
+    GRID --> H3[h=0.2]
+    GRID --> H4[h=0.5]
     
-    H1 --> EVAL1["Log-Likelihood"]
-    H2 --> EVAL2["Log-Likelihood"]
-    H3 --> EVAL3["Log-Likelihood"]
-    H4 --> EVAL4["Log-Likelihood"]
+    H1 --> EVAL1[Log-Likelihood]
+    H2 --> EVAL2[Log-Likelihood]
+    H3 --> EVAL3[Log-Likelihood]
+    H4 --> EVAL4[Log-Likelihood]
     
-    EVAL1 --> MAX["Max LL"]
+    EVAL1 --> MAX[Max LL]
     EVAL2 --> MAX
     EVAL3 --> MAX
     EVAL4 --> MAX
     
-    MAX --> VIS["Visualize"]
+    MAX --> VIS[Visualize]
     VIS --> CHECK{"Stable?"}
-    CHECK -->|Yes| DONE["Optimal h"]
-    CHECK -->|Spiky| DEC["h +50%"]
-    CHECK -->|Flat| INC["h -50%"]
+    CHECK -->|Yes| DONE[Optimal h]
+    CHECK -->|Spiky| DEC[h +50%]
+    CHECK -->|Flat| INC[h -50%]
     DEC --> VIS
     INC --> VIS
     
@@ -685,18 +676,18 @@ Limitation: Rule for Gaussian; Epanechnikov adjusts by 0.9.
 
 ```mermaid
 graph TD
-    A["Checklist"] --> B{"Visual?"}
+    A[Checklist] --> B{"Visual?"}
     B -->|Pass| C{"Numeric?"}
-    B -->|Fail| D["h ±50%"]
+    B -->|Fail| D[h ±50%]
     
     C -->|Pass| E{"Threshold?"}
-    C -->|Fail| F["Clip/whiten"]
+    C -->|Fail| F[Clip/whiten]
     
     E -->|Pass| G{"Production?"}
-    E -->|Fail| H["Retune"]
+    E -->|Fail| H[Retune]
     
-    G -->|Pass| I["Deploy"]
-    G -->|Fail| J["More traces"]
+    G -->|Pass| I[Deploy]
+    G -->|Fail| J[More traces]
     
     D --> B
     F --> C
@@ -735,18 +726,18 @@ graph TD
 
 ```mermaid
 graph TD
-    subgraph HighD["High d>10"]
+    subgraph HighD[High d>10]
         A[Traces X n x 50]
         B[Sparsity Curse]
     end
     
-    subgraph PCA["Projection"]
+    subgraph PCA[Projection]
         C[Covariance]
         D[Top k=3]
         E[Reduced X]
     end
     
-    subgraph KDE["Low d"]
+    subgraph KDE[Low d]
         F[Fit on Reduced]
         G[Reliable p-hat]
         H[Valid Score]
@@ -813,14 +804,14 @@ Limitation: PCA loses variance; use for d>10.
 
 ```mermaid
 graph LR
-    subgraph Kernels["Functions"]
+    subgraph Kernels[Functions]
         G[Gaussian: Smooth, Infinite Support]
         E[Epanechnikov: Efficient, Compact]
         T[Triangular: Simple, Linear]
         U[Uniform: Box, Discontinuous]
     end
     
-    subgraph Properties["Trade-offs"]
+    subgraph Properties[Trade-offs]
         P1[Smoothness]
         P2[Speed]
         P3[Edge Effects]
@@ -864,24 +855,16 @@ graph LR
 ### Learning Path
 
 ```mermaid
-journey
-    title "Coherence Learning Sequence"
-    section Fundamentals
-        Read Guide: 5: User
-        Run Sample: 4: User
-        Visualize Density: 3: User
-    section Tuning
-        Search h Grid: 4: User
-        Validate Limits: 3: User
-        Optimize Run: 5: User
-    section Advanced
-        Add PCA: 3: User
-        Test Epanechnikov: 4: User
-        Contribute: 5: User
-    section Production
-        Track Coherence: 4: User
-        Adjust beta_s: 3: User
-        Benchmark Utility: 5: User
+graph TD
+    F1[Fundamentals] --> F2[Run Sample]
+    F2 --> F3[Visualize Density]
+    F3 --> T1[Tuning]
+    T1 --> T2[Validate Limits]
+    T2 --> T3[Optimize Run]
+    T3 --> A1[Advanced: Add PCA]
+    A1 --> A2[Test Epanechnikov]
+    A2 --> P1[Production: Track Coherence]
+    P1 --> P2[Benchmark Utility]
 ```
 *Caption: From fundamentals to production. Alt text: Timeline with four sections, 12 steps, blue fundamentals.*
 

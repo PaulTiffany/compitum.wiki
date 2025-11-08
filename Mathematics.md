@@ -1,168 +1,270 @@
-\# Mathematics: Bridging Intuition to Compitum's Geometric Core
+# Mathematics: The Formal Foundation
 
+> **Quick Scan**  
+> **For**: Educators incorporating math into curriculum, engineers understanding implementation, researchers verifying claims  
+> **Time to first insight**: 5 minutes (pick any topic, read intuition section)  
+> **Prerequisites**: Comfort with algebra; calculus helpful but not required  
+> **What you'll learn**: How Compitum's mathematical components work and why they matter
 
+---
 
-> \*\*Quick-Scan Infobox\*\*  
+## What This Section Covers
 
-> | Aspect | Details |  
+Compitum makes routing decisions using techniques from Riemannian geometry, convex optimization, and control theory. This might sound intimidating. It's not.
 
-> |--------|---------|  
+Each mathematical component solves a specific, practical problem:
 
-> | \*\*Target User\*\* | Educators weaving math into curricula, developers decoding code math; curiosity over expertise. |  
+- **SPD metrics**: Measure distance in a way that respects semantic structure
+- **Constraints**: Enforce non-negotiable boundaries (privacy, regional restrictions)
+- **Lyapunov stability**: Prevent the system from oscillating or diverging during learning
+- **Shadow prices**: Quantify the value of relaxing each constraint
+- **Coherence (KDE)**: Build confidence from past successful decisions
+- **Trust regions**: Bound update sizes to prevent instability
+- **Calibration**: Ensure uncertainty estimates are reliable
+- **Boundary detection**: Identify ambiguous decisions where multiple models are viable
 
-> | \*\*Core Goal\*\* | Demystify Compitum's toolkit—from SPD distances to shadow sensitivities—with plain bridges to formal sketches and code ties. |  
+This hub page organizes these topics. Each links to a dedicated page with:
 
-> | \*\*Time to First Topic\*\* | 5 mins: Pick SPD, skim intuition → formal → Compitum use. |  
+1. **Intuition** (plain language, analogies, why it matters)
+2. **Formal sketch** (key equations, no full derivations)
+3. **Compitum implementation** (where to find it in code)
+4. **Common pitfalls** (what goes wrong and how to fix it)
+5. **Further reading** (canonical references)
 
-> | \*\*Key Analogy\*\* | Like a math museum tour: Each exhibit (topic) a hands-on relic—touch the geometry, trace the history, spot it in the wiring (code). |  
+---
 
-> | \*\*Structure Per Page\*\* | Intuition (plain lang) → Formal sketch → Compitum use → Pitfalls → Further reading. |  
+## How These Components Connect
 
+The components form a decision pipeline:
 
-
-\## Core Principles Layer (Technical Backbone)
-
-Compitum's math anchors in Riemannian geometry and constrained optimization: Observers query quadratic spaces via SPD-warped distances, bounded by linear inequalities \\( A x \\leq b \\), stabilized by Lyapunov invariants and trust regions. This index curates stubs as modular primers—each a low-rank approx of the field, echoing Compitum's design: Efficient (short paths), auditable (references), emergent (links weave stability from coherence). Topics cluster on decision machinery: Metrics/constraints as space/rules, stability/control as motion guards, uncertainty/signals as query judgments. Not exhaustive—canonical texts (Boyd, Rockafellar) fill the SPD full-rank; here, we spotlight code hooks (e.g., `metric.py` eigendecomps, `constraints.py` KKT approx).
-
-
-
-\- \*\*Learning Path Formalized\*\*: Seq: SPD (manifold base) + Constraints (feas filters) → Lyapunov/Trust (stable steps) → KDE/Calibration (evidence weights) → Gap/Entropy/EMA (signal polish). Builds to free-energy min \\( E = \\alpha q - \\sum \\beta c \\) under bounds, with shadows \\( \\lambda\_i = \\partial U^\* / \\partial b\_i \\).  
-
-\- \*\*What This Is Not\*\*: No derivations from scratch—e.g., no full Riemannian geodesics; instead, "see it in `learn\_spd(X, rank=4)`." Pitfalls flag gotchas like non-convex shadows; readings point to origins (Lagrange 1788 to Åström 2008).
-
-
-
-\*Why this curation?\* Mirrors bounded loops: Topics as observers, intuition as queries, pitfalls as boundary flags—quadratic emergence without textbook overload.
-
-
-
-<details>
-
-<summary>Tech Dive: Cross-Topic Ties (Collapsible for Tinkerers)</summary>
-
-
-
-Compitum weaves: SPD \\( d(x,y) = \\sqrt{(x-y)^T M (x-y)} \\) feeds trust regions \\( \\|\\Delta\\| \\leq r\_t \\) (Lyapunov \\( V(\\theta\_{t+1}) \\leq V(\\theta\_t) \\)), constrained by \\( A x \\leq b \\) (shadows from KKT). Coherence via KDE \\( \\log p(x | \\hat{p}) \\) calibrates uncertainties, entropy \\( H(p) \\) flags gaps.
-
-
-
-```python
-
-\# Snippet: Interlink Example (Hypothetical Router Call)
-
-from compitum.metric import learn\_spd
-
-from compitum.constraints import shadow\_prices
-
-from compitum.control import SRMFController
-
-
-
-M = learn\_spd(X\_embeds, rank=4)  # SPD base
-
-lambdas = shadow\_prices(U, A, b)  # Constraint sens
-
-ctrl = SRMFController()  # Stability wrap
-
-r = ctrl.update(d\_Mahalanobis(M))  # Bounded step
-
+```mermaid
+graph TD
+    A[Query Embedding] --> B[SPD Metric]
+    B --> C[Distance to Models]
+    C --> D[Predict Quality/Latency/Cost]
+    D --> E[Compute Free Energy]
+    E --> F[Check Constraints]
+    F --> G[Select Feasible Model]
+    G --> H[Boundary Analysis]
+    H --> I{Update Metric?}
+    I -->|Yes| J[Trust Region Check]
+    J --> K[Lyapunov Controller]
+    K --> B
+    I -->|No| L[Emit Certificate]
+    
+    style B fill:#e3f2fd
+    style F fill:#fce4ec
+    style H fill:#fff3e0
+    style K fill:#e8f5e9
 ```
+*Figure 1: Decision pipeline. Queries flow through metric computation, constraint checking, and optional learning updates governed by stability guarantees.*
 
+**The key insight**: These aren't independent techniques stacked together. They're mutually reinforcing:
 
+- The **SPD metric** defines distances, which feed the **trust region controller**
+- **Constraints** filter viable models before **free energy** optimization
+- **Coherence** (past success patterns) adjusts utility, influencing **boundary detection**
+- **Lyapunov stability** bounds **metric updates**, preventing divergence
 
-\*Pro Tip:\* Grep repo for "KKT" → Ties to duality in cert schemas.
+This design mirrors how teachers structure learning environments: define the space (metric), set boundaries (constraints), ensure safe exploration (trust regions), build on past success (coherence).
 
+---
 
+## Learning Path: Three Stages
 
-</details>
+### Stage 1: Space and Rules (20 minutes)
 
+**Topics**: SPD Metrics, Constraints and Shadow Prices
 
+**What you learn**: How Compitum represents query similarity and enforces boundaries.
 
-\## Approachable Layer (Relatable Hooks for Educators)
+**Why start here**: You can't understand routing decisions without understanding the geometry they operate in and the rules they must follow.
 
-These pages are your "math without the midterm": Start with intuition like a story hook ("constraints as non-negotiable rules"), hit formal as a quick sketch (no proofs, just the shape), then zoom to Compitum ("see shadows in traces for binding ethics"). For classrooms, they're facilitation fuel—teach Lyapunov as "stability safety nets" for group sims, entropy as "vote scatter" in debates. The path? Like scaffolding a unit: Base (space/rules), beams (safe moves), roof (judgy signals)—kids build quadratic worlds without crumbling.
+**Key pages**:
+- [[Math: SPD Metrics and Riemannian Geometry]]
+- [[Math: Constraints, Duality, and Shadow Prices]]
 
+**Practical outcome**: You'll understand why two queries might be "close" even when their text differs, and why certain models are immediately ruled out.
 
+---
 
-\- \*\*Classroom Tie-In\*\*: Assign SPD for "idea mapping" activity—warp student notes, compute d(x,y), discuss "closer in curved space?"
+### Stage 2: Stable Learning (15 minutes)
 
-\- \*\*Analogy Echo\*\*: Pitfalls as trail warnings: "Watch for windup!" like "mind the roots on the path."
+**Topics**: Lyapunov Stability, Trust Regions
 
-\- \*\*Common Hurdle\*\*: Jargon fog? Lean on plain lang first—formal's dessert, not the meal.
+**What you learn**: How Compitum updates its understanding without oscillating or diverging.
 
+**Why second**: Once you know the space and rules, you need to understand how the system safely adapts over time.
 
+**Key pages**:
+- [[Math: Lyapunov Stability]]
+- [[Math: Trust Regions and Optimization]]
 
-\## Quick-Reference Toolkit (Topics \& Path)
+**Practical outcome**: You'll understand why metric updates are bounded and what the "drift status" in certificates means.
 
-| Topic | Focus | Why First? | Code Hook | Pitfall Tease |  
+---
 
-|-------|-------|------------|-----------|---------------|  
+### Stage 3: Signal Refinement (25 minutes)
 
-| \*\*SPD Metrics \& Riemannian Geometry\*\* | Warped distances on manifolds. | Defines the quadratic playground. | `metric.learn\_spd()`. | Rank overflow in high-D. |  
+**Topics**: Kernel Density Estimation, Calibration, Boundary Detection, EMA Control
 
-| \*\*Lyapunov Stability\*\* | Invariants ensuring no blowup. | Guards loop convergence. | `control.drift\_signal()`. | False positives on transients. |  
+**What you learn**: How Compitum builds confidence, quantifies uncertainty, and detects ambiguous cases.
 
-| \*\*Constraints, Duality, \& Shadow Prices\*\* | Rules + value of bending them. | Filters feasible observers. | `constraints.feasible()`. | Non-convex misleads. |  
+**Why last**: These components refine the core decision-making established in Stages 1 and 2.
 
-| \*\*Kernel Density \& Coherence\*\* | Local consistency evidence. | Weights query reliability. | `energy.coherence\_kde()`. | Bandwidth bias. |  
+**Key pages**:
+- [[Math: Kernel Density and Coherence]]
+- [[Math: Uncertainty and Calibration]]
+- [[Math: Boundary Detection (Gap and Entropy)]]
+- [[Math: EMA and Integral Control]]
 
-| \*\*Trust Regions \& Optimization\*\* | Safe step bubbles. | Bounds updates from chaos. | `control.SRMFController()`. | Radius too tight/loose. |  
+**Practical outcome**: You'll understand how the system knows when it's confident versus uncertain, and how it learns from patterns of success.
 
-| \*\*Uncertainty \& Calibration\*\* | Reliable doubt measures. | Tunes predictor trust. | `predictors.calibrate()`. | Overconf overfits. |  
+---
 
-| \*\*Boundary: Gap \& Entropy\*\* | Ambiguity detectors. | Flags ties for reroutes. | `boundary.is\_boundary()`. | Temp scaling skews H. |  
+## Topic Reference Table
 
-| \*\*EMA \& Integral Control\*\* | Noise smooth + bias fix. | Stabilizes noisy signals. | `control.update()`. | Windup runaway. |  
+| Topic | Core Question | Code Location | Typical Pitfall |
+|-------|---------------|---------------|-----------------|
+| **SPD Metrics** | How do we measure semantic distance? | `metric.py` | Choosing rank too high in high dimensions |
+| **Constraints** | What's non-negotiable? | `constraints.py` | Assuming shadow prices work with non-convex constraints |
+| **Lyapunov Stability** | How do we prevent divergence? | `control.py` | Mistaking transient oscillation for instability |
+| **Shadow Prices** | What's the cost of each constraint? | `constraints.py` | Interpreting shadows when multiple constraints bind |
+| **Coherence (KDE)** | Have we succeeded here before? | `coherence.py` | Bandwidth too narrow (overfitting) or too wide (oversmoothing) |
+| **Trust Regions** | How big a step is safe? | `control.py` | Radius too tight (slow learning) or too loose (instability) |
+| **Calibration** | Are our uncertainties reliable? | `predictors.py` | Calibrating once then forgetting distribution shift |
+| **Boundary Detection** | Is this decision ambiguous? | `boundary.py` | Temperature scaling that artificially sharpens entropy |
+| **EMA Control** | How do we smooth noisy signals? | `control.py` | Integral windup from persistent bias |
 
+---
 
+## For Educators: Classroom Applications
 
-\*\*Suggested Path Table\*\*  
+Each mathematical concept has pedagogical parallels you already use:
 
-| Stage | Topics | Build To | Time Est. |  
+**SPD Metrics** → Concept mapping where connections matter more than raw features  
+**Constraints** → Non-negotiable classroom rules that enable freedom within structure  
+**Lyapunov Stability** → Ensuring group discussions converge rather than spiral  
+**Shadow Prices** → Understanding the cost of relaxing a rule ("what if we extended the deadline?")  
+**Coherence** → Building on past successful lesson structures  
+**Trust Regions** → Not changing too much at once when iterating curriculum  
+**Calibration** → Being honest about what we know vs. what we're guessing  
+**Boundary Detection** → Recognizing when students are genuinely confused vs. making careless errors
 
-|-------|--------|----------|-----------|  
+For concrete teaching activities using these concepts, see [[Educators#Classroom Applications]].
 
-| \*\*Base\*\* | SPD + Constraints | Space \& rules. | 20 mins. |  
+---
 
-| \*\*Motion\*\* | Lyapunov + Trust Regions | Safe navigation. | 15 mins. |  
+## For Engineers: Implementation Notes
 
-| \*\*Judgment\*\* | KDE/Coherence + Uncertainty + Boundary/EMA | Signal smarts. | 25 mins. |  
+**Where to start**: Clone the repo, run `python examples/synth_bench.py` to see SPD metrics in action on synthetic clusters.
 
+**Key files**:
+- `src/compitum/metric.py` - Riemannian distance computation and online learning
+- `src/compitum/constraints.py` - Feasibility checking and shadow price approximation
+- `src/compitum/control.py` - Lyapunov-based trust region controller
+- `src/compitum/coherence.py` - Kernel density estimation for evidence
+- `src/compitum/boundary.py` - Gap and entropy-based ambiguity detection
+- `src/compitum/predictors.py` - Calibrated uncertainty quantification
 
+**Testing**: Each component has unit tests. Run `pytest tests/test_metric.py` to verify SPD properties.
 
-<details>
+**Ablations**: Use CLI flags `--no-metric-update` and `--no-controller` to disable components and measure their contribution.
 
-<summary>Gotchas Table (Collapsible: Index Nav)</summary>
+For step-by-step setup, see [[Getting Started]].
 
+---
 
+## For Researchers: Theoretical Grounding
 
-| Issue | Symptom | Fix | Analogy |  
+Compitum builds on established theory:
 
-|-------|---------|-----|---------|  
+**Riemannian optimization**: Absil et al. (2008), *Optimization Algorithms on Matrix Manifolds*  
+**Convex constraints**: Boyd & Vandenberghe (2004), *Convex Optimization*  
+**Lyapunov stability**: Khalil (2002), *Nonlinear Systems*  
+**Shadow prices**: Rockafellar (1970), *Convex Analysis*  
+**Kernel methods**: Scott (2015), *Multivariate Density Estimation*  
+**Trust regions**: Nocedal & Wright (2006), *Numerical Optimization*  
+**Calibration**: Gneiting & Raftery (2007), "Strictly Proper Scoring Rules"
 
-| \*\*Path Skip\*\* | Jump to advanced, lost. | Follow seq; cross-link via "See Also." | Skipping warm-up—pull a muscle. |  
+Our contribution is not inventing these techniques but **integrating them into a coherent system with closed-loop learning guarantees**.
 
-| \*\*Formal Overload\*\* | Math walls up. | Intuition first; expand sketches only. | Dense fog—headlights on low beam. |  
+Key theoretical results:
+- Metric updates decrease a Lyapunov function (proven convergence under bounded observer assumptions)
+- Trust region controller prevents unbounded drift (proof sketch in control.py docstrings)
+- Constraint solver finds optimal feasible model or reports infeasibility with violation details
 
-| \*\*Missing Ref\*\* | "Who's Rockafellar?" | Readings per page; quick wiki-search. | Unsigned note—check the postmark. |  
+For full proofs and ablation studies, see our technical reports in `docs/theory/`.
 
-| \*\*Code Mismatch\*\* | v1.0 no "kde()". | Pin tag; watch \[\[Roadmap]]. | Old recipe—update ingredients. |  
+---
 
+## Common Questions
 
+**Q: Do I need to understand all the math to use Compitum?**  
+A: No. The system works out of the box. This section exists for those who want to understand *why* it works or need to debug unusual behavior.
 
-</details>
+**Q: Which topic should I read first?**  
+A: Start with [[Math: SPD Metrics and Riemannian Geometry]]. Everything else builds on understanding that distance isn't Euclidean.
 
+**Q: Can I skip the formal sections?**  
+A: Yes. Read intuition and Compitum implementation. Return to formal sections only when you need deeper understanding.
 
+**Q: Why no full derivations?**  
+A: This is a practitioner's reference, not a textbook. We cite canonical sources for complete treatments. Our focus is showing how theory connects to implementation.
 
-\## Next Steps: Your Loop
+**Q: What if I find an error?**  
+A: Open an issue on GitHub. Mathematical rigor requires community scrutiny.
 
-\- \*\*Pick a Primer\*\*: Start \[\[Math-SPD-Metrics-and-Riemannian-Geometry]]—embed a toy prompt, compute d.
+---
 
-\- \*\*Path a Page\*\*: Follow one topic to code; tweak a param, trace the shift.
+## What This Is Not
 
-\- \*\*Contribute\*\*: Stub a gap (e.g., Thompson priors)? PR with structure match.
+**Not a tutorial**: We don't teach Riemannian geometry from scratch. We explain how Compitum uses it.
 
+**Not a textbook**: We don't prove every theorem. We cite proofs and sketch key results.
 
+**Not implementation documentation**: For API details, see [[API Reference]]. This section explains *mathematical* design choices.
 
-See also: \[\[Philosophy]] for math ethos; \[\[Design-Notes]] for integrations; \[\[Glossary]] for cross-terms; \[\[API-Reference]] for func sketches.
+**Not optional reading for contributors**: If you're modifying core algorithms, you need to understand the mathematical guarantees you might be breaking.
 
+---
+
+## Next Steps
+
+**If you're new**: Start with [[Math: SPD Metrics and Riemannian Geometry]], then work through Stage 1.
+
+**If you're debugging**: Check the pitfall column in the reference table, then read the relevant topic page.
+
+**If you're researching**: Read all topic pages in sequence, then dive into `docs/theory/` for proofs.
+
+**If you're teaching**: See [[Educators#Control of Error in Practice]] for connections between these mathematical concepts and pedagogical principles.
+
+---
+
+## See Also
+
+- [[Educators]] - How mathematical concepts map to teaching practice
+- [[Getting Started]] - Set up Compitum and run examples
+- [[Examples]] - Working code demonstrating each component
+- [[Philosophy]] - Why we chose these mathematical tools
+- [[Glossary]] - Quick definitions of technical terms
+- [[API Reference]] - Function signatures and parameters
+
+---
+
+## A Note on Notation
+
+We use standard notation where possible:
+
+- Vectors: lowercase bold (**x**, **y**)
+- Matrices: uppercase bold (**M**, **A**)
+- Scalars: lowercase italic (*α*, *β*)
+- Sets: uppercase script (𝒳, 𝒴)
+
+When notation conflicts with code (e.g., `beta_d` in code vs. *βd* in math), we note it explicitly.
+
+Code comments include equation references when implementing formulas, making it easy to trace between math and implementation.
+
+---
+
+*This section formalizes what educators already know works. The mathematics proves it. The code implements it. The certificates demonstrate it.*

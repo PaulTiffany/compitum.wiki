@@ -463,21 +463,21 @@ Limitation: Parallels simplify; apply with domain data.
 ```mermaid
 graph LR
     subgraph Tight
-        T0[h = 0.01 (Narrow)]
+        T0[h = 0.01 – Narrow]
         A1[Fragmented Detail]
         A2[Noise Amplification]
         A3[Uneven Estimates]
     end
 
     subgraph Balanced
-        B0[h = 0.1 (Appropriate)]
+        B0[h = 0.1 – Appropriate]
         B1[Clear Forms]
         B2[Balanced Detail]
         B3[Consistent Scores]
     end
 
     subgraph Wide
-        C0[h = 1.0 (Broad)]
+        C0[h = 1.0 – Broad]
         C1[Over-Smoothed]
         C2[Lost Edges]
         C3[Uniform Levels]

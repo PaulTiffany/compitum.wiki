@@ -419,31 +419,31 @@ Cluster by density for instruction.
 
 ```mermaid
 graph LR
-    subgraph Tight[h = 0.01 (Narrow)]
+    subgraph Tight: h = 0.01 (Narrow)
         A1[Fragmented Detail]
         A2[Noise Amplification]
         A3[Uneven Estimates]
     end
-```
-    
-    subgraph Balanced[h = 0.1 (Appropriate)]
+
+    subgraph Balanced: h = 0.1 (Appropriate)
         B1[Clear Forms]
         B2[Balanced Detail]
         B3[Consistent Scores]
     end
-    
-    subgraph Wide[h = 1.0 (Broad)]
+
+    subgraph Wide: h = 1.0 (Broad)
         C1[Over-Smoothed]
         C2[Lost Edges]
         C3[Uniform Levels]
     end
-    
+
     Tight -.-> Balanced
     Balanced -.-> Wide
-    
+
     style Tight fill:#fce4ec,stroke:#c2185b
     style Balanced fill:#e8f5e9,stroke:#1b5e20
     style Wide fill:#e3f2fd,stroke:#01579b
+
 
 Caption: Bandwidth effects. Alt text: Graph with three subgraphs, 9 nodes, pink tight, green balanced, blue wide.
 

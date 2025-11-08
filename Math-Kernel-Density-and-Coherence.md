@@ -25,9 +25,9 @@ graph TD
     F[Query q] --> C
     C --> D
     D --> G{log p-hat_q_z}
-    G --> |"> -1"| H[High: On-Manifold]
-    G --> |"-1 to -3"| I[Moderate: Edge]
-    G --> |"< -3"| J[Low: Off-Manifold]
+    G --> |> -1| H[High: On-Manifold]
+    G --> |-1 to -3| I[Moderate: Edge]
+    G --> |< -3| J[Low: Off-Manifold]
     
     H --> K[Utility Boost]
     I --> K
@@ -98,10 +98,10 @@ K(u) = (2 \pi)^{-d/2} \exp\left( - \frac{\|u\|^2}{2} \right)
 
 ```mermaid
 graph TD
-    A1956[Rosenblatt 1956<br/>Histogram Smoother] --> A1962[Parzen 1962<br/>Kernel Extension]
-    A1962 --> A1986[Silverman 1986<br/>Bandwidth Optimization]
-    A1986 --> A1992[Scott 1992<br/>Multivariate Refinements]
-    A1992 --> A2000[Riemannian KDE 2000s<br/>Compitum Approach]
+    A1956[Rosenblatt 1956\nHistogram Smoother] --> A1962[Parzen 1962\nKernel Extension]
+    A1962 --> A1986[Silverman 1986\nBandwidth Optimization]
+    A1986 --> A1992[Scott 1992\nMultivariate Refinements]
+    A1992 --> A2000[Riemannian KDE 2000s\nCompitum Approach]
 ```
 *Caption: Key milestones. Alt text: Timeline with five entries from 1956 to 2000s, descriptions.*
 
@@ -134,19 +134,19 @@ graph TD
 ```mermaid
 graph LR
     subgraph Input[Input Space]
-        A[Anisotropic<br/>SPD Metric M]
-        B[Distorted<br/>Coordinates]
+        A[Anisotropic\nSPD Metric M]
+        B[Distorted\nCoordinates]
     end
     
     subgraph Transform[Whitening]
-        C[Eigendecomposition<br/>M = U Lambda U^T]
-        D[Inverse Square Root<br/>M^{-1/2} = U Lambda^{-1/2} U^T]
-        E[Transform<br/>Z = X M^{-1/2}]
+        C[Eigendecomposition\nM = U Lambda U^T]
+        D[Inverse Square Root\nM^{-1/2} = U Lambda^{-1/2} U^T]
+        E[Transform\nZ = X M^{-1/2}]
     end
     
     subgraph Output[Whitened Space]
-        F[Isotropic<br/>Identity Metric]
-        G[Even<br/>Distances]
+        F[Isotropic\nIdentity Metric]
+        G[Even\nDistances]
     end
     
     A --> C
@@ -597,7 +597,7 @@ Limitation: Fixes for standard cases; log for unique.
 ### Bandwidth Optimization Workflow
 
 ```mermaid
-flowchart TD
+graph TD
     START[Start KDE Tuning] --> SPLIT[Split: 80% train, 20% val]
     SPLIT --> GRID[Grid h]
     GRID --> H1[h=0.05]

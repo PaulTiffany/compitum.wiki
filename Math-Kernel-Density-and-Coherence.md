@@ -25,9 +25,9 @@ graph TD
     F[Query q] --> C
     C --> D
     D --> G{log p-hat_q_z}
-    G -->|> -1| H[High: On-Manifold]
-    G -->|-1 to -3| I[Moderate: Edge]
-    G -->|< -3| J[Low: Off-Manifold]
+    G --> |"> -1"| H[High: On-Manifold]
+    G --> |"-1 to -3"| I[Moderate: Edge]
+    G --> |"< -3"| J[Low: Off-Manifold]
     
     H --> K[Utility Boost]
     I --> K

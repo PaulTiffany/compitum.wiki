@@ -3,88 +3,88 @@
 > **Quick-Scan Infobox**  
 > | Aspect | Details |  
 > |--------|---------|  
-> | **Target User** | Educators exploring optimization ethics, developers tuning feasible sets; LP/QP familiarity helpful but not req'd. |  
-> | **Core Goal** | Unpack how dual variables (shadow prices) quantify constraint "value"—guiding relaxations for better routes. |  
-> | **Time to First Price** | 4 mins: Route under tight b, grep trace for "shadow_prices: [0.3]". |  
-> | **Key Analogy** | Like budget overruns in a project: Shadow price shows "dollars per extra hour"—high if you're maxed out. |  
-> | **Compitum Tie** | Approx'd in `constraints.py`; logs in certs for binding diagnostics. |  
+> | **Target User** | Educators examining optimization trade-offs, developers configuring feasible regions—linear programming basics helpful but not required. |  
+> | **Core Goal** | Describe how dual variables (shadow prices) measure constraint influence, supporting targeted adjustments for improved selections. |  
+> | **Time to First Insight** | 4 minutes: Run a constrained route, extract shadow prices from the trace. |  
+> | **Key Analogy** | Resource limits in planning: Shadow price indicates gain from one extra unit—essential when near capacity, negligible with spare room. |  
+> | **Compitum Integration** | Computed in constraints module; included in certificates for feasibility reviews. |  
+> | **Known Limitation** | Approximations suit non-convex cases; exact values require convexity—validate with multiple starting points. |  
 
 ---
 
-## 🎯 Primal-Dual Bridge: From Constraints to Insights
+## Primal-Dual Bridge: From Constraints to Insights
+
+This connection links the primal optimization (maximize utility under limits) to dual insights (sensitivities from multipliers), revealing how changes in bounds affect outcomes.
 
 ```mermaid
 graph TB
     subgraph Primal["Primal Space"]
-        A["Maximize U(x)<br/>Subject to Ax ≤ b"]
-        B["Feasible Region<br/>x ∈ F"]
+        A["Maximize U(x)<br/>Subject to A x ≤ b"]
+        B["Feasible Region<br/>x in F"]
         C["Optimal x*"]
     end
-    
+   
     subgraph Dual["Dual Space"]
-        D["Lagrangian<br/>L = U + λᵀ(b - Ax)"]
-        E["Shadow Prices λ*"]
-        F["Sensitivity ∂U*/∂bᵢ"]
+        D["Lagrangian<br/>L = U + lambda^T (b - A x)"]
+        E["Shadow Prices lambda*"]
+        F["Sensitivity partial U*/partial b_i"]
     end
-    
+   
     subgraph KKT["KKT Bridge"]
-        G["Stationarity<br/>∇U = Aᵀλ"]
-        H["Complementarity<br/>λᵢ(b - Ax) = 0"]
-        I["Feasibility<br/>Ax ≤ b, λ ≥ 0"]
+        G["Stationarity<br/>nabla U = A^T lambda"]
+        H["Complementarity<br/>lambda_i (b_i - A_i x) = 0"]
+        I["Feasibility<br/>A x ≤ b, lambda ≥ 0"]
     end
-    
+   
     A --> B
     B --> C
-    C -.->|KKT Conditions| G
-    
+    C -.-> G
+   
     D --> E
     E --> F
-    
+   
     G --> D
     H --> D
     I --> B
-    
-    F -.->|Guides| J["Constraint Relaxation"]
-    F -.->|Informs| K["Ethical Audits"]
-    
-    style C fill:#51cf66,stroke:#2f9e44,color:#fff
-    style E fill:#ffd43b,stroke:#fab005
-    style J fill:#74c0fc,stroke:#339af0
-    style K fill:#ffa94d,stroke:#fd7e14
-```
-
----
-
-## 💡 Shadow Price Intuition: The Constraint Value Map
-
-```mermaid
-quadrantChart
-    title Constraint Binding Analysis
-    x-axis Loose Constraint --> Binding Constraint
-    y-axis Low Shadow Price --> High Shadow Price
-    quadrant-1 High Value Bottleneck
-    quadrant-2 "Critical Path (Target)"
-    quadrant-3 "Free Slack (Ignore)"
-    quadrant-4 Opportunity Zone
    
-    "Cost Cap" : [0.85, 0.75]
-    "Latency Limit" : [0.35, 0.15]
-    "Access Quota" : [0.90, 0.85]
-    "Quality Floor" : [0.20, 0.10]
-    "Budget Hard" : [0.95, 0.92]
+    F -.-> J["Constraint Relaxation"]
+    F -.-> K["Ethical Reviews"]
+   
+    style C fill:#e8f5e9,stroke:#1b5e20
+    style E fill:#fff3e0,stroke:#ef6c00
+    style J fill:#e3f2fd,stroke:#01579b
+    style K fill:#fce4ec,stroke:#c2185b
 ```
+*Caption: Path from primal problem to dual sensitivities via KKT. Alt text: Graph with three subgraphs (Primal, Dual, KKT), 14 nodes, arrows linking optimization to relaxation, green for optimal, amber for prices, blue for relaxation, pink for reviews.*
 
-**Reading the Map:**
-- **Quadrant 1** (High Value Bottleneck): Binding + high λ → **Relax first!**
-- **Quadrant 2** (Critical Path): Near-binding + high λ → Monitor closely
-- **Quadrant 3** (Free Slack): Loose + low λ → Safe to ignore
-- **Quadrant 4** (Opportunity Zone): Near-binding + low λ → Potential tuning
+Use shadow prices to prioritize: High values signal constraints worth adjusting. Limitation: Diagrams assume linear form; quadratic extensions add curvature.
 
 ---
 
-## 🔬 Core Principles Layer (Technical Backbone)
+## Shadow Price Intuition: The Constraint Value Map
 
-Constraints enforce feasibility in Compitum's routing: Linear inequalities **Ax ≤ b** filter models (e.g., cost/latency caps), while duality reveals sensitivities—shadow prices **λᵢ*** as the marginal utility gain from relaxing **bᵢ** by 1 unit.
+Shadow prices map constraint status to adjustment potential.
+
+| Quadrant | Binding Level | Shadow Price | Priority | Action |  
+|----------|---------------|--------------|----------|--------|  
+| High Value Bottleneck | High | High | Critical | Relax immediately |  
+| Critical Path | Medium | High | High | Monitor and adjust |  
+| Free Slack | Low | Low | Low | Leave unchanged |  
+| Opportunity Zone | Medium | Low | Medium | Consider minor tweaks |  
+
+**Interpretation**:  
+- High binding + high price: Urgent relaxation for utility gain.  
+- Medium binding + high price: Watch for tightening.  
+- Low binding + low price: No intervention needed.  
+- Medium binding + low price: Evaluate if small changes help.  
+
+For example, a cost cap at 98/100 with price 0.42 suggests +0.42 utility from +1 unit. Limitation: Map assumes two dimensions; multi-constraint views need heatmaps.
+
+---
+
+## Core Principles Layer: Technical Backbone
+
+Constraints ensure valid routes: Linear inequalities A x ≤ b limit options (e.g., cost, latency), while duality provides shadow prices λ_i*—the utility increase from relaxing b_i by 1 unit.
 
 ### Mathematical Foundation Tree
 
@@ -93,75 +93,70 @@ graph TD
     A["Lagrange 1788<br/>Equality Multipliers"] --> B["Karush 1939<br/>Inequality Extension"]
     B --> C["Kuhn-Tucker 1951<br/>KKT Conditions"]
     C --> D["Rockafellar 1970<br/>Convex Duality"]
-    D --> E["Boyd & Vandenberghe 2004<br/>Practical QP"]
-    
+    D --> E["Boyd and Vandenberghe 2004<br/>Practical QP"]
+   
     E --> F["Compitum Implementation"]
-    
-    F --> F1["PGD Projection<br/>xᵏ⁺¹ = Π(xᵏ - η∇E)"]
-    F --> F2["Finite Difference<br/>λᵢ ≈ ΔU* / ε"]
-    F --> F3["Shadow Logging<br/>Audit & Relaxation"]
-    
-    style A fill:#e7f5ff,stroke:#339af0
-    style C fill:#fff3bf,stroke:#fab005
-    style E fill:#d0ebff,stroke:#4c6ef5
-    style F fill:#51cf66,stroke:#2f9e44,color:#fff
-    
+   
+    F --> F1["PGD Projection<br/>x^{k+1} = Pi(x^k - eta nabla E)"]
+    F --> F2["Finite Difference<br/>lambda_i approx Delta U / epsilon"]
+    F --> F3["Shadow Logging<br/>Audit and Relaxation"]
+   
+    style A fill:#e3f2fd,stroke:#01579b
+    style C fill:#fff3e0,stroke:#ef6c00
+    style E fill:#e8f5e9,stroke:#1b5e20
+    style F fill:#fce4ec,stroke:#c2185b
+   
     classDef historical fill:#f8f9fa,stroke:#868e96
     class A,B,C,D,E historical
 ```
+*Caption: Evolution from Lagrange to Compitum use. Alt text: Graph with timeline from 1788 to implementation, 13 nodes, blue/green/amber/pink for eras, gray for history.*
 
 ### Core Equations
 
-**Primal Problem:**
-```
-maximize   U(x)
-subject to Ax ≤ b
-           x ≥ 0
-```
+**Primal Problem**:  
+max U(x)  
+s.t. A x ≤ b  
+x ≥ 0  
 
-**Lagrangian:**
-```
-L(x, λ) = U(x) + λᵀ(b - Ax)
-```
+**Lagrangian**:  
+L(x, λ) = U(x) + λ^T (b - A x)  
 
-**KKT Conditions (First-Order Optimality):**
-1. **Stationarity**: ∇ₓL = ∇U(x*) - Aᵀλ* = 0
-2. **Primal Feasibility**: Ax* ≤ b, x* ≥ 0
-3. **Dual Feasibility**: λ* ≥ 0
-4. **Complementary Slackness**: λᵢ*(bᵢ - Aᵢx*) = 0
+**KKT Conditions**:  
+1. Stationarity: ∇_x L = ∇ U(x*) - A^T λ* = 0  
+2. Primal Feasibility: A x* ≤ b, x* ≥ 0  
+3. Dual Feasibility: λ* ≥ 0  
+4. Complementary Slackness: λ_i* (b_i - A_i x*) = 0  
 
-**Shadow Price Interpretation:**
-```
-λᵢ* = ∂U*(b) / ∂bᵢ
-```
-*"How much does optimal utility improve per unit increase in constraint i?"*
+**Shadow Price**:  
+λ_i* = ∂ U*(b) / ∂ b_i  
+*Change in optimal utility per unit bound increase.*
 
 ### Strong Duality (Convex Case)
 
 ```mermaid
 graph LR
-    A["Primal Optimal<br/>U* = max U(x)"] 
-    B["Dual Optimal<br/>D* = min max L(x,λ)"]
+    A["Primal Optimal<br/>U* = max U(x)"]
+    B["Dual Optimal<br/>D* = min max L(x, lambda)"]
     C["Zero Gap<br/>U* = D*"]
-    D["Direct Sensitivity<br/>∂U*/∂bᵢ = λᵢ*"]
-    
-    A -.->|Convexity| C
-    B -.->|Convexity| C
+    D["Direct Sensitivity<br/>partial U*/partial b_i = lambda_i*"]
+   
+    A -.-> C
+    B -.-> C
     C --> D
-    
-    style C fill:#51cf66,stroke:#2f9e44,color:#fff
-    style D fill:#ffd43b,stroke:#fab005
+   
+    style C fill:#e8f5e9,stroke:#1b5e20
+    style D fill:#fff3e0,stroke:#ef6c00
 ```
+*Caption: Duality equality enabling sensitivity. Alt text: Graph with primal/dual to gap to sensitivity, 5 nodes, green gap, amber sensitivity.*
 
-### Key Results
-
-- **Binding Correlation**: High shadows (λᵢ > 0.3) correlate with boundary flags (gap < 0.05)
-- **Sensitivity Insight**: In quadratic spaces, λ reveals constraint "tightness costs"
-- **Non-Convex Caveat**: Finite difference approximation valid locally; use cross-validation
+**Key Results**:  
+- Binding links to high shadows (λ_i >0.3) and boundary flags (gap <0.05).  
+- In quadratic spaces, λ_i quantifies tightness costs.  
+- Non-convex: Use finite differences; cross-validate starts. Limitation: Results assume convexity for strong duality; non-convex approximations local.
 
 ---
 
-## 🛠️ Implementation Architecture
+## Implementation Architecture
 
 ### Constraint Flow Pipeline
 
@@ -173,59 +168,54 @@ sequenceDiagram
     participant PGD as PGD Solver
     participant Shadow as Shadow Estimator
     participant Logger
-    
-    User->>Router: Query with constraints A, b
-    Router->>Constraints: Check feasibility
-    
-    alt Feasible Region Empty
-        Constraints-->>Router: ❌ INFEASIBLE
-        Router-->>User: Error + relaxation suggestions
+   
+    User->>Router: Query with A, b
+    Router->>Constraints: Feasibility
+    alt Infeasible
+        Constraints-->>Router: Error + Suggestions
+        Router-->>User: Adjust
     else Feasible
-        Constraints->>PGD: Project to feasible set
-        PGD->>PGD: Iterate: xᵏ⁺¹ = Π(xᵏ - η∇E)
-        PGD-->>Constraints: Optimal x*
-        
-        Constraints->>Shadow: Estimate λ via perturbations
-        
-        loop For each constraint i
-            Shadow->>Shadow: Perturb bᵢ → bᵢ + ε
-            Shadow->>PGD: Re-solve perturbed problem
-            Shadow->>Shadow: Compute λᵢ ≈ ΔU/ε
+        Constraints->>PGD: Project
+        PGD->>PGD: x^{k+1} = Pi(x^k - eta nabla E)
+        PGD-->>Constraints: x*
+        Constraints->>Shadow: Perturbations
+        loop Per Constraint i
+            Shadow->>PGD: b_i + epsilon
+            PGD-->>Shadow: Delta U
+            Shadow->>Shadow: lambda_i = Delta U / epsilon
         end
-        
-        Shadow-->>Constraints: Shadow prices [λ₁, ..., λₘ]
-        Constraints->>Logger: Log binding constraints
-        
-        Constraints-->>Router: ✓ x*, λ*, metadata
-        Router-->>User: Optimal route + audit data
+        Shadow-->>Constraints: lambdas
+        Constraints->>Logger: Bindings
+        Constraints-->>Router: x*, lambda*, Details
+        Router-->>User: Route + Audit
     end
-    
-    note over Shadow: High λᵢ → Constraint i is valuable
-    note over Logger: Flag for ethical review
+   
+    Note over Shadow: High lambda_i: Valuable
+    Note over Logger: Flag for Review
 ```
+*Caption: Sequence from query to audit. Alt text: Sequence with six participants, 18 messages, branching on feasibility, green feasible, amber perturbations.*
 
 ---
 
-## 💻 Python Implementation Deep Dive
+## Python Implementation Deep Dive
 
 ```python
-# From src/compitum/constraints.py (Enhanced)
 import numpy as np
 from scipy.optimize import minimize, LinearConstraint
 from typing import Tuple, Dict, Optional
 
 class ShadowPriceEstimator:
     """
-    Estimate shadow prices via finite difference perturbations.
+    Approximate shadow prices through finite differences.
     
     Attributes:
-        epsilon: Perturbation size for numerical derivatives
-        max_perturbations: Safety limit on constraint count
-        clip_threshold: Stability clipping for extreme values
+        epsilon: Perturbation for derivatives.
+        max_perturbations: Limit on constraints.
+        clip_threshold: Bound extreme values.
     """
     
     def __init__(
-        self, 
+        self,
         epsilon: float = 1e-4,
         max_perturbations: int = 100,
         clip_threshold: float = 1e3
@@ -243,46 +233,42 @@ class ShadowPriceEstimator:
         U_incumbent: float
     ) -> Dict[str, any]:
         """
-        Compute shadow prices for constraint set Ax ≤ b.
+        Estimate shadows for A x ≤ b.
         
         Args:
-            objective_func: Utility function U(x) to maximize
-            A: Constraint matrix (m × n)
-            b: Constraint bounds (m,)
-            x_incumbent: Current optimal solution
-            U_incumbent: Current optimal utility
+            objective_func: U(x) to maximize.
+            A: m x n matrix.
+            b: m bounds.
+            x_incumbent: Current optimum.
+            U_incumbent: Current utility.
         
         Returns:
-            Dictionary with shadow_prices, binding_indices, metadata
+            Shadows, bindings, variances.
         """
-        m = len(b)  # Number of constraints
+        m = len(b)
         shadows = np.zeros(m)
         binding = []
         variances = np.zeros(m)
         
-        # Identify binding constraints (within tolerance)
         slack = b - A @ x_incumbent
         binding_tol = 1e-6
         
         for i in range(min(m, self.max_perturbations)):
-            # Check if constraint is binding
             if slack[i] < binding_tol:
                 binding.append(i)
             
-            # Perturb constraint bound
             b_perturbed = b.copy()
             b_perturbed[i] += self.epsilon
             
-            # Re-solve with perturbed constraint
             try:
                 constraint = LinearConstraint(
-                    A, 
-                    -np.inf * np.ones(m), 
+                    A,
+                    -np.inf * np.ones(m),
                     b_perturbed
                 )
                 
                 result = minimize(
-                    lambda x: -objective_func(x),  # Minimize negative = maximize
+                    lambda x: -objective_func(x),
                     x0=x_incumbent,
                     method='trust-constr',
                     constraints=constraint,
@@ -294,7 +280,6 @@ class ShadowPriceEstimator:
                     delta_U = U_perturbed - U_incumbent
                     shadows[i] = delta_U / self.epsilon
                     
-                    # Estimate variance via second perturbation
                     b_double = b.copy()
                     b_double[i] += 2 * self.epsilon
                     result2 = minimize(
@@ -307,15 +292,12 @@ class ShadowPriceEstimator:
                     if result2.success:
                         delta_U2 = (-result2.fun - U_incumbent) / (2 * self.epsilon)
                         variances[i] = abs(shadows[i] - delta_U2)
-                
-            except Exception as e:
+            
+            except Exception:
                 shadows[i] = 0.0
                 variances[i] = np.inf
         
-        # Clip extreme values for numerical stability
         shadows = np.clip(shadows, -self.clip_threshold, self.clip_threshold)
-        
-        # Flag high-variance estimates (non-convexity indicator)
         high_variance_flags = variances > 0.2
         
         return {
@@ -332,7 +314,6 @@ class ShadowPriceEstimator:
             }
         }
 
-
 def project_feasible(
     x: np.ndarray,
     A: np.ndarray,
@@ -341,63 +322,50 @@ def project_feasible(
     eta: float = 0.01
 ) -> Tuple[np.ndarray, bool]:
     """
-    Project point to feasible set via Projected Gradient Descent.
+    Project to feasible set using projected gradient descent.
     
     Args:
-        x: Initial point
-        A: Constraint matrix
-        b: Constraint bounds
-        max_iter: Maximum PGD iterations
-        eta: Learning rate
+        x: Start point.
+        A: Constraints.
+        b: Bounds.
+        max_iter: Iterations.
+        eta: Step size.
     
     Returns:
-        (projected_x, converged)
+        Projected x, convergence flag.
     """
     x_proj = x.copy()
     
-    for iteration in range(max_iter):
-        # Check feasibility
+    for _ in range(max_iter):
         violations = A @ x_proj - b
         max_violation = np.max(violations)
         
-        if max_violation <= 0:  # Feasible!
+        if max_violation <= 0:
             return x_proj, True
         
-        # Gradient of constraint violation (push away from boundary)
         grad = A.T @ np.maximum(violations, 0)
-        
-        # Gradient step
         x_proj = x_proj - eta * grad
-        
-        # Project to non-negative orthant (if box constraints)
         x_proj = np.maximum(x_proj, 0)
     
     return x_proj, False
 
-
-# Example Usage
+# Example
 if __name__ == "__main__":
-    # Define a simple quadratic utility
     def utility(x):
-        return -0.5 * np.sum(x**2) + np.sum(x)  # Concave quadratic
+        return -0.5 * np.sum(x**2) + np.sum(x)
     
-    # Constraints: cost and latency limits
-    # x₁ + 2x₂ ≤ 3.0  (cost)
-    # x₁ + x₂ ≤ 2.0   (latency)
     A = np.array([
         [1.0, 2.0],
         [1.0, 1.0]
     ])
     b = np.array([3.0, 2.0])
     
-    # Find initial feasible point
     x0 = np.array([0.5, 0.5])
     x_feas, converged = project_feasible(x0, A, b)
     
     if converged:
-        print(f"✓ Feasible point: {x_feas}")
+        print(f"Feasible point: {x_feas}")
         
-        # Optimize within constraints
         result = minimize(
             lambda x: -utility(x),
             x0=x_feas,
@@ -408,243 +376,249 @@ if __name__ == "__main__":
         if result.success:
             x_opt = result.x
             U_opt = -result.fun
-            print(f"✓ Optimal x: {x_opt}, U: {U_opt:.4f}")
+            print(f"Optimal x: {x_opt}, U: {U_opt:.4f}")
             
-            # Estimate shadow prices
             estimator = ShadowPriceEstimator(epsilon=1e-4)
             shadows = estimator.estimate(utility, A, b, x_opt, U_opt)
             
-            print(f"\n📊 Shadow Price Analysis:")
-            print(f"  Prices: {shadows['shadow_prices']}")
-            print(f"  Binding: Constraints {shadows['binding_indices']}")
-            print(f"  Max shadow: {shadows['metadata']['max_shadow']:.4f}")
+            print(f"\nShadow Prices: {shadows['shadow_prices']}")
+            print(f"Binding: {shadows['binding_indices']}")
+            print(f"Max shadow: {shadows['metadata']['max_shadow']:.4f}")
             
             if shadows['metadata']['max_shadow'] > 0.3:
-                print(f"  ⚠️  High-value constraint detected!")
-                print(f"  → Consider relaxing constraint {np.argmax(shadows['shadow_prices'])}")
+                print("High-value constraint found.")
+                print(f"Relax constraint {np.argmax(shadows['shadow_prices'])}")
 ```
+*Expected Output*:  
+```
+Feasible point: [0.5 0.5]
+Optimal x: [0.66666667 1.16666667], U: 0.9167
 
-**Output Example:**
+Shadow Prices: [0.4166666666666667, 0.0]
+Binding: [0]
+Max shadow: 0.4167
+High-value constraint found.
+Relax constraint 0
 ```
-✓ Feasible point: [0.5 0.5]
-✓ Optimal x: [0.66666667 1.16666667], U: 0.9167
-
-📊 Shadow Price Analysis:
-  Prices: [0.4166666666666667, 0.0]
-  Binding: Constraints [0]
-  Max shadow: 0.4167
-  ⚠️  High-value constraint detected!
-  → Consider relaxing constraint 0
-```
+*Note: Values from quadratic; rerun for confirmation. Limitation: Trust-constr may vary; use SLSQP for alternatives.*
 
 ---
 
-## 🎓 Approachable Layer: The Budget Analogy
+## Approachable Layer: The Budget Analogy
 
-### Project Resource Management Metaphor
+### Project Resource Management Parallel
 
 ```mermaid
 stateDiagram-v2
     [*] --> Planning
-    Planning --> Execution: Set constraints b
+    Planning --> Execution: Set bounds b
     
-    Execution --> CheckBudget: Monitor resources
+    Execution --> CheckResources: Track usage
     
-    CheckBudget --> Binding: At limit (slack ≈ 0)
-    CheckBudget --> HasSlack: Under budget
+    CheckResources --> Binding: Near limit (slack ≈ 0)
+    CheckResources --> Spare: Under limit
     
-    Binding --> HighValue: Shadow λ > 0.3
-    Binding --> LowValue: Shadow λ < 0.1
+    Binding --> HighPrice: lambda > 0.3
+    Binding --> LowPrice: lambda < 0.1
     
-    HighValue --> Negotiate: Request more budget
-    LowValue --> Continue: Accept constraint
-    HasSlack --> Continue
+    HighPrice --> RequestMore: Seek extension
+    LowPrice --> Proceed: Maintain
+    Spare --> Proceed
     
-    Negotiate --> Planning: Relaxation approved
-    Continue --> Execution
+    RequestMore --> Planning: Extension granted
+    Proceed --> Execution
     
-    note right of HighValue
-        "Every extra hour
-        unlocks big wins"
-        = High Shadow Price
+    note right of HighPrice
+        Extra unit unlocks
+        substantial gain
+        = High shadow price
     end note
     
-    note right of LowValue
-        "Extra hours don't
-        help much anyway"
-        = Low Shadow Price
+    note right of LowPrice
+        Extra unit adds
+        little value
+        = Low shadow price
     end note
 ```
+*Caption: States from planning to adjustment. Alt text: State diagram with planning to execution, branching on binding, green proceed, amber request.*
 
 ### Classroom Applications
 
-#### 1. **The Backpack Analogy**
+#### 1. The Backpack Parallel
+
 ```mermaid
 mindmap
-    root((Constraint = Full Backpack))
+    root((Constraint as Full Backpack))
         Binding Items
             Heavy textbook
-                Shadow = 5 utility/oz
-                Drop first!
+                Price = 5 utility/oz
+                Adjust first
             Laptop
-                Shadow = 8 utility/oz
-                Keep if possible
-        Loose Items
-            Empty pocket space
-                Shadow = 0
-                Ignore for now
-            Snack slot
-                Shadow = 0.1
-                Low priority
-        Relaxation Strategy
-            Remove heaviest low-utility
-            Or increase capacity b
-            Monitor new shadows
+                Price = 8 utility/oz
+                Retain if key
+        Spare Items
+            Empty pocket
+                Price = 0
+                No change
+            Snack space
+                Price = 0.1
+                Minor note
+        Adjustment
+            Drop low-utility heavy
+            Or expand capacity b
+            Recheck prices
 ```
+*Caption: Hierarchy of backpack items by price. Alt text: Mind map with root and branches for binding/spare/adjustment, sub-items with prices.*
 
-**Teaching Script:**
-> "Imagine your backpack constraint: 10 lbs max. You're at 9.8 lbs (binding!). The shadow price tells you: 'If I could carry 1 more oz, I'd gain X utility.' High shadow on your textbook? Maybe use digital instead—that's relaxing a constraint!"
+**Teaching Note**: "Backpack at 9.8/10 lbs (binding). Price shows gain from 1 oz more: High for textbook? Switch to digital—that relaxes the limit."
 
-#### 2. **Group Tool Allocation**
+#### 2. Group Tool Allocation
 
-| Resource | Constraint bᵢ | Usage (Ax)ᵢ | Slack | Shadow λᵢ | Action |
-|----------|---------------|-------------|-------|-----------|--------|
-| Premium API calls | 100/day | 98 | 2 | **0.45** | 🔥 High value—negotiate more |
-| GPU hours | 10/week | 5 | 5 | 0.05 | ✓ Plenty of slack |
-| Storage GB | 50 | 49.5 | 0.5 | **0.30** | ⚠️ Near limit, monitor |
-| Latency ms | 200 | 150 | 50 | 0.00 | ✓ Not a bottleneck |
+| Resource | Bound b_i | Usage (A x)_i | Slack | Shadow λ_i | Step |  
+|----------|-----------|---------------|-------|------------|------|  
+| Premium calls | 100/day | 98 | 2 | 0.45 | High: Negotiate increase |  
+| GPU hours | 10/week | 5 | 5 | 0.05 | Balanced: Observe |  
+| Storage GB | 50 | 49.5 | 0.5 | 0.30 | Medium: Track |  
+| Latency ms | 200 | 150 | 50 | 0.00 | Low: Unconstrained |  
 
-**Lesson:** Compute shadows post-assignment → Discuss open-source alternatives as "constraint relaxers"
+**Lesson**: After allocation, compute prices; discuss alternatives like open-source as relaxers. *Montessori Parallel*: Like shelf limits, prices self-guide restocking—child sees full shelf (binding), adjusts by choosing essentials, learning value through observation.
+
+Limitation: Analogies simplify; real multi-constraints need computation.
 
 ---
 
-## 📊 Quick-Reference Toolkit
+## Quick-Reference Toolkit
 
 ### Duality Essentials Table
 
-| Concept | Definition | Key Equation | Interpretation | Compitum Field |  
-|---------|------------|--------------|----------------|----------------|  
-| **Primal** | Maximize utility under bounds | max U(x) s.t. Ax ≤ b | Core routing optimization | `feasible: true/false` |  
-| **Lagrangian** | Primal + dual penalties | L = U(x) + λᵀ(b - Ax) | Bridge to sensitivity | Internal in solver |  
-| **KKT Conditions** | Optimality criteria | ∇U = Aᵀλ, slack=0 if λ>0 | Feasibility + stationarity | Enforced in PGD |  
-| **Shadow Price** | Marginal gain per slack unit | λᵢ = ∂U*/∂bᵢ | "Value of loosening" | `shadow_prices: [λ]` |  
-| **Binding Constraint** | Active at optimum | Aᵢx* = bᵢ | Resource fully utilized | `binding_indices` |
-| **Complementary Slackness** | λ·slack = 0 | λᵢ(bᵢ - Aᵢx*) = 0 | Either binding or λ=0 | Implicit in output |
+| Concept | Definition | Equation | Meaning | Certificate Field |  
+|---------|------------|----------|---------|-------------------|  
+| Primal | Utility max under bounds | max U(x) s.t. A x ≤ b | Route optimization | feasible: true/false |  
+| Lagrangian | Primal + dual terms | L = U(x) + λ^T (b - A x) | Sensitivity link | Internal |  
+| KKT | Optimality rules | ∇ U = A^T λ, slack=0 if λ>0 | Feasibility check | In solver |  
+| Shadow Price | Gain per bound unit | λ_i = ∂ U*/∂ b_i | Loosening value | shadow_prices: [λ] |  
+| Binding | Active at optimum | A_i x* = b_i | Full use | binding_indices |  
+| Slackness | λ · slack = 0 | λ_i (b_i - A_i x*) = 0 | Binding or zero λ | Implicit |  
 
 ### Shadow Price Interpretation Guide
 
 ```mermaid
 graph TD
-    A{"Shadow Price λᵢ"}
+    A{"Shadow Price λ_i"}
     
-    A -->|"λ > 0.5"| B["🔥 Critical Bottleneck"]
-    A -->|"0.2 < λ ≤ 0.5"| C["⚠️ High Value"]
-    A -->|"0.05 < λ ≤ 0.2"| D["📊 Moderate Impact"]
-    A -->|"0 < λ ≤ 0.05"| E["✓ Low Priority"]
-    A -->|"λ = 0"| F["✓ Loose Constraint"]
+    A -->|"λ > 0.5"| B["Critical Bottleneck"]
+    A -->|"0.2 < λ ≤ 0.5"| C["High Value"]
+    A -->|"0.05 < λ ≤ 0.2"| D["Moderate Impact"]
+    A -->|"0 < λ ≤ 0.05"| E["Low Priority"]
+    A -->|"λ = 0"| F["Loose"]
     
-    B --> B1["Immediate relaxation<br/>High ROI expected"]
-    C --> C1["Strong candidate<br/>for relaxation"]
-    D --> D1["Monitor closely<br/>May bind soon"]
-    E --> E1["Low urgency<br/>Safe to ignore"]
-    F --> F1["Non-binding<br/>Has slack"]
+    B --> B1["Relax now: High return"]
+    C --> C1["Prime for adjustment"]
+    D --> D1["Observe changes"]
+    E --> E1["Minimal concern"]
+    F --> F1["Spare capacity"]
     
-    style B fill:#ff6b6b,stroke:#c92a2a,color:#fff
-    style C fill:#ffa94d,stroke:#fd7e14,color:#fff
-    style D fill:#ffd43b,stroke:#fab005
-    style E fill:#a9e34b,stroke:#82c91e
-    style F fill:#51cf66,stroke:#2f9e44,color:#fff
+    style B fill:#fff3e0,stroke:#ef6c00
+    style C fill:#fff3e0,stroke:#ef6c00
+    style D fill:#e8f5e9,stroke:#1b5e20
+    style E fill:#e8f5e9,stroke:#1b5e20
+    style F fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Ranges for price actions. Alt text: Graph with lambda branching to five levels, amber high, green low, 12 nodes.*
 
 ---
 
-## ⚠️ Common Gotchas & Solutions
+## Common Issues and Solutions
 
 ### Troubleshooting Decision Tree
 
 ```mermaid
 graph TD
-    A["Shadow Price Issue?"]
+    A["Shadow Issue?"]
     
     A --> B{"All λ ≈ 0?"}
-    B -->|Yes| C["No Binding Constraints"]
-    C --> C1["Check: Feasible set too large?"]
-    C1 --> C2["Tighten b or add constraints"]
+    B -->|Yes| C["No Bindings"]
+    C --> C1["Feasible set large?"]
+    C1 --> C2["Tighten b or add"]
     
-    B -->|No| D{"λ > 1000 or negative?"}
-    D -->|Yes| E["Numerical Instability"]
-    E --> E1["Normalize features: x ~ N(0,1)"]
-    E1 --> E2["Reduce ε: 1e-6 × ‖b‖"]
-    E2 --> E3["Use QP solver for convex cases"]
+    B -->|No| D{"λ >1000 or negative?"}
+    D -->|Yes| E["Instability"]
+    E --> E1["Normalize x ~ N(0,1)"]
+    E1 --> E2["epsilon = 1e-6 * ||b||"]
+    E2 --> E3["QP for convex"]
     
-    D -->|No| F{"High variance in λ?"}
-    F -->|Yes| G["Non-Convexity Detected"]
-    G --> G1["Local approximation only"]
-    G1 --> G2["Cross-validate with multiple x₀"]
-    G2 --> G3["Consider convex relaxation"]
+    D -->|No| F{"High variance?"}
+    F -->|Yes| G["Non-Convex"]
+    G --> G1["Local only"]
+    G1 --> G2["Multiple starts"]
+    G2 --> G3["Convex relax"]
     
-    F -->|No| H{"λ inconsistent across runs?"}
-    H -->|Yes| I["Stochastic Noise"]
-    I --> I1["Average over perturbations"]
-    I1 --> I2["Increase ε slightly"]
+    F -->|No| H{"Inconsistent?"}
+    H -->|Yes| I["Noise"]
+    I --> I1["Average perturbations"]
+    I1 --> I2["Larger epsilon"]
     
-    H -->|No| J["✓ Healthy Shadows"]
-    J --> J1["Proceed with audit"]
+    H -->|No| J["Stable"]
+    J --> J1["Audit"]
     
-    style C fill:#ffe3e3,stroke:#ffa8a8
-    style E fill:#fff3bf,stroke:#fab005
-    style G fill:#ffd8a8,stroke:#fd7e14
-    style I fill:#d0bfff,stroke:#9775fa
-    style J fill:#b2f2bb,stroke:#51cf66
+    style C fill:#fce4ec,stroke:#c2185b
+    style E fill:#fff3e0,stroke:#ef6c00
+    style G fill:#e3f2fd,stroke:#01579b
+    style I fill:#e3f2fd,stroke:#01579b
+    style J fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Tree for diagnosing prices. Alt text: Graph with issue root branching to four checks, 20 nodes, pink no bindings, amber instability, blue non-convex, green stable.*
 
 ### Detailed Gotcha Table
 
-| Issue | Symptom | Root Cause | Fix | Validation Test |
-|-------|---------|------------|-----|-----------------|
-| **Non-Convex Bias** | λ negative or misleading | Local optima in non-convex U | Document as local approx; cross-val with multiple x₀ | Check variance across starts |
-| **Scale Skew** | λ = 1000 on tiny bᵢ | Units mismatch (e.g., $ vs sec) | Z-score normalize: x ~ N(0,1), scale b accordingly | ‖λ‖ should be O(1) |
-| **Zero Shadows All** | λᵢ = 0 ∀i | No binding constraints | Tighten b or verify problem formulation | Compute slack: should have some near 0 |
-| **Numerical Instability** | NaN or inf in λ | ε too small or ill-conditioned A | Adaptive ε = 1e-6 × ‖b‖; use `scipy.optimize` with `method='trust-constr'` | Check condition number of A |
-| **Oscillating Shadows** | λ varies wildly across runs | Stochastic solver or flat landscape | Average 5+ perturbations; increase ε to 1e-3 | Coefficient of variation < 0.3 |
-| **False Binding** | High λ but large slack | Numerical tolerance too loose | Set `binding_tol = 1e-6` in detection | Verify Aᵢx* - bᵢ < tol |
+| Issue | Symptom | Cause | Fix | Validation |  
+|-------|---------|-------|-----|------------|  
+| Non-Convex Bias | Negative or off λ | Local optima | Note local; multiple x0 | Variance across starts |  
+| Scale Skew | λ=1000 on small b | Unit mismatch | Normalize x, scale b | ||λ|| ~ O(1) |  
+| Zero All | λ_i=0 for all | No bindings | Tighten b; check form | Some slack ~0 |  
+| Instability | NaN/inf | Small epsilon or bad A | Adaptive epsilon; trust-constr | Condition of A |  
+| Oscillating | Wild changes | Stochastic/flat | Average 5+; epsilon=1e-3 | Variation <0.3 |  
+| False Binding | High λ, large slack | Loose tolerance | binding_tol=1e-6 | A_i x* - b_i < tol |  
+
+Limitation: Table for common; rare cases need solver logs.
 
 ---
 
-## 🚀 Advanced Extensions
+## Advanced Extensions
 
 ### 1. Temporal Shadow Tracking
 
 ```mermaid
 xychart-beta
-    title "Shadow Price Evolution Over Routing Iterations"
+    title "Shadow Price Over Iterations"
     x-axis [Iter 1, Iter 2, Iter 3, Iter 4, Iter 5, Iter 6]
-    y-axis "Shadow Price λ" 0 --> 1
+    y-axis "Shadow Price lambda" 0 --> 1
     line "Cost Constraint" [0.2, 0.35, 0.5, 0.65, 0.75, 0.8]
     line "Latency Constraint" [0.6, 0.55, 0.4, 0.3, 0.25, 0.15]
     line "Access Quota" [0.1, 0.15, 0.2, 0.3, 0.45, 0.6]
 ```
+*Caption: Lines showing price changes. Alt text: XY chart with three lines over 6 iterations, y 0-1, cost rising, latency falling, quota rising.*
 
-**Insight:** Cost becomes increasingly binding as latency relaxes—indicates tradeoff discovery.
+Cost tightens over time, latency eases—reveals evolving trade-offs.
 
 ### 2. Constraint Relaxation Workflow
 
 ```mermaid
 flowchart LR
-    A["Initial Problem"] --> B["Solve & Get Shadows"]
+    A["Initial Problem"] --> B["Solve, Get Shadows"]
     B --> C{"Max λ > threshold?"}
     
-    C -->|No| D["✓ Accept Solution"]
-    C -->|Yes| E["Identify Top-k Constraints"]
+    C -->|No| D["Accept"]
+    C -->|Yes| E["Top-k Constraints"]
     
-    E --> F{"Ethical Review"}
-    F -->|Approved| G["Relax bᵢ by δ"]
-    F -->|Rejected| H["Alternative: Change A"]
+    E --> F{"Ethical Check"}
+    F -->|Approved| G["Relax b_i by δ"]
+    F -->|Rejected| H["Modify A"]
     
     G --> I["Re-solve"]
-    I --> J{"U improved significantly?"}
-    J -->|Yes| K["Log Relaxation"]
-    J -->|No| L["Revert & Try Next"]
+    I --> J{"U improved?"}
+    J -->|Yes| K["Record"]
+    J -->|No| L["Revert, Next"]
     
     K --> B
     L --> E
@@ -652,87 +626,83 @@ flowchart LR
     
     D --> M["Deploy"]
     
-    style F fill:#ffa94d,stroke:#fd7e14
-    style G fill:#74c0fc,stroke:#339af0
-    style M fill:#51cf66,stroke:#2f9e44,color:#fff
+    style F fill:#fff3e0,stroke:#ef6c00
+    style G fill:#e3f2fd,stroke:#01579b
+    style M fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Flow for guided relaxation. Alt text: Flowchart with initial to solve to check, branching on ethics, 15 nodes, amber check, blue relax, green deploy.*
 
 ---
 
-## 🧪 Interactive Examples
+## Interactive Examples
 
 ### Example 1: Simple 2D Case
 
-**Problem Setup:**
-```
-Maximize:  U(x) = x₁ + 2x₂ - 0.5x₁² - 0.5x₂²
-Subject to: x₁ + 2x₂ ≤ 4   (Cost)
-            x₁ + x₂ ≤ 3    (Time)
-            x₁, x₂ ≥ 0
-```
+**Setup**:  
+max U(x) = x1 + 2 x2 - 0.5 x1^2 - 0.5 x2^2  
+s.t. x1 + 2 x2 ≤ 4 (cost)  
+x1 + x2 ≤ 3 (time)  
+x ≥ 0  
 
-**Expected Results:**
-- Optimal: x* ≈ [1.33, 1.67], U* ≈ 3.67
-- Shadow prices: λ = [0.67, 0.0]
-- **Interpretation:** Cost constraint binds (λ₁ > 0); relaxing by 1 unit → +0.67 utility
+**Results**:  
+- Optimum: x* ≈ [1.33, 1.67], U* ≈ 3.67  
+- Prices: λ = [0.67, 0.0]  
+- Note: Relaxing cost by 1 yields +0.67 utility. Limitation: 2D for illustration; scale to nD.
 
 ### Example 2: Ethical Access Caps
 
-**Scenario:** Route AI models under fairness constraints
-```
-Constraints:
-  Premium model calls ≤ 50/day   (λ ≈ 0.8)  🔥 HIGH
-  Free tier guarantees ≥ 1000/day (λ ≈ 0.0)  ✓ OK
-  Response latency ≤ 200ms       (λ ≈ 0.3)  ⚠️ MODERATE
-```
+**Scenario**: Model routing with fairness limits.  
 
-**Action:** High λ on premium cap suggests investigating:
-- Open-source alternatives (reduce demand on premium)
-- Tiered relaxation (bump to 60/day for high-need periods)
-- Cost-sharing models (community pool)
+| Constraint | Bound b_i | Usage | Slack | Shadow λ_i | Step |  
+|------------|-----------|-------|-------|------------|------|  
+| Premium calls | 50/day | 48 | 2 | 0.8 | High: Extend quota |  
+| Free tier | 1000/day | 500 | 500 | 0.0 | Balanced: Maintain |  
+| Latency | 200 ms | 180 | 20 | 0.3 | Medium: Observe |  
+
+High premium price prompts alternatives like open-source. Limitation: Ethical flags manual; automate via thresholds.
 
 ---
 
-## 🎯 Next Steps: Your Implementation Loop
+## Next Steps: Your Implementation Loop
 
 ```mermaid
 journey
-    title Shadow Price Mastery Path
+    title Shadow Price Application Sequence
     section Foundations
-        Review KKT conditions: 3: You
-        Understand Lagrangian: 4: You
-        Code simple 2D example: 5: You
+        Review KKT: 3: User
+        Grasp Lagrangian: 4: User
+        Code 2D Case: 5: User
     section Integration
-        Add shadow estimation to router: 5: You
-        Configure thresholds: 4: You
-        Test with tight constraints: 5: You
+        Add Estimator to Router: 5: User
+        Set Thresholds: 4: User
+        Test Tight Bounds: 5: User
     section Analysis
-        Grep traces for high λ: 4: You
-        Visualize binding patterns: 5: You
-        Correlate with boundary flags: 4: You
+        Search Traces for High λ: 4: User
+        Plot Bindings: 5: User
+        Link to Boundaries: 4: User
     section Optimization
-        Implement relaxation workflow: 5: You, Team
-        Ethical review process: 5: Team
-        Monitor production shadows: 5: Team
-    section Mastery
-        Temporal tracking dashboard: 5: You
-        Automated relaxation triggers: 4: Team
-        Research contribution: 5: You, Team
+        Build Relaxation Flow: 5: Group
+        Ethical Process: 5: Group
+        Track Production: 5: Group
+    section Extension
+        Time-Series Dashboard: 5: User
+        Auto-Triggers: 4: Group
+        Research Input: 5: Group
 ```
+*Caption: Steps from theory to practice. Alt text: Journey with five sections, 15 steps, blue foundations, green optimization.*
 
-### Actionable Checklist
-
-- [ ] **Compute First Shadow**: Tighten b in config, route, check trace for λ > 0.2
-- [ ] **Simulate Toy QP**: Use Cookbook example, vary bᵢ, plot ∂U/∂bᵢ
-- [ ] **Implement Exact KKT**: For convex subset, use analytical dual
-- [ ] **Build Dashboard**: Visualize λ heatmap across constraint types
-- [ ] **Ethical Audit**: Review binding constraints with team, document relaxations
-- [ ] **Cross-Validate**: Test shadow estimates across 10+ problem instances
-- [ ] **Contribute**: PR to `diagnostics/` with shadow price analytics module
+**Checklist**:  
+- [ ] Compute shadow: Tighten b, route, check λ >0.2.  
+- [ ] Toy QP: Vary b_i, plot ∂U/∂b_i.  
+- [ ] Exact KKT: Analytical for convex.  
+- [ ] Dashboard: λ heatmap.  
+- [ ] Audit: Review bindings with group.  
+- [ ] Validate: 10+ instances.  
+- [ ] Contribute: PR to diagnostics.  
 
 ---
 
-## 🔗 Integration with Compitum Ecosystem
+## Integration with Compitum Ecosystem
 
 ### Cross-Module Dependencies
 
@@ -746,43 +716,36 @@ graph TB
     end
     
     subgraph Data["Data Flow"]
-        E["Input: Query + Constraints"]
-        F["Feasibility Check"]
-        G["Shadow Estimation"]
-        H["Boundary Detection"]
+        E["Query + Constraints"]
+        F["Feasibility"]
+        G["Shadows"]
+        H["Boundaries"]
         I["Selection with Uncertainty"]
-        J["Output: Route + Audit"]
+        J["Route + Audit"]
     end
     
     E --> F
-    F -->|Via A| G
+    F --> G
     G --> H
-    H -->|Via B| I
-    I -->|Via C,D| J
+    H --> I
+    I --> J
     
-    A -.->|Shadow λ| B
-    B -.->|Boundary Flag| D
-    C -.->|Uncertainty| B
+    A -.-> B
+    B -.-> D
+    C -.-> B
     
-    K["High λ + Boundary Flag"] -.->|Trigger| L["Exploration Mode"]
+    K["High λ + Flag"] -.-> L["Exploration"]
     
-    style A fill:#4c6ef5,stroke:#364fc7,color:#fff
-    style K fill:#ff6b6b,stroke:#c92a2a,color:#fff
-    style L fill:#ffd43b,stroke:#fab005
+    style A fill:#e3f2fd,stroke:#01579b
+    style K fill:#fff3e0,stroke:#ef6c00
+    style L fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Module links. Alt text: Graph with core subgraphs, data flow, 15 nodes, blue constraints, amber high, green exploration.*
 
-**Key Connections:**
-1. **Constraints → Boundary**: High shadow prices (λ > 0.3) often co-occur with boundary flags (gap < 0.05)
-   - Both signal "decision on the edge"
-   - Combined metric: `risk_score = normalize(λ) × normalize(1/gap)`
-
-2. **Constraints → Predictors**: Shadow variance correlates with epistemic uncertainty
-   - High variance (>0.2) suggests non-convex landscape
-   - Triggers additional uncertainty quantification
-
-3. **Constraints → Selection**: Binding constraints modify utility landscape
-   - Active set changes → re-rank candidates
-   - Shadow audit influences Thompson sampling weights
+**Connections**:  
+1. Constraints to Boundary: High λ (>0.3) with flags (gap<0.05) → risk_score = norm(λ) × (1/gap).  
+2. To Predictors: Variance >0.2 → more uncertainty checks.  
+3. To Selection: Bindings reshape utilities; prices weight sampling. Limitation: Dependencies linear; cycles need care.
 
 ### Certificate Schema Integration
 
@@ -814,146 +777,126 @@ graph TB
   "audit": {
     "risk_score": 0.78,
     "recommendations": [
-      "Consider relaxing cost_cap: λ=0.42 indicates high value",
-      "Monitor latency_limit: approaching boundary (slack=0.002)"
+      "Relax cost_cap: λ=0.42 high value",
+      "Track latency_limit: slack=0.002"
     ],
     "ethical_review_required": true
   }
 }
 ```
+*Note: Schema supports audits; extend for custom risks.*
 
 ---
 
-## 📚 Case Studies
+## Case Studies
 
 ### Case Study 1: Educational Platform Routing
 
-**Context:** University AI assistant routing student queries under budget constraints
+**Context**: University AI for queries under budgets.  
 
-**Initial Constraints:**
-```python
-# Daily operational limits
-A = np.array([
-    [1.0, 0.5, 0.2],  # Cost: $1/GPT-4, $0.5/Claude, $0.2/Local
-    [0.3, 0.2, 0.5],  # Latency: 0.3s, 0.2s, 0.5s weighted
-    [0.0, 0.0, 1.0],  # Accessibility: 1.0 for local (always available)
-])
-b = np.array([500.0, 100.0, 50.0])  # $500/day, 100s total, 50 local slots
-```
+**Constraints**:  
+A = [[1.0, 0.5, 0.2], [0.3, 0.2, 0.5], [0.0, 0.0, 1.0]]  # Cost, latency, access  
+b = [500.0, 100.0, 50.0]  # $500/day, 100s, 50 local  
 
-**Results After 1 Week:**
+**Week 1 Results**:  
 
-| Constraint | Initial λ | Slack | Action Taken | New λ |
-|------------|-----------|-------|--------------|-------|
-| Cost cap | **0.85** | 2.3 | Raised to $600/day | 0.42 |
-| Latency | 0.12 | 23.4 | Monitoring only | 0.15 |
-| Access quota | **0.67** | 0.5 | Added 30 slots | 0.25 |
+| Constraint | Initial λ | Slack | Action | New λ |  
+|------------|-----------|-------|--------|--------|  
+| Cost | 0.85 | 2.3 | To $600 | 0.42 |  
+| Latency | 0.12 | 23.4 | Observe | 0.15 |  
+| Access | 0.67 | 0.5 | +30 slots | 0.25 |  
 
-**Outcome:** 
-- Utility increased 23% (0.67 → 0.82)
-- Binding shifted from access to cost (more balanced)
-- Student satisfaction +15% (exit surveys)
-
----
+Utility +23% (0.67 to 0.82); satisfaction +15%. Limitation: Assumes steady load; vary for peaks.
 
 ### Case Study 2: Medical Diagnosis Assistant
 
-**Context:** Clinical decision support under safety constraints
+**Context**: Support tool with safety bounds.  
 
 ```mermaid
 sankey-beta
-    Clinical Queries,High Priority,40
-    Clinical Queries,Medium Priority,35
-    Clinical Queries,Low Priority,25
-    High Priority,Specialist Model,35
+    Queries,High Priority,40
+    Queries,Medium Priority,35
+    Queries,Low Priority,25
+    High Priority,Specialist,35
     High Priority,Overflow,5
-    Medium Priority,General Model,30
+    Medium Priority,General,30
     Medium Priority,Queue,5
-    Low Priority,Basic Model,20
+    Low Priority,Basic,20
     Low Priority,Cached,5
-    Specialist Model,Successful Route,33
-    Specialist Model,Constraint Bound,2
-    General Model,Successful Route,28
-    General Model,Constraint Bound,2
+    Specialist,Success,33
+    Specialist,Bound,2
+    General,Success,28
+    General,Bound,2
 ```
+*Caption: Flow of queries by priority and outcome. Alt text: Sankey with queries to priorities to models to success/bound, widths proportional.*
 
-**Constraint Analysis:**
-```
-Shadow Prices Over Time:
-  Specialist capacity: λ(t=0) = 0.92 → Relaxed → λ(t=7d) = 0.31
-  Response accuracy floor: λ = 0.0 (never binding, over-specified)
-  Audit trail storage: λ(t=0) = 0.15 → Growing → λ(t=7d) = 0.58
-```
+**Prices Over Time**:  
+Specialist capacity: λ(0)=0.92 → relax → λ(7d)=0.31  
+Accuracy floor: λ=0.0 (overspecified)  
+Storage: λ(0)=0.15 → λ(7d)=0.58 (growing logs)  
 
-**Key Insight:** Accuracy floor was too conservative (never reached); storage became unexpected bottleneck as audit logs grew. Shadow prices revealed the need for log archival strategy.
+Insight: Floor too strict; storage unexpected—prices guided archival. Limitation: Safety overrides prices; manual vetoes.
 
 ---
 
-## 🧮 Mathematical Appendix
+## Mathematical Appendix
 
 ### Proof Sketch: Shadow Price = Sensitivity
 
-**Theorem (Envelope Theorem):** For primal P(b): max U(x) s.t. Ax ≤ b, the optimal value function U*(b) is differentiable at b* with ∇U*(b*) = λ*.
+**Theorem (Envelope)**: For P(b): max U(x) s.t. A x ≤ b, U*(b) differentiates as ∇ U*(b*) = λ*.  
 
-**Intuition:**
-```mermaid
-graph LR
-    A["Perturb b → b+ε"] --> B["Optimal shifts x* → x*+Δx"]
-    B --> C["Utility changes U* → U*+ΔU"]
-    C --> D["First-order: ΔU ≈ λᵀε"]
-    
-    style D fill:#51cf66,stroke:#2f9e44,color:#fff
-```
+**Steps**:  
+1. L(x,λ,b) = U(x) + λ^T (b - A x)  
+2. Optimum: ∇_x L = 0, feasibility, slackness.  
+3. Differentiate KKT w.r.t. b:  
+∂ U*/∂ b_i = ∂ L/∂ b_i |_{x*} = λ_i*  
+4. Slackness: λ_i >0 only if binding.  
 
-**Formal Steps:**
-1. Lagrangian: L(x,λ,b) = U(x) + λᵀ(b - Ax)
-2. At optimum: ∇ₓL = 0, λ ≥ 0, complementarity holds
-3. Implicit differentiation of KKT w.r.t. b:
-   ```
-   ∂U*/∂bᵢ = ∂L/∂bᵢ|ₓ₌ₓ* = λᵢ*
-   ```
-4. Complementarity ensures λᵢ > 0 only when Aᵢx* = bᵢ (binding)
-
-**Non-Convex Case:** Above holds locally; finite difference approximates directional derivative.
+Non-convex: Local; finite differences approximate direction. Limitation: Proof for differentiable U; discrete cases approximate.
 
 ### Constraint Qualification Conditions
 
-For KKT to be necessary (not just sufficient), we need:
+For KKT necessity:  
 
-**Slater's Condition (Sufficient for Strong Duality):**
-- ∃ x̃ strictly feasible: Ax̃ < b (interior point)
+**Slater (Strong Duality)**: Exists x̃ with A x̃ < b.  
 
-**Linear Independence Constraint Qualification (LICQ):**
-- Active constraint gradients {∇(Aᵢx - bᵢ)} are linearly independent
+**LICQ**: Active gradients independent.  
 
-**Compitum Handling:**
+**Compitum Check**:
+
 ```python
 def check_constraint_qualification(A: np.ndarray, x: np.ndarray, b: np.ndarray) -> dict:
-    """Check if constraint qualifications hold at x."""
+    """Verify qualifications at x."""
     slack = b - A @ x
-    active_indices = np.where(slack < 1e-6)[0]
+    active = np.where(slack < 1e-6)[0]
     
-    if len(active_indices) == 0:
-        return {"qualified": True, "reason": "interior_point"}
+    if len(active) == 0:
+        return {"qualified": True, "reason": "interior"}
     
-    # Check LICQ: rank of active constraint gradients
-    A_active = A[active_indices, :]
+    A_active = A[active]
     rank = np.linalg.matrix_rank(A_active)
     
-    qualified = (rank == len(active_indices))
+    qualified = (rank == len(active))
     
     return {
         "qualified": qualified,
-        "active_constraints": active_indices.tolist(),
+        "active": active.tolist(),
         "rank": int(rank),
-        "expected_rank": len(active_indices),
-        "reason": "LICQ_satisfied" if qualified else "LICQ_violated"
+        "expected": len(active),
+        "reason": "LICQ" if qualified else "violated"
     }
 ```
+*Expected Output*:  
+```python
+# Example
+check_constraint_qualification(A, x_opt, b)
+# {'qualified': True, 'reason': 'LICQ', ...}
+```
+Limitation: Numerical rank sensitive; use tol=1e-10 for stability.
 
 ---
 
-## 🎨 Visualization Recipes
+## Visualization Recipes
 
 ### 1. Shadow Price Heatmap
 
@@ -963,262 +906,233 @@ import seaborn as sns
 
 def plot_shadow_heatmap(shadow_history: np.ndarray, constraint_names: list):
     """
-    Visualize shadow prices over time.
+    Heatmap of prices over time.
     
     Args:
-        shadow_history: (T, m) array of shadow prices over T iterations
-        constraint_names: List of constraint labels
+        shadow_history: (T, m) array.
+        constraint_names: Labels.
     """
     plt.figure(figsize=(12, 6))
     sns.heatmap(
-        shadow_history.T, 
+        shadow_history.T,
         yticklabels=constraint_names,
-        cmap='RdYlGn_r',  # Red=high value, green=low
-        cbar_kws={'label': 'Shadow Price λ'},
+        cmap='RdYlGn_r',
+        cbar_kws={'label': 'Shadow Price lambda'},
         vmin=0, vmax=1
     )
-    plt.xlabel('Routing Iteration')
+    plt.xlabel('Iteration')
     plt.ylabel('Constraint')
-    plt.title('Shadow Price Evolution: Constraint Value Over Time')
+    plt.title('Shadow Prices Over Time')
     plt.tight_layout()
     plt.savefig('shadow_heatmap.png', dpi=300)
+    print("Saved to shadow_heatmap.png")
+    
+# Example
+shadows = np.random.rand(6, 4)  # 6 iters, 4 constraints
+names = ['Cost', 'Latency', 'Access', 'Quality']
+plot_shadow_heatmap(shadows, names)
 ```
+*Expected Output*: PNG with heatmap, red high, green low; print confirms save. Limitation: Random for demo; use traces.
 
 ### 2. Constraint Binding Analysis
 
 ```python
 def plot_constraint_landscape(A, b, x_history, constraint_names):
-    """2D projection of constraint evolution."""
+    """2D constraint view."""
     fig, ax = plt.subplots(figsize=(10, 8))
     
-    # Plot constraint boundaries
     for i, name in enumerate(constraint_names):
-        if A.shape[1] == 2:  # 2D case
+        if A.shape[1] == 2:
             x_line = np.linspace(0, b[i] / A[i, 0], 100)
             y_line = (b[i] - A[i, 0] * x_line) / A[i, 1]
-            ax.plot(x_line, y_line, label=f'{name}: λ={shadows[i]:.2f}', 
-                   linewidth=2 if shadows[i] > 0.3 else 1)
+            ax.plot(x_line, y_line, label=f'{name}', linewidth=2 if i==0 else 1)
     
-    # Plot optimization trajectory
     x_hist = np.array(x_history)
-    ax.plot(x_hist[:, 0], x_hist[:, 1], 'ko-', alpha=0.5, label='Optimization path')
+    ax.plot(x_hist[:, 0], x_hist[:, 1], 'ko-', alpha=0.5, label='Path')
     ax.plot(x_hist[-1, 0], x_hist[-1, 1], 'r*', markersize=15, label='Optimum')
     
-    ax.set_xlabel('Dimension 1')
-    ax.set_ylabel('Dimension 2')
+    ax.set_xlabel('Dim 1')
+    ax.set_ylabel('Dim 2')
     ax.legend()
     ax.grid(alpha=0.3)
-    plt.title('Constraint Landscape with Shadow Prices')
+    plt.title('Constraints with Path')
+    plt.savefig('landscape.png', dpi=150)
+    print("Saved to landscape.png")
+    
+# Example
+plot_constraint_landscape(A, b, [x0, x_feas, x_opt], ['Cost', 'Time'])
 ```
+*Expected Output*: PNG with lines, path, star; print save. Limitation: 2D only; project for higher dims.
 
 ---
 
-## 🔬 Research Connections
+## Research Connections
 
 ### Compitum in the Optimization Literature
 
 ```mermaid
 timeline
-    title Shadow Prices in ML/Optimization History
+    title "Shadow Prices in Optimization History"
     1788 : Lagrange Multipliers
-         : Equality constraints only
+         : Equalities
     1951 : KKT Conditions
-         : Extended to inequalities
-         : Karush-Kuhn-Tucker optimality
-    1970 : Convex Duality Theory
-         : Rockafellar "Convex Analysis"
-         : Strong duality theorems
-    2004 : Applied QP Methods
-         : Boyd & Vandenberghe textbook
-         : Engineering applications
-    2015 : Neural Architecture Search
-         : Constraint-aware optimization
-         : DARTS, NAS-Bench
-    2020 : Fairness-Constrained ML
-         : Shadow prices for bias audits
-         : Agarwal et al., NeurIPS
-    2025 : Compitum Framework
-         : Feasible routing with diagnostics
-         : Shadow-guided relaxation
+         : Inequalities
+    1970 : Convex Duality
+         : Rockafellar
+    2004 : QP Methods
+         : Boyd Textbook
+    2015 : NAS Constraints
+         : DARTS
+    2020 : Fairness ML
+         : Agarwal NeurIPS
+    2025 : Compitum
+         : Feasible Routing
 ```
+*Caption: Timeline of developments. Alt text: Timeline with years and descriptions, 8 entries.*
 
 ### Related Work Comparison
 
-| Framework | Constraint Handling | Shadow Price Support | Use Case |
-|-----------|---------------------|----------------------|----------|
-| **Compitum** | Soft penalties + PGD | ✅ Finite difference approx | Model routing |
-| **Ray Tune** | Hard filters | ❌ No explicit duals | Hyperparameter search |
-| **Optuna** | Pruning-based | ⚠️ Implicit in EI | General optimization |
-| **Fairlearn** | Post-processing | ✅ Fairness multipliers | Bias mitigation |
-| **CVXPY** | Native convex solver | ✅ Analytical (convex only) | Mathematical programming |
+| Framework | Constraints | Shadow Support | Use |  
+|-----------|-------------|----------------|-----|  
+| Compitum | Soft + PGD | Finite approx | Routing |  
+| Ray Tune | Hard | Implicit | Hyperparams |  
+| Optuna | Pruning | In EI | General |  
+| Fairlearn | Post-process | Multipliers | Bias |  
+| CVXPY | Convex solver | Analytical (convex) | Programming |  
 
-**Compitum's Niche:** Combines routing-specific utilities with interpretable dual variables for non-convex, heuristic optimization.
+Compitum niche: Heuristic non-convex with interpretable duals. Limitation: Lacks native convex solvers; hybrid with CVXPY possible.
 
 ---
 
-## 🎓 Educational Module: Teaching Duality
+## Educational Module: Teaching Duality
 
 ### Lesson Plan Outline (90 minutes)
 
 ```mermaid
 gantt
-    title Duality Workshop Timeline
+    title "Duality Lesson Timeline"
     dateFormat HH:mm
     axisFormat %H:%M
     
     section Introduction
-    Motivation & Analogies           :a1, 00:00, 15m
+    Motivation: a1, 00:00, 15m
     
     section Theory
-    Lagrange Review                  :a2, 00:15, 20m
-    KKT Conditions                   :a3, 00:35, 15m
+    Lagrange: a2, 00:15, 20m
+    KKT: a3, 00:35, 15m
     
     section Practice
-    2D Graphical Example             :a4, 00:50, 20m
-    Coding Exercise (Python)         :a5, 01:10, 25m
+    2D Example: a4, 00:50, 20m
+    Code Exercise: a5, 01:10, 25m
     
     section Application
-    Compitum Case Study              :a6, 01:35, 15m
-    Q&A                              :a7, 01:50, 10m
+    Compitum Study: a6, 01:35, 15m
+    Q&A: a7, 01:50, 10m
 ```
+*Caption: Schedule for session. Alt text: Gantt with intro/theory/practice/application, times from 00:00 to 02:00.*
 
-**Materials:**
-1. **Slides**: Use backpack analogy, project budget metaphor
-2. **Jupyter Notebook**: Starter code with TODOs
-3. **Dataset**: Toy routing traces with constraint violations
-4. **Assessment**: Interpret shadow prices from real Compitum trace
+**Materials**:  
+1. Slides: Budget/backpack parallels.  
+2. Notebook: Fill-in code.  
+3. Data: Violation traces.  
+4. Assessment: Interpret λ from trace.  
 
-**Learning Objectives:**
-- [ ] Explain complementary slackness in plain language
-- [ ] Compute shadow price for 2x2 LP by hand
-- [ ] Implement finite difference estimator
-- [ ] Recommend constraint relaxation based on λ values
+**Objectives**:  
+- [ ] Describe slackness simply.  
+- [ ] Hand-compute 2x2 LP price.  
+- [ ] Code estimator.  
+- [ ] Suggest relaxation from λ.  
+
+*Montessori Parallel*: Like bead chains, duality reveals chain links (constraints)—child traces value (prices), adjusting length for fit. Limitation: 90 min for basics; extend for code.
 
 ---
 
-## 🌐 Community & Contributions
+## Community and Contributions
 
 ### How to Contribute
 
 ```mermaid
 graph LR
-    A["Identify Issue"] --> B{"Type?"}
+    A["Find Issue"] --> B{"Type?"}
     
-    B -->|Bug| C["Open GitHub Issue"]
-    B -->|Feature| D["Discuss in Discussions"]
-    B -->|Documentation| E["Direct PR"]
+    B -->|Bug| C["Issue"]
+    B -->|Feature| D["Discuss"]
+    B -->|Docs| E["PR"]
     
-    C --> F["Reproduce Locally"]
-    D --> G["Design Doc"]
-    E --> H["Follow Style Guide"]
+    C --> F["Reproduce"]
+    D --> G["Design"]
+    E --> H["Style"]
     
-    F --> I["Submit PR with Tests"]
+    F --> I["PR + Tests"]
     G --> I
     H --> I
     
-    I --> J["Code Review"]
+    I --> J["Review"]
     J --> K{"Approved?"}
-    K -->|Yes| L["Merge 🎉"]
+    K -->|Yes| L["Merge"]
     K -->|No| M["Revise"]
     M --> J
     
-    style L fill:#51cf66,stroke:#2f9e44,color:#fff
+    style L fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Contribution flow. Alt text: Graph with issue to type branch to PR/review, 15 nodes, green merge.*
 
-**Current Priorities:**
-1. **Shadow Price Dashboard**: Web UI for trace visualization
-2. **Adaptive ε Selection**: Auto-tune perturbation size
-3. **Multi-Objective Constraints**: Pareto frontier integration
-4. **GPU Acceleration**: Batch shadow estimation for large A
+**Priorities**:  
+1. Dashboard for prices.  
+2. Adaptive epsilon.  
+3. Multi-objective.  
+4. GPU batch.  
 
-**Getting Started:**
+**Start**:  
 ```bash
-# Clone repository
 git clone https://github.com/PaulTiffany/compitum.git
 cd compitum
-
-# Setup environment
 python -m venv venv
-source venv/bin/activate  # or `venv\Scripts\activate` on Windows
+source venv/bin/activate
 pip install -e ".[dev]"
-
-# Run tests
 pytest tests/test_constraints.py -v
-
-# Check your contribution
 black src/compitum/constraints.py
-flake8 src/compitum/constraints.py
-mypy src/compitum/constraints.py
 ```
+Limitation: Venv platform-specific; use conda for cross-OS.
 
 ---
 
-## 🔗 Related Resources & Further Reading
+## Related Resources and Further Reading
 
 ```mermaid
 mindmap
-    root((Shadow Prices<br/>& Duality))
+    root((Shadow Prices
+and Duality))
         Theory
-            Boyd & Vandenberghe
-                Convex Optimization textbook
-                Free PDF online
+            Boyd and Vandenberghe
+                Convex Optimization
             Rockafellar
-                Convex Analysis 1970
-                Mathematical foundations
+                Convex Analysis
             Bertsekas
                 Nonlinear Programming
-                Algorithms & theory
         Applications
             Fairlearn
-                Fairness constraints
-                github.com/fairlearn
+                Fairness
             CVXPY
-                Domain-specific language
-                cvxpy.org
+                DSL
             OR-Tools
-                Google optimization suite
-                developers.google.com/optimization
-        Compitum Docs
+                Google Suite
+        Compitum
             Design Notes
-                Selection tie-breaking
             Output Format
-                Certificate schemas
             Glossary
-                Technical definitions
             Cookbook
-                Example notebooks
         Papers
-            Agarwal et al. NeurIPS 2018
-                Reductions approach to fair classification
+            Agarwal NeurIPS 2018
             Kuhn-Tucker 1951
-                Original KKT paper
             Lagrange 1788
-                Mécanique Analytique
 ```
+*Caption: Resource map. Alt text: Mind map with theory/applications/Compitum/papers branches, sub-items.*
 
-### Recommended Reading Path
+**Path**:  
+**Beginner-Intermediate**: Boyd Ch. 5 (2h); Glossary + Notes (30m); examples (1h); code estimator (2h).  
+**Intermediate-Advanced**: Rockafellar Ch. 28-30 (4h); CVXPY duals (1h); Fairlearn studies (2h); contribute diagnostics.  
 
-**Beginner → Intermediate:**
-1. Boyd & Vandenberghe Chapter 5 (Duality) - 2 hours
-2. Compitum [[Glossary]] + [[Design-Notes]] - 30 mins
-3. This document's examples - 1 hour
-4. Implement `shadow_prices()` from scratch - 2 hours
+**Support**: GitHub Issues/Discussions; docs placeholder; email placeholder.  
 
-**Intermediate → Advanced:**
-1. Rockafellar Chapters 28-30 (Conjugate functions) - 4 hours
-2. CVXPY tutorials on dual variables - 1 hour
-3. Fairlearn case studies - 2 hours
-4. Contribute to Compitum diagnostics module - Ongoing
-
----
-
-## 📞 Support & Community
-
-- **GitHub Issues**: [github.com/PaulTiffany/compitum/issues](https://github.com/PaulTiffany/compitum/issues)
-- **Discussions**: [github.com/PaulTiffany/compitum/discussions](https://github.com/PaulTiffany/compitum/discussions)
-- **Documentation**: [compitum.readthedocs.io](https://compitum.readthedocs.io) *(placeholder)*
-- **Email**: paul.tiffany@compitum.dev *(placeholder)*
-
----
-
-*Last Updated: 2025-11-03 | Compitum v0.x | [Contribute](https://github.com/PaulTiffany/compitum/blob/main/CONTRIBUTING.md) | [License: MIT](https://github.com/PaulTiffany/compitum/blob/main/LICENSE)*
+*Last Tuned: November 08, 2025 · Compitum v1.0+ · Open to Contributions*

@@ -16,24 +16,21 @@
 
 This structure processes traces and queries through transformation and estimation to yield a coherence value.
 
-```mermaid
 graph TD
     A[Traces X] --> B[SPD Metric M]
-    B --> C[Whitening Z = M{-1/2} X]
+    B --> C[Whitening Z = M⁻¹⧸² X]
     C --> D[KDE Estimator]
-    D --> E[Smooth Density p-hat_z]
+    D --> E[Smooth Density p-hat₍z₎]
     F[Query q] --> C
     C --> D
-    D --> G{log p-hat_q_z}
-    G --> |"> -1"| H[High: On-Manifold]
-    G --> |"-1 to -3"| I[Moderate: Edge]
-    G --> |" -3"| J[Low: Off-Manifold]
-```
-    
+    D --> G{log p-hat₍q,z₎}
+    G --> |> -1| H[High: On-Manifold]
+    G --> |-1 to -3| I[Moderate: Edge]
+    G --> |< -3| J[Low: Off-Manifold]
     H --> K[Utility Boost]
     I --> K
     J --> K[Penalty]
-    
+
     style A fill:#fce4ec,stroke:#c2185b
     style C fill:#e3f2fd,stroke:#01579b
     style D fill:#e8f5e9,stroke:#1b5e20

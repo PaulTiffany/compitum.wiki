@@ -265,7 +265,7 @@ graph TD
     EMA --> CTRL[Radius Controller]
     INT --> CTRL
     ANTI --> CTRL
-    CTRL --> OUT[r_t in [min, max]]
+    CTRL --> OUT["r_t in [min, max]"]
     
     style EMA fill:#e3f2fd,stroke:#01579b
     style INT fill:#e8f5e9,stroke:#1b5e20

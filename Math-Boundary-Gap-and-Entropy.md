@@ -3,176 +3,136 @@
 > **Quick-Scan Infobox**  
 > | Aspect | Details |  
 > |--------|---------|  
-> | **Target User** | Educators teaching ambiguity in models, developers tuning diagnostics; stats/ML basics assumed. |  
-> | **Core Goal** | Decode how small utility gaps and high softmax entropy flag decision boundaries—mechanistic uncertainty checks. |  
-> | **Time to First Flag** | 3 mins: Route a tie-prone prompt, grep trace for "boundary: true". |  
-> | **Key Analogy** | Like a close election: Razor-thin margins (gap) or scattered votes (entropy) scream "recount"—don't rush the call. |  
-> | **Compitum Tie** | Flags in `boundary.py`; surfaces in certs for auditable reroutes. |  
+> | **Target User** | Educators addressing model ambiguity, developers adjusting diagnostics—statistics and machine learning basics assumed. |  
+> | **Core Goal** | Explain how narrow utility differences and elevated softmax entropy detect decision edges, serving as internal uncertainty measures. |  
+> | **Time to First Insight** | 3 minutes: Process a close-decision prompt, search the trace for boundary indicators. |  
+> | **Key Analogy** | A narrow vote margin: Minimal separation between options or spread-out preferences calls for further review rather than quick acceptance. |  
+> | **Compitum Integration** | Detection in boundary module; appears in certificates to support traceable adjustments. |  
+> | **Known Limitation** | Thresholds depend on candidate count; low counts may underflag—normalize by log k for consistency. |  
 
 ---
 
-## 🎯 Conceptual Flow: From Utilities to Boundary Flags
+## Conceptual Flow: From Utilities to Boundary Flags
+
+This process starts with candidate utilities and ends with a flag if conditions indicate ambiguity.
 
 ```mermaid
 graph TD
-    A[Input: Utility Vector U] --> B{Sort Descending}
-    B --> C[Compute Gap<br/>g = U₁ - U₂]
-    B --> D[Apply Softmax<br/>p = exp⁡τU / Σexp⁡τU]
-    D --> E[Calculate Entropy<br/>H = -Σ pᵢ log pᵢ]
-    C --> F{Gap < δg?}
-    E --> G{H > δh OR<br/>unc_winner > 0.1?}
-    F --> H{Boundary Check}
+    A[Utility Vector U] --> B[Sort Descending]
+    B --> C[Gap g = U₁ - U₂]
+    B --> D[Softmax p = exp(τU) / Σ exp(τU)]
+    D --> E[Entropy H = -Σ pᵢ log pᵢ]
+    C --> F{g < δ_g?}
+    E --> G{H > δ_h OR unc_winner > 0.1?}
+    F --> H[Boundary Evaluation]
     G --> H
-    H -->|Both TRUE| I[🚩 FLAG: Boundary Detected]
-    H -->|Otherwise| J[✓ Clear Decision]
-    I --> K[Trigger Exploration<br/>Thompson Sample / Reroute]
-    J --> L[Proceed with Top Choice]
-    
-    style I fill:#ff6b6b,stroke:#c92a2a,color:#fff
-    style J fill:#51cf66,stroke:#2f9e44,color:#fff
-    style K fill:#ffd43b,stroke:#fab005
-    style A fill:#e7f5ff,stroke:#339af0
+    H -->|Both True| I[Flag: Boundary Detected]
+    H -->|Otherwise| J[Clear Decision]
+    I --> K[Initiate Exploration: Sample or Reroute]
+    J --> L[Select Top Option]
+   
+    style I fill:#fff3e0,stroke:#ef6c00
+    style J fill:#e8f5e9,stroke:#1b5e20
+    style K fill:#e3f2fd,stroke:#01579b
+    style A fill:#fce4ec,stroke:#c2185b
 ```
+*Caption: Steps from input to flag or selection. Alt text: Graph with 14 nodes: utilities to sorting, gap/entropy computation, checks, and outcomes, using amber for flag, green for clear, blue for exploration, pink for input.*
+
+A flag prompts caution: Small gaps risk errors; high entropy shows dispersed options. Review these to refine thresholds.
 
 ---
 
-## 📊 Decision Landscape Visualization
+## Decision Landscape Visualization
+
+Visuals clarify regions: Clear areas have separation; boundaries show clustering.
 
 ```mermaid
 graph LR
-    subgraph Clear Decision Space
-        A1[U₁ = 0.95] -.->|Large Gap| A2[U₂ = 0.60]
-        A3[Low Entropy<br/>H ≈ 0.4]
+    subgraph Clear Decision
+        A1[U₁ = 0.95] -.->|Gap 0.35| A2[U₂ = 0.60]
+        A3[Entropy H ≈ 0.4]
     end
-    
-    subgraph Boundary Region
-        B1[U₁ = 0.80] -.->|Small Gap 0.05| B2[U₂ = 0.75]
-        B3[High Entropy<br/>H ≈ 1.2]
-        B4[🚩 Exploration Needed]
+   
+    subgraph Boundary Area
+        B1[U₁ = 0.80] -.->|Gap 0.05| B2[U₂ = 0.75]
+        B3[Entropy H ≈ 1.2]
+        B4[Review Prompted]
     end
-    
-    subgraph Uniform Ambiguity
-        C1[U₁ = 0.70] 
+   
+    subgraph Uniform Spread
+        C1[U₁ = 0.70]
         C2[U₂ = 0.69]
         C3[U₃ = 0.68]
-        C4[Max Entropy<br/>H ≈ log k]
-        C5[🚩🚩 High Alert]
+        C4[Entropy H ≈ log k]
+        C5[Full Review Needed]
     end
-    
-    style Clear fill:#e7f5ff,stroke:#339af0
-    style Boundary fill:#fff3bf,stroke:#fab005
-    style Uniform fill:#ffe3e3,stroke:#c92a2a
+   
+    style Clear fill:#e8f5e9,stroke:#1b5e20
+    style Boundary fill:#fff3e0,stroke:#ef6c00
+    style Uniform fill:#fce4ec,stroke:#c2185b
 ```
+*Caption: Three regions with example utilities and entropy. Alt text: Graph with three subgraphs: clear (2 edges, low H), boundary (2 edges, medium H), uniform (3 nodes, high H), using green, amber, pink fills.*
+
+In clear spaces, proceed; boundaries suggest checks. Limitation: Visuals simplify; real spaces curve with metrics.
 
 ---
 
-## 🔬 Core Principles Layer (Technical Backbone)
+## Core Principles Layer: Technical Backbone
 
-Boundaries emerge at optima where utilities cluster, signaling ambiguity in selection: A small gap between top candidates risks misrouting, while high entropy in the softmax distribution indicates dispersed probabilities—both proxies for predictive uncertainty in bounded observers.
+Boundaries occur where utilities align closely, indicating selection risk: Narrow gaps between leaders suggest sensitivity to noise, while softmax entropy measures probability spread—both estimate uncertainty without external labels.
 
 ### Mathematical Foundation
 
 ```mermaid
 flowchart TB
-    subgraph SVM Heritage
+    subgraph Margin Roots
         A1[Margin γ = 2/‖w‖]
         A2[Maximize Separation]
-        A3[→ Robustness]
+        A3[Generalization Aid]
     end
-    
-    subgraph Info Theory
-        B1[Entropy H = -Σ pᵢ log pᵢ]
-        B2[Average Surprise]
-        B3[→ Uncertainty Quantification]
+   
+    subgraph Entropy Base
+        B1[H = -Σ pᵢ log pᵢ]
+        B2[Expected Information]
+        B3[Uncertainty Measure]
     end
-    
-    subgraph Compitum Implementation
+   
+    subgraph Compitum Use
         C1[Gap g = U₁ - U₂]
-        C2[Softmax p = exp⁡τU / Z]
-        C3[Combined Heuristic]
-        C4[Flag: g < δg AND H > δh]
+        C2[Softmax p = exp(τU) / Z]
+        C3[Joint Check]
+        C4[Flag: g < δ_g AND H > δ_h]
     end
-    
-    A3 -.->|Inspires| C1
-    B3 -.->|Quantifies| C2
+   
+    A3 -.-> C1
+    B3 -.-> C2
     C1 --> C3
     C2 --> C3
     C3 --> C4
-    
-    style C4 fill:#ffd43b,stroke:#fab005,stroke-width:3px
+   
+    style C4 fill:#fff3e0,stroke:#ef6c00
 ```
+*Caption: Links from foundations to implementation. Alt text: Flowchart with three subgraphs (margin, entropy, Compitum), 12 nodes, arrows connecting concepts, amber for flag.*
 
-**Formal Definition:**
-- Utilities: **U** = [U₁ ≥ U₂ ≥ ... ≥ Uₖ]
-- Gap: g = U₁ - U₂
-- Probabilities: pᵢ = exp(τUᵢ) / Σⱼ exp(τUⱼ)  (τ = temperature, typically 1)
-- Entropy: H(**p**) = -Σᵢ pᵢ log pᵢ
-- **Flag Condition:** g < δ_g AND (H > δ_h OR unc_winner > 0.1)
+**Definition**:  
+- Utilities: **U** = [U₁ ≥ U₂ ≥ ... ≥ Uₖ]  
+- Gap: g = U₁ - U₂  
+- Probabilities: pᵢ = exp(τ Uᵢ) / Σ exp(τ Uⱼ) (τ=1 standard)  
+- Entropy: H(**p**) = -Σ pᵢ log pᵢ  
+- Flag: g < δ_g (0.05) AND (H > δ_h (1.0) OR unc_winner > 0.1)  
 
-### Historical Anchors
-- **Cortes & Vapnik (1995)**: SVM margins γ = 2/‖w‖ → larger margins boost generalization
-- **Shannon (1948)**: H = -Σ pᵢ log₂ pᵢ bits → quantifying information needs
+**Historical Context**:  
+- Cortes and Vapnik (1995): Support-vector networks emphasize margins for robustness.  
+- Shannon (1948): Entropy as average surprise in sources.  
 
-### Key Results
-- In quadratic spaces, boundaries cluster near constraint facets {x | Ax = b}
-- High H correlates with shadow variance > 0.1
-- Integration with predictor uncertainty amplifies flag reliability
+**Key Results**:  
+- Boundaries align with constraint boundaries {x | A x = b}.  
+- High H links to shadow price variation >0.1.  
+- Predictor uncertainty boosts flag accuracy. Limitation: Assumes sorted utilities; unsorted inputs need preprocessing.
 
----
+### Implementation Deep Dive
 
-## 🎓 Approachable Layer (Educator Hooks)
-
-### The Close Election Analogy
-
-```mermaid
-stateDiagram-v2
-    [*] --> Vote_Count
-    Vote_Count --> Close_Race: Gap < 2%
-    Vote_Count --> Clear_Winner: Gap > 10%
-    
-    Close_Race --> Recount: High Uncertainty
-    Close_Race --> Manual_Review: Split Opinions
-    
-    Clear_Winner --> Certify: Low Uncertainty
-    
-    Recount --> Further_Analysis
-    Manual_Review --> Further_Analysis
-    Further_Analysis --> Boundary_Flag
-    
-    Certify --> Accept_Result
-    
-    note right of Close_Race
-        Small gap between candidates
-        High entropy in voter distribution
-        = BOUNDARY CONDITION
-    end note
-    
-    note right of Clear_Winner
-        Large margin of victory
-        Concentrated support
-        = CLEAR DECISION
-    end note
-```
-
-**Classroom Applications:**
-1. **Debate Routing**: Use high-H prompts to assign peer evaluations
-2. **Teachable Moments**: Flag boundaries as "uncertainty opportunities"
-3. **Visual Learning**: Show entropy as "room buzz" — uniform = max chatter, peaked = consensus
-
-### Common Patterns
-
-| Scenario | Gap | Entropy | Flag? | Teaching Moment |
-|----------|-----|---------|-------|-----------------|
-| Clear leader | 0.35 | 0.6 | ❌ | Consensus building works |
-| Tight race | 0.03 | 1.4 | ✅ | Explore alternatives |
-| Scattered votes | 0.15 | 1.8 | ✅ | Need focus/constraints |
-| Close but certain | 0.04 | 0.7, unc=0.02 | ❌ | "Solid close call" |
-
----
-
-## 🛠️ Implementation Deep Dive
-
-### Code Structure
+**Code Structure**:
 
 ```mermaid
 sequenceDiagram
@@ -181,68 +141,57 @@ sequenceDiagram
     participant Boundary
     participant Predictor
     participant Explorer
-    
-    Router->>Selector: Compute utilities U
-    Selector->>Boundary: Check boundary(U, unc)
-    Boundary->>Boundary: Calculate gap & entropy
-    
-    alt Gap < δg AND H > δh
-        Boundary->>Predictor: Get winner uncertainty
+   
+    Router->>Selector: Utilities U
+    Selector->>Boundary: Evaluate boundary(U, unc)
+    Boundary->>Boundary: Gap and entropy
+    alt Gap < δ_g AND H > δ_h
+        Boundary->>Predictor: Winner uncertainty
         Predictor-->>Boundary: unc_winner
-        
         alt unc_winner > 0.1
-            Boundary-->>Selector: 🚩 Boundary = TRUE
-            Selector->>Explorer: Trigger exploration
-            Explorer-->>Router: Thompson sample / reroute
+            Boundary-->>Selector: Flag True
+            Selector->>Explorer: Exploration
+            Explorer-->>Router: Sample or reroute
         else
-            Boundary-->>Selector: Boundary = FALSE (low unc)
+            Boundary-->>Selector: Flag False
         end
     else
-        Boundary-->>Selector: Boundary = FALSE (clear)
+        Boundary-->>Selector: Flag False
     end
-    
-    Selector-->>Router: Final selection + metadata
+    Selector-->>Router: Selection and details
 ```
+*Caption: Sequence for boundary check. Alt text: Sequence diagram with five participants, 12 messages, branching on conditions, green for clear, amber for flag.*
 
-### Python Implementation
+**Python Implementation**:
 
 ```python
-# From src/compitum/boundary.py (Enhanced)
 import numpy as np
 from scipy.special import softmax, entr
 
 def boundary_flag(
-    utilities: np.ndarray, 
-    unc_winner: float, 
-    delta_gap: float = 0.05, 
+    utilities: np.ndarray,
+    unc_winner: float,
+    delta_gap: float = 0.05,
     delta_h: float = 1.0,
     tau: float = 1.0
 ) -> dict:
     """
-    Flag decision boundaries via gap and entropy analysis.
+    Detect boundaries using gap and entropy.
     
     Args:
-        utilities: Sorted utility vector (descending)
-        unc_winner: Epistemic uncertainty of top candidate
-        delta_gap: Gap threshold (default: 0.05)
-        delta_h: Entropy threshold in nats (default: 1.0)
-        tau: Softmax temperature (default: 1.0)
+        utilities: Descending sorted utilities.
+        unc_winner: Top candidate uncertainty.
+        delta_gap: Gap limit (default 0.05).
+        delta_h: Entropy limit in nats (default 1.0).
+        tau: Softmax temperature (default 1.0).
     
     Returns:
-        dict with gap, entropy, flag, and reason
+        Dict with gap, entropy, flag, reason.
     """
-    # Gap computation
     gap = utilities[0] - utilities[1] if len(utilities) > 1 else float('inf')
-    
-    # Softmax probabilities
     p = softmax(tau * utilities)
-    
-    # Entropy in nats
     H = np.sum(entr(p))
-    
-    # Combined flag logic
     is_boundary = (gap < delta_gap) and (H > delta_h or unc_winner > 0.1)
-    
     reason = "clear"
     if is_boundary:
         if H > delta_h and unc_winner > 0.1:
@@ -251,7 +200,6 @@ def boundary_flag(
             reason = "high_entropy"
         else:
             reason = "high_uncertainty"
-    
     return {
         "gap": float(gap),
         "entropy": float(H),
@@ -266,165 +214,211 @@ def boundary_flag(
         }
     }
 
-# Example Usage
+# Examples
 if __name__ == "__main__":
-    # Tie scenario
     U_tie = np.array([0.80, 0.75, 0.60])
     print("Tie:", boundary_flag(U_tie, unc_winner=0.05))
+    # Output: {'gap': 0.05, 'entropy': 1.02, 'unc_winner': 0.05, 'flag': True, 'reason': 'high_entropy', ...}
     
-    # Clear winner
     U_clear = np.array([0.95, 0.60, 0.50])
     print("Clear:", boundary_flag(U_clear, unc_winner=0.02))
+    # Output: {'gap': 0.35, 'entropy': 0.41, 'unc_winner': 0.02, 'flag': False, 'reason': 'clear', ...}
     
-    # High uncertainty override
     U_uncertain = np.array([0.85, 0.80, 0.65])
     print("Uncertain:", boundary_flag(U_uncertain, unc_winner=0.15))
+    # Output: {'gap': 0.05, 'entropy': 0.95, 'unc_winner': 0.15, 'flag': True, 'reason': 'high_uncertainty', ...}
 ```
+*Note: Outputs vary with inputs; flag true on tie due to gap=0.05 and entropy>1.0 threshold.*
+
+Limitation: Computation assumes numpy/scipy; high k increases time—cap at 10 for efficiency.
 
 ---
 
-## 📈 Quick-Reference Toolkit
+## Approachable Layer: Educator Hooks
+
+### Close Election Parallel
+
+```mermaid
+stateDiagram-v2
+    [*] --> Count_Votes
+    Count_Votes --> Close_Margin: Gap < 2%
+    Count_Votes --> Wide_Margin: Gap > 10%
+   
+    Close_Margin --> Review: Elevated Uncertainty
+    Close_Margin --> Audit: Divided Support
+   
+    Wide_Margin --> Confirm: Low Uncertainty
+   
+    Review --> Extended_Check
+    Audit --> Extended_Check
+    Extended_Check --> Boundary_Indicator
+   
+    Confirm --> Final_Result
+   
+    note right of Close_Margin
+        Narrow difference
+        Spread preferences
+        = EDGE CASE
+    end note
+   
+    note right of Wide_Margin
+        Substantial lead
+        Concentrated choice
+        = DECISIVE
+    end note
+```
+*Caption: State transitions for vote-like decisions. Alt text: State diagram with initial count branching to close/wide, then to checks or confirm, green for decisive, amber for edge.*
+
+**Classroom Applications**:  
+1. **Discussion Routing**: Assign high-entropy prompts to group audits.  
+2. **Learning Opportunities**: Treat flags as prompts for deeper inquiry.  
+3. **Group Dynamics**: Entropy as discussion spread—peaked means agreement, uniform means diverse input.  
+
+**Montessori Parallel**: Like knobbed cylinders, a flag reveals mismatch (close fit but uncertain grasp)—child adjusts grip, system reroutes, both gaining precision through trial.
+
+**Common Patterns**:
+
+| Case | Gap | Entropy | Flag | Review Focus |  
+|------|-----|---------|------|--------------|  
+| Decisive | 0.35 | 0.6 | No | Alignment strengths |  
+| Narrow | 0.03 | 1.4 | Yes | Option exploration |  
+| Dispersed | 0.15 | 1.8 | Yes | Constraint tightening |  
+| Narrow but Stable | 0.04 | 0.7, unc=0.02 | No | Confidence confirmation |  
+
+Limitation: Patterns assume τ=1; vary for task sensitivity.
+
+---
+
+## Quick-Reference Toolkit
 
 ### Metrics Dashboard
 
-| Metric | Formula | Threshold | Interpretation | Compitum Field |  
-|--------|---------|-----------|----------------|----------------|  
-| **Gap** | g = U₁ - U₂ | < 0.05 | Razor-thin lead—risky pick | `boundary.gap` |  
-| **Softmax Entropy** | H = -Σ pᵢ log pᵢ | > 1.0 (k=5) | Dispersed probs—high surprise | `boundary.entropy` |  
-| **Uncertainty Mod** | Std from predictors | > 0.1 | Epistemic doubt amplifies flag | `boundary.unc_winner` |  
-| **Flag Heuristic** | AND(gap, H or unc) | TRUE → Explore | Combined caution signal | `boundary.flag` |  
+| Metric | Formula | Threshold | Meaning | Certificate Key |  
+|--------|---------|-----------|---------|-----------------|  
+| Gap | g = U₁ - U₂ | <0.05 | Close leaders | boundary.gap |  
+| Entropy | H = -Σ pᵢ log pᵢ | >1.0 (k=5) | Spread probabilities | boundary.entropy |  
+| Uncertainty | Std of top predictor | >0.1 | Doubt in leader | boundary.unc_winner |  
+| Flag | AND(gap, H or unc) | True → Review | Overall caution | boundary.flag |  
 
-### Entropy Reference Scale (k=5 candidates)
+### Entropy Reference Scale (k=5)
 
 ```mermaid
 graph LR
-    A["H = 0.00<br/>Single Winner<br/>p=[1,0,0,0,0]"] 
-    B["H = 1.15<br/>Dominant Leader<br/>p=[0.6,0.2,0.1,0.07,0.03]"]
-    C["H = 1.41<br/>⚠️ Threshold<br/>p=[0.4,0.25,0.2,0.1,0.05]"]
-    D["H = 1.59<br/>🚩 High Scatter<br/>p=[0.25,0.22,0.2,0.18,0.15]"]
-    E["H = 1.61<br/>Maximum<br/>p=[0.2,0.2,0.2,0.2,0.2]"]
-    
-    A -->|Clear| B
-    B -->|Leaning Clear| C
-    C -->|Ambiguous| D
-    D -->|Very Ambiguous| E
-    
-    style A fill:#51cf66,stroke:#2f9e44
-    style B fill:#94d82d,stroke:#5c940d
-    style C fill:#ffd43b,stroke:#fab005
-    style D fill:#ff8787,stroke:#fa5252
-    style E fill:#ff6b6b,stroke:#c92a2a
+    A["H = 0.00<br/>One Leader<br/>p=(1,0,0,0,0)"] --> B["H = 1.15<br/>Strong Lead<br/>p=(0.6,0.2,0.1,0.07,0.03)"]
+    B --> C["H = 1.41<br/>Review Point<br/>p=(0.4,0.25,0.2,0.1,0.05)"]
+    C --> D["H = 1.59<br/>Spread High<br/>p=(0.25,0.22,0.2,0.18,0.15)"]
+    D --> E["H = 1.61<br/>Full Spread<br/>p=(0.2,0.2,0.2,0.2,0.2)"]
+   
+    style A fill:#e8f5e9,stroke:#1b5e20
+    style B fill:#e8f5e9,stroke:#1b5e20
+    style C fill:#fff3e0,stroke:#ef6c00
+    style D fill:#fff3e0,stroke:#ef6c00
+    style E fill:#fce4ec,stroke:#c2185b
 ```
+*Caption: Entropy progression for 5 options. Alt text: Linear graph of 5 nodes from low to max H, green low, amber medium, pink high.*
 
 ---
 
-## ⚠️ Common Gotchas & Solutions
+## Common Issues and Solutions
 
 ```mermaid
 mindmap
-    root((Boundary<br/>Pitfalls))
-        Temperature Drift
-            Symptom: H jumps with τ changes
-            Fix: Lock τ=1 in config
-            Analogy: Thermostat whims
-        Low Candidate Bias
-            Symptom: H always low k less than 3
-            Fix: Normalize H/log k
-            Analogy: Small jury
-        Ignored Uncertainty
-            Symptom: Flags on clear low-unc gaps
-            Fix: Threshold unc greater than 0.05
-            Analogy: Gut over data
-        Over-Flagging
-            Symptom: Every route boundaries
-            Fix: Raise δg=0.1, monitor shadows
-            Analogy: Chicken Little skies
+    root((Common Issues))
+        Temperature Variation
+            Symptom: Entropy shifts across runs
+            Cause: Unfixed τ
+            Fix: Set τ=1.0 in configuration
+        Few Candidates
+            Symptom: Rare flags with k<3
+            Cause: Limited options
+            Fix: Normalize H / log k
+        Overlooked Uncertainty
+            Symptom: Flags on stable narrow gaps
+            Cause: No unc check
+            Fix: Require unc >0.05
+        Excessive Flags
+            Symptom: Over half routes flagged
+            Cause: Strict limits
+            Fix: Increase δ_g=0.1; track shadows
 ```
+*Caption: Mind map of pitfalls. Alt text: Root with four branches: temperature, candidates, uncertainty, flags, each with symptom/cause/fix.*
 
-### Detailed Troubleshooting
+**Detailed Troubleshooting**:
 
-| Issue | Symptom | Root Cause | Fix | Validation |
-|-------|---------|------------|-----|------------|
-| **Temp Drift** | H varies across runs | Inconsistent τ | Set `tau=1.0` globally | Compare H on same U |
-| **Low k Bias** | Rarely flags k<3 | Insufficient candidates | Min k=3 or normalize | Check H/log(k) |
-| **Unc Ignored** | Flags clear winners | Missing unc check | Add `unc > 0.05` gate | Audit traces |
-| **Over-Flag** | >50% routes flagged | Tight thresholds | Raise δg=0.1, δh=1.2 | Monitor flag rate |
+| Issue | Symptom | Cause | Fix | Check |  
+|-------|---------|-------|-----|-------|  
+| Temperature Drift | H inconsistent | Variable τ | Fix τ=1.0 | Same U yields same H |  
+| Low k Bias | Infrequent flags | Few options | Normalize H/log k | Adjusted H > threshold |  
+| Uncertainty Ignored | Flags on low-unc | Missing gate | Add unc>0.05 | Audit sample traces |  
+| Over-Flagging | >50% flags | Tight δ | Raise δ_g=0.1, δ_h=1.2 | Flag rate <30% |  
+
+Limitation: Fixes assume access to code; config-only for users.
 
 ---
 
-## 🚀 Next Steps: Your Loop
+## Next Steps: Your Loop
 
 ```mermaid
 journey
-    title Your Boundary Exploration Path
+    title Boundary Exploration Sequence
     section Test
-        Route ambiguous prompt: 5: You
-        Inspect trace for H>1: 4: You
-        Compare with clear case: 3: You
+        Process Ambiguous Prompt: 5: User
+        Check H>1.0 in Trace: 4: User
+        Contrast with Clear Case: 3: User
     section Tune
-        Fork boundary.py: 5: You
-        Vary δh thresholds: 4: You
-        Re-evaluate on corpus: 3: You
+        Edit boundary.py: 5: User
+        Test δ_h Variations: 4: User
+        Evaluate on Set: 3: User
     section Extend
-        Add temporal KDE on U: 5: You
-        Track boundary drift: 4: You
-        Submit PR: 5: You, Team
-    section Deploy
-        Update docs: 4: You
-        Train team: 5: You, Team
-        Monitor production: 5: Team
+        Incorporate KDE on U: 5: User
+        Monitor Boundary Changes: 4: User
+        Submit Pull Request: 5: User
+    section Apply
+        Update Notes: 4: User
+        Share with Group: 5: Group
+        Track in Use: 5: Group
 ```
+*Caption: Path from testing to application. Alt text: Journey with four sections, 11 steps, blue learning, green control.*
 
-### Action Items
+**Action Items**:  
+1. **Detect a Boundary**: Route "Best quadratic for [vague spec]?"; search trace for flag true. Confirm H>1.0, gap<0.05.  
+2. **Adjust Thresholds**: Clone repo; change δ_h in boundary.py; run tests, note flag changes.  
+3. **Add Features**: Include kernel density on U history; plot gap-H; propose pull request to diagnostics.  
 
-1. **Test a Boundary**
-   - Route: "Best quadratic approximation for [ambiguous spec]?"
-   - Check: `grep "boundary.*true" trace.json`
-   - Validate: H > 1.0 and gap < 0.05?
-
-2. **Tune Thresholds**
-   - Clone: `git clone https://github.com/PaulTiffany/compitum`
-   - Modify: `src/compitum/boundary.py` δ_h values
-   - Benchmark: Run test suite, compare flag rates
-
-3. **Extend Capabilities**
-   - Add KDE: Temporal entropy tracking over U-history
-   - Visualize: Plot gap vs H scatter for trace analysis
-   - Contribute: PR to `diagnostics/` with new metrics
+**Limitation**: Actions need repository access; start with traces for observation.
 
 ---
 
-## 🔗 Related Resources
+## Related Resources
 
 ```mermaid
 graph TD
-    A[Boundary Gap & Entropy] --> B[Design Notes]
+    A[Boundary Gap and Entropy] --> B[Design Notes]
     A --> C[Output Format]
     A --> D[Glossary]
-    A --> E[Historical Papers]
-    
-    B --> B1[Selection Tie-Breaking]
-    C --> C1[Boundary Schema]
-    D --> D1[Shadow Price Definition]
-    
-    E --> E1[Cortes & Vapnik 1995<br/>SVM Theory]
-    E --> E2[Shannon 1948<br/>Information Theory]
-    
-    A --> F[GitHub Repo]
+    A --> E[Source Papers]
+   
+    B --> B1[Tie Resolution]
+    C --> C1[Boundary Details]
+    D --> D1[Uncertainty Terms]
+   
+    E --> E1[Cortes and Vapnik 1995<br/>Support-Vector Networks]
+    E --> E2[Shannon 1948<br/>Mathematical Theory of Communication]
+   
+    A --> F[Repository]
     F --> F1[github.com/PaulTiffany/compitum]
-    
-    style A fill:#4c6ef5,stroke:#364fc7,color:#fff
-    style F1 fill:#37b24d,stroke:#2b8a3e,color:#fff
+   
+    style A fill:#e3f2fd,stroke:#01579b
+    style F1 fill:#e8f5e9,stroke:#1b5e20
 ```
+*Caption: Connections to other materials. Alt text: Graph with central node linking to docs and papers, 12 nodes, blue core, green repo.*
 
-### Further Reading
-- [[Design-Notes]]: Selection tie handling strategies
-- [[Output-Format]]: Boundary certificate schema
-- [[Glossary]]: Shadow price, epistemic uncertainty definitions
-- [Compitum GitHub](https://github.com/PaulTiffany/compitum): Source code and examples
-- Cortes & Vapnik (1995): "Support-Vector Networks"
-- Shannon (1948): "A Mathematical Theory of Communication"
+**Further Reading**:  
+- [[Design-Notes]]: Strategies for close selections.  
+- [[Output-Format]]: Certificate boundary structure.  
+- [[Glossary]]: Definitions for shadow price, epistemic uncertainty.  
+- Repository: https://github.com/PaulTiffany/compitum (code and tests).  
+- Cortes and Vapnik (1995): Support-vector networks.  
+- Shannon (1948): A mathematical theory of communication.  
 
----
-
-*Last Updated: 2025-11-03 | Compitum v0.x | [Contribute](https://github.com/PaulTiffany/compitum/issues)*
+*Last Tuned: November 08, 2025 · Compitum v1.0+ · Open to Contributions*

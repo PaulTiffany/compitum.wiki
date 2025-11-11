@@ -1,5 +1,11 @@
 # Home · Compitum Wiki
 
+<a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4"
+   target="_blank" rel="noopener">
+  <img src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess-poster.jpg"
+       alt="Routing flow preview — click to play the MP4 in a new tab" width="210">
+</a>
+
 ## Quick-Scan Infobox
 
 | Aspect          | Details                                                                 |
@@ -119,14 +125,6 @@ graph TB
 ```
 
 **Caption:** Signals are local and mechanistic; constraints bound the search; the certificate makes the decision auditable.
-
-**Animation Note:** For a visual overview of the routing flow, embed this short looping video below (GitHub wiki supports HTML video tags for raw assets). It demonstrates the signal collection and constraint checking in motion.
-
-<a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4"
-   target="_blank" rel="noopener">
-  <img src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess-poster.jpg"
-       alt="Routing flow preview — click to play the MP4 in a new tab" width="640">
-</a>
 
 <hr>
 

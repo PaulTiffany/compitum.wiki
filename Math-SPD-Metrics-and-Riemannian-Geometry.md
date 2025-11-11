@@ -303,12 +303,12 @@ Limitation: Example uses random data; real embeddings require domain-specific co
 ```mermaid
 graph LR
     subgraph Euclidean["Euclidean Space (Flat)"]
-        A1[Point A] -.distance d.-> B1[Point B]
+        A1["Point A"] -.->|"distance d"| B1["Point B"]
     end
     
     subgraph SPD["SPD Warped Space"]
-        A2[Point A] -->|d M less than d (stretched)| B2[Point B]
-        A2 -.->|d M greater than d (compressed)| C2[Point C]
+        A2["Point A"] -->|"d_M < d (stretched)"| B2["Point B"]
+        A2 -.->|"d_M > d (compressed)"| C2["Point C"]
     end
     
     style Euclidean fill:#e3f2fd,stroke:#01579b

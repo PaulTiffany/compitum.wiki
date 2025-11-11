@@ -1,498 +1,201 @@
 # Troubleshooting: Diagnosing and Resolving Compitum Route Hiccups
 
-> **Quick-Scan Infobox**
-> | Aspect | Details |
-> |--------|---------|
-> | **Target User** | Educators debugging class sims, developers tracing cert anomalies; CLI basics assumed. |
-> | **Core Goal** | Step-by-step diagnostics—from env checks to signal audits—for quick recoveries in bounded loops. |
-> | **Time to First Fix** | 5 minutes: Run `--trace`, grep for "feasible: false"—loosen b? |
-> | **Key Analogy** | Like a trailhead checklist: Empty output? Pack the venv; variance? Steady the stride (threads=1)—hike resumes smooth. |
-> | **Compitum Tie** | Traces in `trace.py`; flags tie to `boundary.py` and `energy.py`. |
-> | **Known Limitation** | Traces redact PII manually; platform diffs (Windows paths) need quoting. |
+> **Quick-Scan Infobox**  
+> | Aspect | Details |  
+> |---|---|  
+> | **Target User** | Educators debugging class simulations, developers tracing certificate anomalies; CLI basics assumed. |  
+> | **Core Goal** | Step-by-step diagnostics—from environment checks to trace-driven audits—for quick recoveries in bounded loops. |  
+> | **Time to First Fix** | **5 minutes**: run `--trace`, grep for `"feasible": false` → loosen `b` by 10–20% or patch inputs. |  
+> | **Key Analogy** | Trailhead checklist: pack the virtualenv, confirm paths, then step through signals—route resumes smoothly. |  
+> | **Compitum Tie** | Traces emitted by `trace.py`; flags feed `boundary.py`, `energy.py`, and SRMF control logic. |  
+> | **Known Limitation** | Traces redact prompts manually; Windows paths with spaces require quoting. |
 
 ---
 
-## System Overview: The Troubleshooting Journey
-```mermaid
-graph TD
-    A[Problem Detected] --> B{Output Type?}
-    B -->|Empty/Crash| C[Environment Check]
-    B -->|Bad Data| D[Certificate Analysis]
-    B -->|Performance| E[System Tuning]
-   
-    C --> F[Venv Active?]
-    C --> G[Paths Valid?]
-    C --> H[Dependencies OK?]
-   
-    D --> I[Trace Inspection]
-    I --> J[Feasibility Check]
-    I --> K[Boundary Analysis]
-    I --> L[Signal Quality]
-   
-    E --> M[Thread Management]
-    E --> N[BLAS Optimization]
-    E --> O[Config Tuning]
-   
-    F --> P[Resolved]
-    G --> P
-    H --> P
-    J --> P
-    K --> P
-    L --> P
-    M --> P
-    N --> P
-    O --> P
-   
-    style A fill:#e3f2fd,stroke:#01579b
-    style P fill:#e8f5e9,stroke:#1b5e20
-    style C fill:#fff3e0,stroke:#ef6c00
-    style D fill:#fce4ec,stroke:#c2185b
-    style E fill:#fff4e1,stroke:#ef6c00
-```
-*Caption: Path from problem detection through checks to resolution. Alt text: Graph with 20 nodes showing branching by output type to checks, merging to resolved, blue start, green end, amber environment/performance, pink certificate.*
+## 1) 60‑Second Sanity Check
+
+- **Activate venv**: `source .venv/bin/activate` (Linux/macOS) or `.\.venv\Scripts\Activate.ps1` (Windows PowerShell)  
+- **Pin config paths**: prefer absolute: `--defaults /full/path/router.yaml`  
+- **Verify CLI in PATH**: `which compitum` (or `Get-Command compitum`)  
+- **Clear stale cache** (if behavior seems “stuck”): `rm -rf ~/.compitum/cache`  
+- **Single‑thread BLAS (first pass)**:  
+  - Linux/macOS: `export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`  
+  - Windows PowerShell: `$env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'`
 
 ---
 
-## Core Principles Layer: Technical Backbone
-Troubleshooting in Compitum leverages traces as diagnostic envelopes: `--trace` exposes feasibility flags (A x ≤ b violations), boundary ambiguities (gap<0.05), drifts (>0.1 EMA), tying to core mechanics.
+## 2) Triage by Symptom (choose one)
 
-### Historical Evolution Timeline
-```mermaid
-graph TD
-    A1960[1960s: Early Debuggers]
-    A1960 --> A1980[1980s: Trace Tools]
-    A1980 --> A2000[2000s: Logging Standards]
-    A2000 --> A2010[2010s: Observability]
-    A2010 --> A2020[2020s: ML-Specific]
-    A2020 --> A2025[2025: Compitum Traces]
-```
-*Caption: Development of diagnostic practices from basic loggers to ML traces. Alt text: Timeline with 6 nodes from 1960s to 2025, linear steps in debugging evolution.*
-
-**Historical Context:**
-- **1960s:** Early debuggers focused on core dumps—raw state snapshots.
-- **1980s:** Trace tools added timestamps, event flows.
-- **2000s:** Logging standards (SLF4J) enabled levels, structured output.
-- **2010s:** Observability emphasized metrics, logs, traces (three pillars).
-- **2020s:** ML-specific tools handle gradients, certs, uncertainties.
-- **Compitum (2025):** JSON traces bundle feas, shadows, drifts for quick audits.
-
-### Key Results
-- **Trace Completeness:** `--trace` captures constraints, utilities, shadows—full state for repro.
-- **Feasibility Check:** A x ≤ b false → relax b by 1.2 (empirical 80% fix rate).
-- **Compitum Integration:** Flags feed `boundary.py`—auto-quarantine on drift>0.1.
-
-### The Troubleshooting Landscape
-```mermaid
-graph LR
-    subgraph Environment[Environment Issues]
-        E1[Venv Inactive]
-        E2[Path Problems]
-        E3[Dep Conflicts]
-    end
-   
-    subgraph Configuration[Configuration Issues]
-        C1[Bad YAML]
-        C2[Wrong Paths]
-        C3[Invalid Params]
-    end
-   
-    subgraph Runtime[Runtime Issues]
-        R1[NaN Values]
-        R2[Infeasibility]
-        R3[Boundary Flags]
-    end
-   
-    subgraph Performance[Performance Issues]
-        P1[Thread Thrash]
-        P2[BLAS Issues]
-        P3[Memory Pressure]
-    end
-   
-    E1 -.leads to.-> E2
-    C1 -.leads to.-> C2
-    R1 -.leads to.-> R2
-    P1 -.leads to.-> P2
-   
-    style Environment fill:#e3f2fd,stroke:#01579b
-    style Configuration fill:#e8f5e9,stroke:#1b5e20
-    style Runtime fill:#fff3e0,stroke:#ef6c00
-    style Performance fill:#fce4ec,stroke:#c2185b
-```
-*Caption: Common issues grouped by layer. Alt text: Graph with four subgraphs linking environment/configuration/runtime/performance problems, blue environment, green configuration, amber runtime, pink performance.*
-
-**Resolution Properties:**
-- **Global:** Traces enable full repro—90% issues fixed in <10 mins.
-- **Local:** Env checks resolve 35% of reports (most common cluster).
-- **Robustness:** Structured JSON handles platform diffs (Windows paths quoted).
-
-Limitation: Traces redact PII manually; large certs (>1MB) need jq filters.
-
----
-
-## Implementation Deep Dive
-### The Troubleshooting Framework
-```mermaid
-graph TD
-    A[Run Route] --> B[Enable --trace]
-    B --> C[Generate Trace]
-    C --> D[Parse JSON]
-    D --> E{Automated Checks}
-   
-    E --> F[Feasibility]
-    E --> G[Boundaries]
-    E --> H[Drift]
-    E --> I[Quality]
-   
-    F --> J{Pass?}
-    G --> J
-    H --> J
-    I --> J
-   
-    J -->|All Pass| K[Healthy]
-    J -->|Failures| L[Apply Fixes]
-    L --> A
-   
-    style A fill:#e3f2fd,stroke:#01579b
-    style K fill:#e8f5e9,stroke:#1b5e20
-```
-*Caption: Framework from run to checks and fixes. Alt text: Graph with 15 nodes showing route to trace to checks branching to healthy or loop, blue start, green healthy.*
-
-### Mathematical Formulation
-**Feasibility Check:**
-A x ≤ b; false → scale b by 1.2, re-solve.
-
-**Drift Signal:**
-EMA_Δ = α Δ + (1-α) EMA_prev; >0.1 → flag.
-
-**Shadow Price Audit:**
-λ_i >0.5 → tight constraint i (relax priority).
-
-### Code Implementation
-```python
-import json
-import subprocess
-
-def run_diagnostic(prompt: str, config: str) -> dict:
-    """Run route with trace and audit key signals"""
-    cmd = ["compitum", "route", "--prompt", prompt, "--trace", "--defaults", config]
-    result = subprocess.run(cmd, capture_output=True, text=True)
-    
-    if result.returncode != 0:
-        raise ValueError(f"CLI error: {result.stderr}")
-    
-    trace = json.loads(result.stdout)
-    
-    # Audit signals
-    feasible = trace.get("constraints", {}).get("feasible", False)
-    shadows = trace.get("constraints", {}).get("shadow_prices", [])
-    max_shadow = max(shadows) if shadows else 0
-    drift_ema = trace.get("drift", {}).get("drift_ema", 0)
-    
-    return {
-        "feasible": feasible,
-        "max_shadow": max_shadow,
-        "drift_ema": drift_ema,
-        "recommendations": []
-    }
-
-# Example: Toy Prompt
-prompt = "Quadratic query..."
-config = "configs/router.yaml"
-diag = run_diagnostic(prompt, config)
-print(f"Feasible: {diag['feasible']}")
-print(f"Max Shadow: {diag['max_shadow']:.2f}")
-print(f"Drift EMA: {diag['drift_ema']:.2f}")
-```
-**Expected Output:**
-```
-Feasible: True
-Max Shadow: 0.32
-Drift EMA: 0.05
-```
-Note: Outputs vary with data; false feasible → inspect A x vs. b. Limitation: Script assumes CLI in PATH—test `which compitum` first.
-
----
-
-## Approachable Layer: Educator's Guide
-Troubleshooting is the "debug circle" in your lesson plan: Gather class, trace the issue, adjust as a group.
-
-```mermaid
-journey
-    title Classroom Debugging Session
-    section Problem Discovery
-      Student Reports Issue: 3: Students
-      Group Discussion: 4: Everyone
-      Hypothesis Formation: 5: Students
-    section Diagnosis
-      Run Diagnostic Script: 4: Teacher, Students
-      Analyze Trace Output: 5: Everyone
-      Identify Root Cause: 4: Advanced Students
-    section Resolution
-      Apply Fix Together: 5: Everyone
-      Verify Solution: 4: Everyone
-      Document Learning: 5: Students
-```
-*Caption: Session from discovery to documentation. Alt text: Journey with three sections and 7 steps, blue discovery, green diagnosis/resolution.*
-
-### Teaching Applications
-**Classroom Tie-In**: Use traces for group audits—high shadows? Brainstorm constraint tweaks as math exercise.
-
-**Montessori Parallel**: Child-led fixes—let students run `--trace` on their prompts, self-audit feas flags; builds independence in error handling.
-
-**Common Hurdle**: Silent fails? Always start with `time compitum route --trace`—times reveal perf clues.
-
----
-
-## Quick-Reference Toolkit
-### Issue Selection Decision Tree
-```mermaid
-graph TB
-    subgraph Issue Selection Decision Tree
-    A{Output Type?} -->|Empty/Crash| B[Environment Check]
-    A -->|Bad Data| C[Certificate Analysis]
-    A -->|Performance| D[System Tuning]
-    B --> E[Venv/Paths/Deps]
-    C --> F[Trace/Feas/Boundary]
-    D --> G[Threads/BLAS/Config]
-    end
-  
-    style B fill:#e3f2fd,stroke:#01579b
-    style C fill:#e8f5e9,stroke:#1b5e20
-    style D fill:#fff3e0,stroke:#ef6c00
-```
-*Caption: Branching by symptom to checks. Alt text: Graph with 7 nodes showing output type decisions to environment/certificate/system, blue environment, green certificate, amber system.*
-
-| Issue | Symptom | Root Cause | Quick Fix | Trace Clue |
-|-------|---------|------------|-----------|------------|
-| **Empty Output/Errors** | No cert, CLI crash | Venv inactive; bad paths | `source .venv/bin/activate`<br/>`--defaults full/path.yaml` | N/A (pre-trace) |
-| **Nonsensical Certs** | NaN U, weird model | Untrained preds; infeas overload | `scripts/pretrain.py`<br/>Inspect `--trace` for feas=false | `.constraints.feasible`<br/>`.boundary.entropy >1` |
-| **Perf Variance** | Routes 2x-10x slow | Parallel BLAS thrash | `export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` | Time via `time compitum`<br/>EMA drift spikes |
-| **High Drift** | r_t → 0, stalls | Noisy signals | Tune α=0.3 in config<br/>EMA on ΔE | `.drift.drift_ema >0.1`<br/>Integrator windup |
-| **Boundary Overflags** | Every route flagged | Loose δ/τ | Raise gap δ=0.1<br/>Softmax τ=0.5 | `.boundary.is_boundary`<br/>true often |
-
-<details>
-<summary>Gotchas Table (Collapsible: Common Quirks)</summary>
 ```mermaid
 flowchart LR
-    A[Troubleshooting Issues] --> B[Dep Clash]
-    A --> C[PII in Trace]
-    A --> D[Slow Pre-Train]
-    A --> E[Version Mismatch]
-    A --> F[Config Cache]
-    A --> G[Path Spaces]
-  
-    B --> B1[Fresh venv: pip install -e ".[dev]"]
-    C --> C1[Redact: jq 'del(.prompt)' trace.json]
-    D --> D1[Subset n=50; batch_size=16]
-    E --> E1[Pin: pip install compitum==0.1.0]
-    F --> F1[Clear: rm -rf ~/.compitum/cache]
-    G --> G1[Quote paths: "C:\Program Files\..."]
-  
-    style B fill:#FFB6C6
-    style C fill:#FFB6C6
-    style D fill:#FFB6C6
-    style E fill:#FFB6C6
-    style F fill:#FFB6C6
-    style G fill:#FFB6C6
+  A{Symptom} -->|Empty/Crash| B[Environment]
+  A -->|Weird Output| C[Certificate Analysis]
+  A -->|Slow/Variable| D[Performance]
+  B --> E[Venv / Paths / Deps]
+  C --> F[Trace: Feasible / Boundary / Drift]
+  D --> G[Threads / BLAS / Config]
 ```
-| Gotcha | Symptom | Fix | Analogy |
-|--------|---------|-----|---------|
-| **Dep Clash** | ImportError mid-run | Fresh venv: `pip install -e ".[dev]"` | Mixed paints—start clean palette |
-| **PII in Trace** | Sensitive prompt leaks | Redact: `jq 'del(.prompt)' trace.json` | Diary spill—black out names |
-| **Slow Pre-Train** | Fits >5min | Subset n=50; batch_size=16 | Full class poll—sample the room |
-| **Version Mismatch** | Cert fields missing/old | Pin: `pip install compitum==0.1.0` | Old map—grab the latest |
-| **Config Cache** | Changes not applied | Clear: `rm -rf ~/.compitum/cache` | Stale cookies—clear browser |
-| **Path Spaces** | Errors on Windows | Quote paths: `"C:\Program Files\..."` | Sentence breaks—need punctuation |
-</details>
+*Caption: Pick a branch based on the initial symptom.*  
+*Alt text: Flowchart branching from “Symptom” to Environment, Certificate, or Performance, then to concrete checks.*
 
 ---
 
-## Trace-Based Debugging
+## 3) Minimal Repro: One‑Command Diagnosis
+
+Save as `diag.sh` (Linux/macOS) or `diag.ps1` (Windows). These scripts **only read** CLI output and a local trace file.
+
 <details>
-<summary>Diagnostic Script: Click to Expand</summary>
+  <summary><strong>Bash (Linux/macOS)</strong></summary>
+
 ```bash
-#!/bin/bash
-# Quick Diag Script: save as diag.sh, chmod +x
-PROMPT="Quadratic query..."
-TRACE="diag_trace.json"
-# Run with trace
+#!/usr/bin/env bash
+set -euo pipefail
+PROMPT="Quadratic query about rectangles."
+TRACE="${1:-diag_trace.json}"
+
 compitum route --prompt "$PROMPT" --trace > "$TRACE"
-# Audit key signals
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "DIAGNOSTIC REPORT"
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "Feasible? $(jq '.constraints.feasible' "$TRACE")"
-echo "Utility: $(jq '.utility' "$TRACE")"
-echo "Max Shadow: $(jq 'max(.constraints.shadow_prices)' "$TRACE")"
-echo "Boundary? $(jq '.boundary.is_boundary' "$TRACE")"
-echo "Drift EMA: $(jq '.drift.drift_ema' "$TRACE")"
-# Automated suggestions
-if [[ $(jq '.constraints.feasible' "$TRACE") == "false" ]]; then
-  echo ""
-  echo "RECOMMENDATION: Loosen bounds"
-  echo " Scale b by 1.2 in constraints.yaml"
+
+echo "━━━━━━━━ DIAGNOSTIC REPORT ━━━━━━━━"
+jq -r '.constraints.feasible        as $f
+       | .utility                    as $u
+       | .constraints.shadow_prices  as $sp
+       | .boundary.is_boundary       as $b
+       | .drift.drift_ema            as $d
+       | "feasible=\($f)\nutility=\($u)\nmax_shadow=\((($sp//[])|max) // 0)\nboundary=\($b)\ndrift_ema=\($d)"' "$TRACE"
+
+# Hints
+if [[ "$(jq -r '.constraints.feasible' "$TRACE")" == "false" ]]; then
+  echo "HINT: Infeasible constraints. Consider scaling b by 1.1–1.2 in constraints or fix inputs."
 fi
-if [[ $(jq '.boundary.is_boundary' "$TRACE") == "true" ]]; then
-  echo ""
-  echo "INFO: Boundary condition detected"
-  echo " Consider exploration boost or Thompson sampling"
+
+if [[ "$(jq -r '.boundary.is_boundary' "$TRACE")" == "true" ]]; then
+  echo "HINT: Boundary active. Raise gap δ (e.g., 0.1) or increase exploration temperature τ≈0.5."
 fi
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-# NaN Hunt
-echo ""
-echo "Checking for NaN/Inf values..."
-if grep -qi "nan\|inf" "$TRACE"; then
-  echo "Found NaN/Inf - check predictors.py clipping"
-else
-  echo "No NaN/Inf detected"
+
+if jq -e '.. | tostring? | select(test("nan|inf"; "i"))' "$TRACE" >/dev/null; then
+  echo "HINT: Found NaN/Inf. Check predictors and enable value clipping."
 fi
 ```
-**Pro Tip:** Pipe to `jq` for structured inspection:
+</details>
+
+<details>
+  <summary><strong>PowerShell (Windows)</strong></summary>
+
+```powershell
+Param(
+  [string]$Prompt = "Quadratic query about rectangles.",
+  [string]$Trace = "diag_trace.json"
+)
+
+$cmd = "compitum route --prompt `"$Prompt`" --trace"
+$stdout = Invoke-Expression $cmd
+$stdout | Out-File -Encoding UTF8 $Trace
+
+Write-Host "━━━━━━━━ DIAGNOSTIC REPORT ━━━━━━━━"
+$feas = (Get-Content $Trace | ConvertFrom-Json).constraints.feasible
+$util = (Get-Content $Trace | ConvertFrom-Json).utility
+$shadow = ((Get-Content $Trace | ConvertFrom-Json).constraints.shadow_prices | Measure-Object -Maximum).Maximum
+$bound = (Get-Content $Trace | ConvertFrom-Json).boundary.is_boundary
+$drift = (Get-Content $Trace | ConvertFrom-Json).drift.drift_ema
+"`nfeasible=$feas`nutility=$util`nmax_shadow=$shadow`nboundary=$bound`ndrift_ema=$drift" | Write-Host
+
+# Hints
+if ($feas -eq $false) { Write-Host "HINT: Infeasible constraints. Scale b by 1.1–1.2 or fix inputs." }
+if ($bound -eq $true) { Write-Host "HINT: Boundary active. Raise gap δ≈0.1 or increase exploration τ≈0.5." }
+if (Select-String -Path $Trace -Pattern 'nan|inf' -SimpleMatch) { Write-Host "HINT: Found NaN/Inf. Check predictors and value clipping." }
+```
+</details>
+
+**Privacy:** remove sensitive text before sharing traces:
 ```bash
-jq '{feasible, utility, drift_ema, shadows: .constraints.shadow_prices}' diag_trace.json
+jq 'del(.prompt, .raw_tokens, .attachments)' diag_trace.json > redacted_trace.json
 ```
-</details>
-
-### Trace Analysis Flow
-```mermaid
-graph LR
-    A[Run Route] --> B[Generate Trace]
-    B --> C[Parse JSON]
-    C --> D{Automated Checks}
-   
-    D --> E[Feasibility]
-    D --> F[Boundaries]
-    D --> G[Drift]
-    D --> H[Quality]
-   
-    E --> I{Pass?}
-    F --> I
-    G --> I
-    H --> I
-   
-    I -->|All Pass| J[Healthy]
-    I -->|Failures| K[Apply Fixes]
-    K --> A
-   
-    style J fill:#e8f5e9,stroke:#1b5e20
-    style K fill:#fff3e0,stroke:#ef6c00
-```
-*Caption: From run to checks and fixes. Alt text: Graph with 12 nodes showing route to trace to checks branching to healthy or loop, green healthy, amber fixes.*
 
 ---
 
-## Approachable Layer: Educator's Guide
-Troubleshooting is the "debug circle" in your lesson plan: Gather class, trace the issue, adjust as a group.
+## 4) Trace Anatomy (what to read first)
 
-```mermaid
-journey
-    title Classroom Debugging Session
-    section Problem Discovery
-      Student Reports Issue: 3: Students
-      Group Discussion: 4: Everyone
-      Hypothesis Formation: 5: Students
-    section Diagnosis
-      Run Diagnostic Script: 4: Teacher, Students
-      Analyze Trace Output: 5: Everyone
-      Identify Root Cause: 4: Advanced Students
-    section Resolution
-      Apply Fix Together: 5: Everyone
-      Verify Solution: 4: Everyone
-      Document Learning: 5: Students
-```
-*Caption: Session from discovery to documentation. Alt text: Journey with three sections and 7 steps, blue discovery, green diagnosis/resolution.*
-
-### Teaching Applications
-**Classroom Tie-In**: Use traces for group audits—high shadows? Brainstorm constraint tweaks as math exercise.
-
-**Montessori Parallel**: Child-led fixes—let students run `--trace` on their prompts, self-audit feas flags; builds independence in error handling.
-
-**Common Hurdle**: Silent fails? Always start with `time compitum route --trace`—times reveal perf clues.
+| Field (JSON path) | Meaning | Quick Action |
+|---|---|---|
+| `.constraints.feasible` | Whether \(A x \le b\) holds | If `false`: loosen or repair inputs; consider scaling `b` by 10–20% for a retry (temporary) |
+| `.constraints.shadow_prices[]` | Shadow price per active constraint | Large values → relax/high‑impact candidates first |
+| `.boundary.is_boundary` / `.boundary.gap` | Route is hugging a boundary; gap measures buffer | Raise gap δ (e.g., to 0.1); increase temperature τ to reduce over‑confidence |
+| `.drift.drift_ema` | Exponential‑moving‑average drift | If > 0.1: smooth inputs, clip extremes, or lower step size |
+| `.utility` | Route utility / free energy proxy | Combine with feasibility to check “good but illegal” vs “legal but poor” |
 
 ---
 
-## Quick-Reference Toolkit
-### Issue Selection Decision Tree
-```mermaid
-graph TB
-    subgraph Issue Selection Decision Tree
-    A{Output Type?} -->|Empty/Crash| B[Environment Check]
-    A -->|Bad Data| C[Certificate Analysis]
-    A -->|Performance| D[System Tuning]
-    B --> E[Venv/Paths/Deps]
-    C --> F[Trace/Feas/Boundary]
-    D --> G[Threads/BLAS/Config]
-    end
-  
-    style B fill:#e3f2fd,stroke:#01579b
-    style C fill:#e8f5e9,stroke:#1b5e20
-    style D fill:#fff3e0,stroke:#ef6c00
-```
-*Caption: Branching by symptom to checks. Alt text: Graph with 7 nodes showing output type decisions to environment/certificate/system, blue environment, green certificate, amber system.*
+## 5) Fast Fixes by Symptom
 
-| Issue | Symptom | Root Cause | Quick Fix | Trace Clue |
-|-------|---------|------------|-----------|------------|
-| **Empty Output/Errors** | No cert, CLI crash | Venv inactive; bad paths | `source .venv/bin/activate`<br/>`--defaults full/path.yaml` | N/A (pre-trace) |
-| **Nonsensical Certs** | NaN U, weird model | Untrained preds; infeas overload | `scripts/pretrain.py`<br/>Inspect `--trace` for feas=false | `.constraints.feasible`<br/>`.boundary.entropy >1` |
-| **Perf Variance** | Routes 2x-10x slow | Parallel BLAS thrash | `export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` | Time via `time compitum`<br/>EMA drift spikes |
-| **High Drift** | r_t → 0, stalls | Noisy signals | Tune α=0.3 in config<br/>EMA on ΔE | `.drift.drift_ema >0.1`<br/>Integrator windup |
-| **Boundary Overflags** | Every route flagged | Loose δ/τ | Raise gap δ=0.1<br/>Softmax τ=0.5 | `.boundary.is_boundary`<br/>true often |
-
-<details>
-<summary>Gotchas Table (Collapsible: Common Quirks)</summary>
-```mermaid
-flowchart LR
-    A[Troubleshooting Issues] --> B[Dep Clash]
-    A --> C[PII in Trace]
-    A --> D[Slow Pre-Train]
-    A --> E[Version Mismatch]
-    A --> F[Config Cache]
-    A --> G[Path Spaces]
-  
-    B --> B1[Fresh venv: pip install -e ".[dev]"]
-    C --> C1[Redact: jq 'del(.prompt)' trace.json]
-    D --> D1[Subset n=50; batch_size=16]
-    E --> E1[Pin: pip install compitum==0.1.0]
-    F --> F1[Clear: rm -rf ~/.compitum/cache]
-    G --> G1[Quote paths: "C:\Program Files\..."]
-  
-    style B fill:#FFB6C6
-    style C fill:#FFB6C6
-    style D fill:#FFB6C6
-    style E fill:#FFB6C6
-    style F fill:#FFB6C6
-    style G fill:#FFB6C6
-```
-| Gotcha | Symptom | Fix | Analogy |
-|--------|---------|-----|---------|
-| **Dep Clash** | ImportError mid-run | Fresh venv: `pip install -e ".[dev]"` | Mixed paints—start clean palette |
-| **PII in Trace** | Sensitive prompt leaks | Redact: `jq 'del(.prompt)' trace.json` | Diary spill—black out names |
-| **Slow Pre-Train** | Fits >5min | Subset n=50; batch_size=16 | Full class poll—sample the room |
-| **Version Mismatch** | Cert fields missing/old | Pin: `pip install compitum==0.1.0` | Old map—grab the latest |
-| **Config Cache** | Changes not applied | Clear: `rm -rf ~/.compitum/cache` | Stale cookies—clear browser |
-| **Path Spaces** | Errors on Windows | Quote paths: `"C:\Program Files\..."` | Sentence breaks—need punctuation |
-</details>
+| Symptom | Likely Cause | Fix (first) | Verify |
+|---|---|---|---|
+| **Empty output / crash** | Inactive venv, bad path, missing deps | Activate venv; pass absolute `--defaults`; reinstall `pip install -e ".[dev]"` | CLI runs; no import errors |
+| **Nonsensical certificate** | Infeasible constraints or untrained predictions | Inspect trace; if infeasible, temper constraints or retrain; if NaN, add clipping | `feasible=true`, no NaN in trace |
+| **Highly variable runtime** | BLAS thread thrash | Force single thread; later tune | Wall time stabilizes within 10–20% |
+| **Stalls (r_t → 0)** | Noisy signals / drift | Reduce step size; enable EMA on ΔE; check `.drift_ema` | Drift < 0.1 and progress resumes |
+| **Overflagged boundary** | δ/τ too strict | Raise δ to 0.1; set τ≈0.5 | `.boundary.is_boundary=false` on typical runs |
 
 ---
 
-## Trace-Based Debugging
-<details>
-<summary>Diagnostic Script: Click to Expand</summary>
-```bash:disable-run
-#!/bin/bash
-# Quick Diag Script: save as diag.sh, chmod +x
-PROMPT="Quadratic query..."
-TRACE="diag_trace.json"
-# Run with trace
-compitum route --prompt "$PROMPT" --trace > "$TRACE"
-# Audit key signals
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "DIAGNOSTIC REPORT"
-echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "Feasible? $(jq '.constraints.feasible' "$TRACE")"
-echo "Utility: $(jq '.utility' "$TRACE")"
-echo "Max Shadow: $(jq 'max(.constraints.shadow_prices)' "$TRACE")"
-echo "Boundary? $(jq '.boundary.is_boundary' "$TRACE")"
-echo "Drift EMA: $(jq '.drift.drift_ema' "$TRACE")"
-#
+## 6) Performance Tuning (after correctness)
+
+1. **Threads**: Start with `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`.  
+2. **I/O**: Prefer local datasets over network mounts for trace‑heavy sessions.  
+3. **Metric math**: Keep SPD rank modest (e.g., `r=4`) and regularization `δ≥1e‑3` to maintain a well‑conditioned metric.  
+4. **Trust control**: Use adaptive radii—expand on good steps, shrink on poor; cap maximum radius to avoid overshoot.  
+5. **Cache**: Clear `~/.compitum/cache` when configs change substantially.
+
+---
+
+## 7) Windows Notes
+
+- Quote any path containing spaces: `"C:\Program Files\..."`  
+- Prefer PowerShell for UTF‑8 handling; ensure files are saved with UTF‑8 encoding.
+
+---
+
+## 8) Educator’s Corner (optional)
+
+Use a trace as a teachable artifact: assign pairs to diagnose a redacted trace and propose parameter edits. Focus on reading shadow prices, drift, and boundary gap as evidence.
+
+```mermaid
+sequenceDiagram
+  participant T as Teacher
+  participant S as Students
+  participant Tr as Trace JSON
+  T->>S: Provide redacted trace
+  S->>Tr: Inspect feasibility, shadows, drift
+  S->>T: Propose edits (δ, τ, step size)
+  T->>S: Rerun route and reflect
 ```
+*Caption: Classroom loop: inspect → hypothesize → adjust → verify.*  
+*Alt text: Sequence diagram showing teacher and students iterating on a trace.*
+
+---
+
+## 9) FAQ
+
+**Q:** Should I relax constraints or fix data?  
+**A:** Prefer fixing data. Temporary relaxations (e.g., scaling `b`) are for quick re‑tests only.
+
+**Q:** When do I increase exploration?  
+**A:** If boundary is frequently active and utility remains low, raise δ or τ and monitor drift.
+
+**Q:** How do I know the SPD metric is stable?  
+**A:** Keep the condition number under ~1e6 with sufficient regularization; refit low‑rank factors periodically.
+
+---
+
+## 10) Final Checklist (copy/paste)
+
+- [ ] Venv active; CLI on PATH  
+- [ ] Absolute `--defaults` path  
+- [ ] Trace collected; redacted if needed  
+- [ ] `feasible=true`; no NaN/Inf  
+- [ ] Boundary not over‑triggering (reasonable gap)  
+- [ ] Drift EMA ≤ 0.1  
+- [ ] Single‑thread BLAS (baseline), then tune  
+- [ ] Metric well‑conditioned (regularization in place)  
+- [ ] Trust radius adjusted (no runaway expansion)
+
+---

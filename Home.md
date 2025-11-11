@@ -122,8 +122,12 @@ graph TB
 
 **Animation Note:** For a visual overview of the routing flow, embed this short looping video below (GitHub wiki supports HTML video tags for raw assets). It demonstrates the signal collection and constraint checking in motion.
 
-<video src="https://github.com/PaulTiffany/compitum/raw/refs/heads/main/assets/tess.mp4" autoplay loop muted playsinline width="640" height="360">
+<video
+  src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4"
+  autoplay loop muted playsinline controls
+  width="640" height="360" preload="metadata">
   Your browser does not support the video tag.
+  <a href="https://github.com/PaulTiffany/compitum/blob/main/assets/tess.mp4">View or download the MP4.</a>
 </video>
 
 <hr>

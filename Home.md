@@ -21,7 +21,7 @@
        alt="Routing flow preview — click to play the MP4 in a new tab" width="210">
 </a>
 
-Compitum is a **bounded model router**. Like "Tess" in generative analogy, it chooses a model for a prompt by solving a small, constrained problem with **local signals** instead of judge-dependent rewards.
+Compitum is a **bounded model router**. Like "Tess" in the generative analogy (click the image to download the video), Compitum chooses a model for a prompt by solving a small, constrained problem with **local signals** instead of judge-dependent rewards.
 
 - **Signals** (measured every step): free energy change, constraint slacks, entropy, and a geometry-based coherence score.
 - **Constraints**: latency, cost, diversity, safety, or your domain rules, encoded as linear bounds.

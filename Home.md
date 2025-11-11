@@ -1,11 +1,5 @@
 # Home · Compitum Wiki
 
-<a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4"
-   target="_blank" rel="noopener">
-  <img src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess-poster.jpg"
-       alt="Routing flow preview — click to play the MP4 in a new tab" width="210">
-</a>
-
 ## Quick-Scan Infobox
 
 | Aspect          | Details                                                                 |
@@ -21,8 +15,13 @@
 
 ## 1) What Compitum Is
 
-Compitum is a **bounded model router**.  
-It chooses a model for a prompt by solving a small, constrained problem with **local signals** instead of judge-dependent rewards.
+<a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4"
+   target="_blank" rel="noopener">
+  <img src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess-poster.jpg"
+       alt="Routing flow preview — click to play the MP4 in a new tab" width="210">
+</a>
+
+Compitum is a **bounded model router**. Like "Tess" in generative analogy, it chooses a model for a prompt by solving a small, constrained problem with **local signals** instead of judge-dependent rewards.
 
 - **Signals** (measured every step): free energy change, constraint slacks, entropy, and a geometry-based coherence score.
 - **Constraints**: latency, cost, diversity, safety, or your domain rules, encoded as linear bounds.

@@ -125,7 +125,7 @@ graph TB
 <a href="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess.mp4"
    target="_blank" rel="noopener">
   <img src="https://raw.githubusercontent.com/PaulTiffany/compitum/main/assets/tess-poster.jpg"
-       alt="Routing flow preview — click to play the MP4 in a new tab" width="640" height="360">
+       alt="Routing flow preview — click to play the MP4 in a new tab" width="640">
 </a>
 
 <hr>

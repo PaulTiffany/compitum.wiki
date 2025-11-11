@@ -67,21 +67,21 @@ graph LR
         P1[Platt: Logistic fit]
         P2[Temp Scaling: Divide logits by T]
     end
-   
+  
     subgraph NonParam[Non-Parametric]
         N1[Isotonic: Piecewise linear]
         N2[BBQ: Beta-binomial]
     end
-   
+  
     subgraph DistributionFree[Distribution-Free]
         D1[Conformal: Quantile residuals]
         D2[Jackknife: Leave-one-out]
     end
-   
+  
     P1 -.fits.-> P2
     N1 -.fits.-> N2
     D1 -.guarantees.-> D2
-   
+  
     style Parametric fill:#e3f2fd,stroke:#01579b
     style NonParam fill:#e8f5e9,stroke:#1b5e20
     style DistributionFree fill:#fff3e0,stroke:#ef6c00
@@ -109,7 +109,7 @@ graph TD
     F -->|Yes| G[Deploy Calibrator]
     F -->|No| H[Refit with Adjustments]
     H --> C
-   
+  
     style A fill:#e3f2fd,stroke:#01579b
     style E fill:#fff3e0,stroke:#ef6c00
     style G fill:#e8f5e9,stroke:#1b5e20
@@ -136,7 +136,7 @@ def calibrate_platt(scores: np.ndarray, labels: np.ndarray) -> callable:
     """Platt scaling: Logistic regression on raw scores"""
     clf = LogisticRegression(fit_intercept=True)
     clf.fit(scores.reshape(-1, 1), labels)
-   
+  
     def calib_prob(raw_score):
         z = clf.intercept_ + clf.coef_[0] * raw_score
         return 1 / (1 + np.exp(-z))
@@ -203,7 +203,7 @@ graph TB
     D -->|No| F[Isotonic Regression]
     C -->|Small <1000| G[Conformal + Bootstrap]
     end
-   
+  
     style B fill:#90EE90
     style E fill:#87CEEB
     style F fill:#DDA0DD
@@ -226,12 +226,12 @@ flowchart LR
     A --> C[Overconf Small n]
     A --> D[Quantile Cross]
     A --> E[Scoring Mismatch]
-   
+  
     B --> B1[Monitor ECE<br/>Retrain Recent]
     C --> C1[Temp Scaling<br/>+Pseudo-counts]
     D --> D1[Enforce Mono<br/>Sort Post-fit]
     E --> E1[Val Held-out<br/>Mix Scores]
-   
+  
     style B fill:#FFB6C6
     style C fill:#FFB6C6
     style D fill:#FFB6C6
@@ -247,7 +247,7 @@ flowchart LR
 
 ---
 
-## 🔄 Coverage Monitoring Dashboard Concept
+## Coverage Monitoring Dashboard Concept
 ```mermaid
 graph LR
     subgraph Real-time Monitoring
@@ -259,14 +259,14 @@ graph LR
     F --> G[Rolling Window Update]
     G --> B
     end
-   
+  
     subgraph Metrics
     H[Brier Score]
     I[NLL]
     J[ECE]
     K[Coverage %]
     end
-   
+  
     B -.->|Computes| H
     B -.->|Computes| I
     B -.->|Computes| J
@@ -276,7 +276,7 @@ graph LR
 
 ---
 
-## 🚀 Next Steps: Your Loop
+## Next Steps: Your Loop
 ```mermaid
 journey
     title Calibration Implementation Journey
@@ -304,7 +304,7 @@ journey
 
 ---
 
-## 📚 References & See Also
+## References & See Also
 - **Internal Docs**: [[Design-Notes]] for unc in signals | [[Output-Format]] for variance schema | [[Glossary]] for "proper_scoring"
 - **Foundational Papers**:
   - Dawid (1982) - Prequential probability forecasting

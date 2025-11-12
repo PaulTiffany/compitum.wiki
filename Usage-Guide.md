@@ -21,18 +21,7 @@ Compitum's CLI (`compitum route`) orchestrates the observer loop: Embed prompt t
 <details>
 <summary>Code Dive: Custom Route Script (Collapsible for Tinkerers)</summary>
 
-```bash
-#!/bin/bash
-# batch_route.sh: Chain Prompts with Trace
-PROMPTS=("Pythagorean summary" "Binomial proof" "Privacy draft")
-for p in "${PROMPTS[@]}"; do
-  echo "=== Route: $p ==="
-  compitum route --prompt "$p" \
-    --constraints configs/constraints_us_default.yaml \
-    --defaults configs/router_defaults.yaml --trace \
-    | jq '{prompt: "'$p'", model: .model, U: .utility, feasible: .constraints.feasible}'
-done > batch_traces.jsonl
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/CLI_Routing_From_Prompt.ipynb)
 
 *Pro Tip:* Validate configs: `python -c "from compitum.router import Router; Router.from_yaml('configs/router_defaults.yaml')"`—catches YAML syntax pre-run.
 

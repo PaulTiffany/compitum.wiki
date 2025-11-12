@@ -42,3 +42,4 @@
 - [[Troubleshooting]]
 - [[Accessibility]]
 - [[Glossary]]
+- [[Getting Started|Getting-Started]]

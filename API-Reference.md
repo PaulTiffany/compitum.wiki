@@ -50,31 +50,7 @@ Key entry points (with formal sketches):
 <details>
 <summary>Code Dive: Sample Routing Loop (Collapsible for Tinkerers)</summary>
 
-```python
-# Quickstart: Import and Route a Math Query
-import compitum.router as router
-from compitum.energy import free_energy
-from compitum.constraints import feasible
-
-# Setup: Load defaults
-rtr = router.Router.from_yaml('configs/router_defaults.yaml')
-
-# Example: Route with constraints
-prompt = "Solve quadratic: x^2 - 3x + 2 = 0"
-candidates = rtr.predict_candidates(prompt)  # Embed and fetch models
-
-# Filter feasible
-A, b = np.array([[1, 0]]), np.array([1])  # e.g., cost <=1
-feas = feasible(candidates, A, b)
-
-# Select and compute energy
-winner = rtr.select(candidates[feas])
-cert = rtr.route(prompt, winner)
-energy = free_energy(cert.utility_components)
-
-print(f"Selected: {winner.name}, Energy: {energy:.3f}")
-# Output: Certificate JSON with boundary flags, shadows, etc.
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Integration_Snippets.ipynb)
 
 *Pro Tip:* Pipe `cert.to_json()` to files for classroom analysis—teach kids to spot high shadow prices as "bottlenecks."
 

@@ -23,10 +23,7 @@ This structure draws from established methods where feedback comes from the acti
 
 Set up a virtual environment to isolate dependencies.
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```
 Successfully installed compitum-0.1.0 ... (list of packages)
@@ -49,38 +46,13 @@ Verify: `compitum --version` should show the installed version, such as "0.1.0".
 
 Run this to process a prompt and view the decision.
 
-```bash
-compitum route --prompt "Prove the harmonic series diverges." --trace
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
-```json
-{
-  "prompt": "Prove the harmonic series diverges.",
-  "selected_model": "thinking",
-  "utility": 0.8234,
-  "free_energy": -1.45,
-  "drift_signal": -0.02,
-  "constraints": {
-    "latency": {"bound": 5.0, "actual": 3.2, "slack": 1.8},
-    "cost": {"bound": 0.05, "actual": 0.03, "slack": 0.02}
-  },
-  "shadow_prices": {"latency": 0.08, "cost": 0.12},
-  "utility_components": {
-    "quality": 0.65,
-    "coherence": 0.12,
-    "diversity": 0.92
-  },
-  "boundary_flag": false,
-  "entropy": 1.42,
-  "feasible": true
-}
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Note: Values vary slightly with seed; negative drift confirms descent.*
 
 Without `--trace`:  
-```bash
-compitum route --prompt "Prove the harmonic series diverges."
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```
 Selected: thinking (utility=0.82)
@@ -93,9 +65,7 @@ This output provides direct feedback: Check slack values for feasibility, shadow
 **Time**: 1 minute  
 **Concept**: Format certificate details for quick review.
 
-```bash
-python examples/certificate_card.py --prompt "Sketch a proof of AM-GM."
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```markdown
 # Certificate Summary
@@ -120,13 +90,9 @@ This view highlights key signals: Positive coherence shows alignment with prior 
 **Time**: 2 minutes  
 **Concept**: Test if the SPD metric distinguishes prompt types.
 
-```bash
-python examples/synth_bench.py
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
-```json
-{"avg_d_math": 2.34, "avg_d_code": 2.41, "D": 35, "rank": 8}
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Note: Differences >0.5 suggest separation; rerun with `--seed 42` for consistency.*
 
 This measures average distances in synthetic clusters (math vs. code prompts). If gaps are small, the metric may need retraining—check rank parameter.
@@ -157,9 +123,7 @@ graph TB
 **Time**: 3 minutes  
 **Concept**: Show how repeated use strengthens coherence.
 
-```bash
-python examples/pedagogy_control_of_error.py
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```
 Before practice:
@@ -186,20 +150,9 @@ This demonstrates bounded improvement: Signals guide refinement without unbounde
 **Time**: 1 minute  
 **Concept**: Handle groups of prompts at once.
 
-```bash
-python examples/batch_route_demo.py --n 3 --D 35
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
-```json
-{
-  "n": 3,
-  "samples": [
-    {"model": "fast", "utility": 0.65, "boundary_gap": 0.22, "feasible": true},
-    {"model": "thinking", "utility": 0.81, "boundary_gap": 0.08, "feasible": true},
-    {"model": "auto", "utility": 0.73, "boundary_gap": 0.15, "feasible": true}
-  ]
-}
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 
 Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot trends (e.g., average gap <0.1 indicates stable choices).
 
@@ -210,9 +163,7 @@ Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot 
 **Time**: 30 seconds  
 **Concept**: Review stored JSON/JSONL files.
 
-```bash
-python examples/explain_certificate_file.py --input reports/certificates_demo.jsonl
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*: Markdown cards for each entry, like the single-card example above.
 
 Apply to saved runs: Scan for high shadow prices (>0.5) to identify recurring bottlenecks.
@@ -233,30 +184,19 @@ This internal check maintains consistency—useful for auditing changes.
 ## Troubleshooting
 
 ### CLI Not Found
-```bash
-which python  # Verify .venv active
-pip show compitum  # Check installation
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Python path in .venv; package details.
 
 ### Import Errors
-```bash
-pip install -e ".[dev]"
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Reinstall message with packages.
 
 ### Determinism Issues
-```bash
-export HYPOTHESIS_PROFILE=ci
-python examples/synth_bench.py --seed 42
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Consistent outputs across runs.
 
 ### Performance Timing
-```bash
-export OMP_NUM_THREADS=1
-compitum route --prompt "..." --trace
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Stable timings; adjust for parallel overhead.
 
 **Limitation**: Environment variables may not persist; set per session.

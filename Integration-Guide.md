@@ -21,29 +21,9 @@ RouterBench integration tests Compitum's bounded optimization end-to-end: Pre-tr
 <details>
 <summary>Code Dive: Custom Eval Config Snippet (Collapsible for Tinkerers)</summary>
 
-```yaml
-# From data/routerbench/evaluate_routers.yaml (Extend for Domains)
-tasks:
-  - name: "math_5shot"
-    path: "routerbench_5shot.pkl"
-    n_runs: 50  # Batches per task
-constraints:
-  A: [[1.0, 0.0]]  # Cost row
-  b: [2.0]         # Relaxed cap
-metrics:
-  - free_energy: {threshold: -0.1}
-  - violation_rate: {max: 0.05}
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Integration_Snippets.ipynb)
 
-```bash
-# Cross-Platform Adapt (Linux/Mac: Use export; Windows: set)
-export PYTHONPATH=$(pwd)/src  # Or set on Win
-python -m routerbench.evaluate_routers \
-  --config data/routerbench/evaluate_routers.yaml \
-  --local \
-  --data-path routerbench_5shot.pkl \
-  --output-dir custom_evals/
-```
+[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Integration_Snippets.ipynb)
 
 *Pro Tip:* Post-run: `jq '. | select(.violation_rate > 0.01)' data/eval_results/*.json`—flags constraint tweaks.
 

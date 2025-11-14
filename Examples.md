@@ -177,7 +177,13 @@ This demonstrates bounded improvement: Signals guide refinement without unbounde
 
 **Montessori Parallel**: As with cylinder blocks, initial mismatches (low coherence) prompt adjustments; success in similar tasks builds reliable form recognition, fostering independence.
 
-**Limitation**: Simulation uses synthetic traces; real data accelerates learning but requires storage.
+
+
+#### Interpreting the Output (Pedagogy)
+- Coherence: should increase with practice; rising coherence indicates the router recognizes recurrent structure in nearby prompts. See [[Math-Kernel-Density-and-Coherence]].
+- Distance component: relatively stable; large changes suggest prompts moved off the trained manifold.
+- Constraint slack: negative slack pinpoints the limiting bound; pair with shadow prices to decide whether to relax or collect more data. See [[Math-Constraints-Duality-and-Shadow-Prices]].
+- When to investigate: coherence stagnant after many trials, repeated negative slack on the same constraint, or drift increasing across iterations.
 
 ### Batch Routing: Process Multiple Queries Efficiently
 **Script**: `examples/batch_route_demo.py`  
@@ -188,7 +194,13 @@ This demonstrates bounded improvement: Signals guide refinement without unbounde
 
 Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot trends (e.g., average gap <0.1 indicates stable choices).
 
-**Limitation**: Batch size limited by memory; start with --n 10.
+
+
+#### Interpreting the Output (Batch)
+- Aggregates: track mean/median utility and boundary gap; narrow gaps and low utility across the batch suggest overly tight global bounds.
+- Spread: large variance across prompts indicates heterogeneous difficulty; segment by prompt family to diagnose.
+- Throughput vs stability: if timing improves but drift grows, consider larger trust regions or refreshed metric calibration.
+- Actionables: focus on prompts with high shadow prices; they identify constraints that most reduce utility.
 
 ### Explain Saved Certificates
 **Script**: `examples/explain_certificate_file.py`  
@@ -197,7 +209,13 @@ Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot 
 
 *Expected Output*: Markdown cards for each entry, like the single-card example above.
 
-Apply to saved runs: Scan for high shadow prices (>0.5) to identify recurring bottlenecks.
+
+
+#### Interpreting the Output (Explain)
+- Repeated bottlenecks: constraints with high shadow prices across many certificates warrant policy or bound review.
+- Ambiguity: clusters of small boundary gaps flag decision uncertainty; consider additional data or temperature adjustments. See [[Math-Boundary-Gap-and-Entropy]].
+- Trend lines: track utility and drift over time; monotone improvements signal effective iteration, regressions suggest configuration drift.
+- Triage: sort by (feasible=False) first, then by max shadow price, then by lowest utility.
 
 ### Bridge Demo: Code-Documentation Sync
 **Files**: `examples/bridge_demo.py`, `examples/bridge_demo.tex`  
@@ -208,7 +226,12 @@ Run `python examples/bridge_demo.py` to extract spans and compare with LaTeX. Ou
 
 This internal check maintains consistencyâ€”useful for auditing changes.
 
-**Limitation**: Requires LaTeX installed for full verification.
+
+
+#### Interpreting the Output (Bridge)
+- Match counts: larger matched spans imply documentation and code are aligned; missing or short matches indicate stale docs.
+- Drift in spans: frequent changes to the same region suggest unstable interfaces; consider refactoring or codifying examples.
+- Use in reviews: treat mismatches as actionable diffs between intended behavior (docs) and implementation.
 
 ---
 
@@ -902,6 +925,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 
 
 

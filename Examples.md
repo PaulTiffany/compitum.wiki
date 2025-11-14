@@ -1,9 +1,9 @@
-# Examples: Learning by Doing
+﻿# Examples: Learning by Doing
 
 > **Quick-Scan Infobox**  
 > | Aspect | Details |  
 > |--------|---------|  
-> | **Target User** | Engineers verifying components, researchers examining decisions, educators adapting for lessons—basic Python and terminal use assumed. |  
+> | **Target User** | Engineers verifying components, researchers examining decisions, educators adapting for lessonsâ€”basic Python and terminal use assumed. |  
 > | **Core Goal** | Provide complete, runnable scripts that demonstrate routing, inspection, and adjustment, with outputs that reveal system reasoning. |  
 > | **Time to First Insight** | 10 minutes: Install, run one script, review the certificate. |  
 > | **Key Analogy** | A set of prepared materials: Each script invites direct use, shows immediate results, and supports repeated trials for clearer understanding. |  
@@ -13,7 +13,7 @@
 
 ## The Prepared Environment
 
-Effective learning starts with materials that are ready and self-correcting. These examples follow that approach: Each one runs independently, produces observable outputs, and includes checks for common issues. Use them to trace a route, inspect a decision, or test a concept—then adjust based on what the signals show.
+Effective learning starts with materials that are ready and self-correcting. These examples follow that approach: Each one runs independently, produces observable outputs, and includes checks for common issues. Use them to trace a route, inspect a decision, or test a conceptâ€”then adjust based on what the signals show.
 
 This structure draws from established methods where feedback comes from the activity itself, allowing steady progress without external prompts.
 
@@ -23,7 +23,6 @@ This structure draws from established methods where feedback comes from the acti
 
 Set up a virtual environment to isolate dependencies.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```
 Successfully installed compitum-0.1.0 ... (list of packages)
@@ -46,26 +45,22 @@ Verify: `compitum --version` should show the installed version, such as "0.1.0".
 
 Run this to process a prompt and view the decision.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Note: Values vary slightly with seed; negative drift confirms descent.*
 
 Without `--trace`:  
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```
 Selected: thinking (utility=0.82)
 ```
 
-This output provides direct feedback: Check slack values for feasibility, shadow prices for constraint impacts, and entropy for decision confidence. If entropy is low (<1.0), the choice was narrow—consider relaxing bounds.
+This output provides direct feedback: Check slack values for feasibility, shadow prices for constraint impacts, and entropy for decision confidence. If entropy is low (<1.0), the choice was narrowâ€”consider relaxing bounds.
 
 ### Certificate Cards: Human-Readable Summaries
 **Script**: `examples/certificate_card.py`  
 **Time**: 1 minute  
 **Concept**: Format certificate details for quick review.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```markdown
 # Certificate Summary
@@ -90,17 +85,15 @@ This view highlights key signals: Positive coherence shows alignment with prior 
 **Time**: 2 minutes  
 **Concept**: Test if the SPD metric distinguishes prompt types.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Note: Differences >0.5 suggest separation; rerun with `--seed 42` for consistency.*
 
-This measures average distances in synthetic clusters (math vs. code prompts). If gaps are small, the metric may need retraining—check rank parameter.
+This measures average distances in synthetic clusters (math vs. code prompts). If gaps are small, the metric may need retrainingâ€”check rank parameter.
 
 ```mermaid
 graph TB
-    E["Embed prompts<br/>x ∈ ℝ^D"]
-    M["Apply SPD M<br/>d(x,y) = √((x-y)^T M (x-y))"]
+    E["Embed prompts<br/>x âˆˆ â„^D"]
+    M["Apply SPD M<br/>d(x,y) = âˆš((x-y)^T M (x-y))"]
     C1["Math cluster center"]
     C2["Code cluster center"]
     D1["Dist to C1<br/>avg=2.34"]
@@ -123,7 +116,6 @@ graph TB
 **Time**: 3 minutes  
 **Concept**: Show how repeated use strengthens coherence.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
 ```
 Before practice:
@@ -132,7 +124,7 @@ Components: distance=-0.15 coherence=0.08
 After practice:
 Decision: thinking Utility=0.79
 Components: distance=-0.15 coherence=0.21
-Changes: Δcoherence=+0.13, Δutility=+0.07
+Changes: Î”coherence=+0.13, Î”utility=+0.07
 ```
 
 The script routes once, simulates 200 nearby runs (building trace history), then routes again. Coherence rises as the system recognizes patterns from "practice."
@@ -150,9 +142,7 @@ This demonstrates bounded improvement: Signals guide refinement without unbounde
 **Time**: 1 minute  
 **Concept**: Handle groups of prompts at once.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*:  
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 
 Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot trends (e.g., average gap <0.1 indicates stable choices).
 
@@ -163,7 +153,6 @@ Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot 
 **Time**: 30 seconds  
 **Concept**: Review stored JSON/JSONL files.
 
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected Output*: Markdown cards for each entry, like the single-card example above.
 
 Apply to saved runs: Scan for high shadow prices (>0.5) to identify recurring bottlenecks.
@@ -175,7 +164,7 @@ Apply to saved runs: Scan for high shadow prices (>0.5) to identify recurring bo
 
 Run `python examples/bridge_demo.py` to extract spans and compare with LaTeX. Outputs confirm matches, e.g., "BRIDGEBLOCK router_init: 12 lines synced."
 
-This internal check maintains consistency—useful for auditing changes.
+This internal check maintains consistencyâ€”useful for auditing changes.
 
 **Limitation**: Requires LaTeX installed for full verification.
 
@@ -184,19 +173,15 @@ This internal check maintains consistency—useful for auditing changes.
 ## Troubleshooting
 
 ### CLI Not Found
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Python path in .venv; package details.
 
 ### Import Errors
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Reinstall message with packages.
 
 ### Determinism Issues
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Consistent outputs across runs.
 
 ### Performance Timing
-[Runnable notebook version (GitHub-rendered)](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb)
 *Expected*: Stable timings; adjust for parallel overhead.
 
 **Limitation**: Environment variables may not persist; set per session.
@@ -216,11 +201,11 @@ These patterns ensure feedback guides use: Adjust based on what's observed, then
 
 ## What These Examples Teach Beyond Code
 
-For educators: Outputs reveal reasoning layers—use cards to discuss "why this model?" with students.  
+For educators: Outputs reveal reasoning layersâ€”use cards to discuss "why this model?" with students.  
 
 For engineers: Scripts expose controls like trust radius; tweak and measure drift to tune stability.  
 
-For researchers: Self-supervised checks (coherence, gaps) enable label-free evaluation—extend with your data.
+For researchers: Self-supervised checks (coherence, gaps) enable label-free evaluationâ€”extend with your data.
 
 In each case, the materials provide their own checks: Run, observe, refine. This meets the user halfway, offering structure while inviting adaptation.
 
@@ -240,7 +225,7 @@ In each case, the materials provide their own checks: Run, observe, refine. This
 
 Scripts accept `--seed` for fixed results. Tests use `HYPOTHESIS_PROFILE=ci`. This supports repeated trials: Consistent outputs build understanding, much like verifying a measurement multiple times.
 
-*Last Tuned: November 08, 2025 · Compitum v1.0+ · Open to Contributions*
+*Last Tuned: November 08, 2025 Â· Compitum v1.0+ Â· Open to Contributions*
 
 
 
@@ -875,4 +860,5 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 

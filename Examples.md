@@ -38,6 +38,37 @@ Verify: `compitum --version` should show the installed version, such as "0.1.0".
 
 ## Example Categories
 
+Examples Overview
+
+```mermaid
+graph TD
+  A[Examples] --> Q[Quickstart]
+  A --> C[Certificate Card]
+  A --> G[Geometry Check]
+  A --> P[Pedagogy Demo]
+  A --> B[Batch Routing]
+  A --> E[Explain Saved Certs]
+  A --> R[Bridge (Code↔Docs)]
+  style A fill:#e3f2fd,stroke:#01579b
+  style Q fill:#e8f5e9,stroke:#1b5e20
+  style C fill:#fff3e0,stroke:#ef6c00
+  style G fill:#fff3e0,stroke:#ef6c00
+  style P fill:#e8f5e9,stroke:#1b5e20
+  style B fill:#e8f5e9,stroke:#1b5e20
+  style E fill:#fff3e0,stroke:#ef6c00
+  style R fill:#fce4ec,stroke:#c2185b
+```
+Caption: Example categories with a single index node. Alt text: Nodes for Quickstart, Card, Geometry, Pedagogy, Batch, Explain, Bridge.
+
+Index (jump to rendered sections)
+- Quickstart: demo_route → Example: demo_route
+- Certificate card → Example: certificate_card
+- Geometry sanity check → Example: synth_bench
+- Pedagogy demo → Example: pedagogy_control_of_error
+- Batch routing → Example: batch_route_demo
+- Explain saved certificates → Example: explain_certificate_file
+- Bridge (code↔docs sync) → Example: bridge_demo
+
 ### Quickstart: Your First Route
 **Script**: `examples/demo_route.py`  
 **Time**: 30 seconds  

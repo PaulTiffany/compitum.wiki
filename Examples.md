@@ -360,7 +360,7 @@ Decision: thinking Utility=0.79
 
 Components: distance=-0.15 coherence=0.21
 
-Changes: ÃŽâ€coherence=+0.13, ÃŽâ€utility=+0.07
+Changes: Δ€coherence=+0.13, Δ€utility=+0.07
 
 ```
 
@@ -1446,6 +1446,7 @@ if __name__ == "__main__":
 
 
 =======
+
 
 
 

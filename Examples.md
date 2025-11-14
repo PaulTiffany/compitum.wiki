@@ -1,4 +1,4 @@
-# Examples: Learning by Doing
+﻿# Examples: Learning by Doing
 
 
 # Examples: Learning by Doing
@@ -12,7 +12,7 @@
 
 > |--------|---------|  
 
-> | **Target User** | Engineers verifying components, researchers examining decisions, educators adapting for lessonsâ€”basic Python and terminal use assumed. |  
+> | **Target User** | Engineers verifying components, researchers examining decisions, educators adapting for lessonsÃ¢â‚¬â€basic Python and terminal use assumed. |  
 
 > | **Core Goal** | Provide complete, runnable scripts that demonstrate routing, inspection, and adjustment, with outputs that reveal system reasoning. |  
 
@@ -32,7 +32,7 @@
 
 
 
-Effective learning starts with materials that are ready and self-correcting. These examples follow that approach: Each one runs independently, produces observable outputs, and includes checks for common issues. Use them to trace a route, inspect a decision, or test a conceptâ€”then adjust based on what the signals show.
+Effective learning starts with materials that are ready and self-correcting. These examples follow that approach: Each one runs independently, produces observable outputs, and includes checks for common issues. Use them to trace a route, inspect a decision, or test a conceptÃ¢â‚¬â€then adjust based on what the signals show.
 
 
 
@@ -154,17 +154,17 @@ Selected: thinking (utility=0.82)
 
 
 
-This output provides direct feedback: Check slack values for feasibility, shadow prices for constraint impacts, and entropy for decision confidence. If entropy is low (<1.0), the choice was narrowâ€”consider relaxing bounds.
+This output provides direct feedback: Check slack values for feasibility, shadow prices for constraint impacts, and entropy for decision confidence. If entropy is low (<1.0), the choice was narrowÃ¢â‚¬â€consider relaxing bounds.
 
 
 
 #### Interpreting the Output (Quickstart)
 
-- Utility: values around 0.7–0.9 typically indicate a confident choice. <0.6 suggests constraints are tight or the prompt is off‑manifold.
+- Utility: values around 0.7â€“0.9 typically indicate a confident choice. <0.6 suggests constraints are tight or the prompt is offâ€‘manifold.
 
 - Boundary gap: >0.15 indicates clear separation between models; <0.05 suggests ambiguity. See [[Math-Boundary-Gap-and-Entropy]].
 
-- Shadow prices: near 0 → constraints are not binding; >0.5 → the constraint is limiting utility. See [[Math-Constraints-Duality-and-Shadow-Prices]].
+- Shadow prices: near 0 â†’ constraints are not binding; >0.5 â†’ the constraint is limiting utility. See [[Math-Constraints-Duality-and-Shadow-Prices]].
 
 - Drift signal: negative and small magnitude indicates stability across iterations.
 
@@ -232,7 +232,7 @@ This view highlights key signals: Positive coherence shows alignment with prior 
 
 #### Interpreting the Output (Certificate Card)
 
-- Utility magnitude: 0.5–0.9 is typical; sustained <0.6 suggests either tight bounds or metric miscalibration.
+- Utility magnitude: 0.5â€“0.9 is typical; sustained <0.6 suggests either tight bounds or metric miscalibration.
 
 - Boundary gap and entropy: gap>0.15 with moderate entropy implies a clear decision; small gap with high entropy implies uncertainty. See [[Math-Boundary-Gap-and-Entropy]].
 
@@ -268,7 +268,7 @@ Rendered notebook will be embedded by CI.
 
 
 
-This measures average distances in synthetic clusters (math vs. code prompts). If gaps are small, the metric may need retrainingâ€”check rank parameter.
+This measures average distances in synthetic clusters (math vs. code prompts). If gaps are small, the metric may need retrainingÃ¢â‚¬â€check rank parameter.
 
 
 
@@ -276,9 +276,9 @@ This measures average distances in synthetic clusters (math vs. code prompts). I
 
 graph TB
 
-    E["Embed prompts<br/>x âˆˆ â„^D"]
+    E["Embed prompts<br/>x Ã¢Ë†Ë† Ã¢â€žÂ^D"]
 
-    M["Apply SPD M<br/>d(x,y) = âˆš((x-y)^T M (x-y))"]
+    M["Apply SPD M<br/>d(x,y) = Ã¢Ë†Å¡((x-y)^T M (x-y))"]
 
     C1["Math cluster center"]
 
@@ -320,7 +320,7 @@ graph TB
 
 - Sensitivity: if separation is small, adjust metric rank or retrain; fix seeds for reproducibility when comparing runs.
 
-- Expect minor variance run‑to‑run; large swings suggest insufficient samples.
+- Expect minor variance runâ€‘toâ€‘run; large swings suggest insufficient samples.
 
 
 
@@ -360,7 +360,7 @@ Decision: thinking Utility=0.79
 
 Components: distance=-0.15 coherence=0.21
 
-Changes: Î”coherence=+0.13, Î”utility=+0.07
+Changes: ÃŽâ€coherence=+0.13, ÃŽâ€utility=+0.07
 
 ```
 
@@ -506,7 +506,7 @@ Run `python examples/bridge_demo.py` to extract spans and compare with LaTeX. Ou
 
 
 
-This internal check maintains consistencyâ€”useful for auditing changes.
+This internal check maintains consistencyÃ¢â‚¬â€useful for auditing changes.
 
 
 
@@ -590,7 +590,7 @@ These patterns ensure feedback guides use: Adjust based on what's observed, then
 
 
 
-For educators: Outputs reveal reasoning layersâ€”use cards to discuss "why this model?" with students.  
+For educators: Outputs reveal reasoning layersÃ¢â‚¬â€use cards to discuss "why this model?" with students.  
 
 
 
@@ -598,7 +598,7 @@ For engineers: Scripts expose controls like trust radius; tweak and measure drif
 
 
 
-For researchers: Self-supervised checks (coherence, gaps) enable label-free evaluationâ€”extend with your data.
+For researchers: Self-supervised checks (coherence, gaps) enable label-free evaluationÃ¢â‚¬â€extend with your data.
 
 
 
@@ -638,7 +638,7 @@ Scripts accept `--seed` for fixed results. Tests use `HYPOTHESIS_PROFILE=ci`. Th
 
 
 
-*Last Tuned: November 08, 2025 Â· Compitum v1.0+ Â· Open to Contributions*
+*Last Tuned: November 08, 2025 Ã‚Â· Compitum v1.0+ Ã‚Â· Open to Contributions*
 
 
 
@@ -846,7 +846,7 @@ print('Modules:', sorted(compitum.__all__))
 
 
 
-<<<<<<< HEAD
+
 
 ```python
 
@@ -1592,7 +1592,7 @@ After practice:")
 
     print(f"
 
-Deltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
+Deltas: Î”evidence={ev1 - ev0:+.4f}, Î”utility={u1 - u0:+.4f}")
 
 
 
@@ -2020,6 +2020,7 @@ if __name__ == "__main__":
 
 =======
 
->>>>>>> 7132f6b (docs(wiki): remove duplicate index anchors above rendered examples)
+
+
 
 

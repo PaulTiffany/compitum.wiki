@@ -679,6 +679,7 @@ print(f"Step magnitude: {np.linalg.norm(theta_updated - theta):.4f}")
 
 
 
+
 **Pro Tip:** Threshold `rt > -0.1` for acceptance; log to traces for Montessori-style self-audit.
 
 ---

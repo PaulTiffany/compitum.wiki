@@ -279,6 +279,7 @@ print('Modules:', sorted(compitum.__all__))
 
 
 
+
 ## Example: demo_route
 
 <!-- NOTEBOOK:examples_demo_route:BEGIN -->
@@ -344,6 +345,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_demo_route:END -->
+
 
 
 
@@ -424,7 +426,8 @@ def render_markdown_card(data: Dict[str, Any]) -> str:
     comps = data.get("utility_components", {})
     comps_sorted = sorted(comps.items(), key=lambda kv: abs(kv[1]), reverse=True)
     lines = []
-    lines.append(f"# Certificate Card\n")
+    lines.append(f"# Certificate Card
+")
     lines.append(f"- Model: `{data.get('model')}`")
     lines.append(f"- Utility: {data.get('utility'):.4f}")
     if comps_sorted:
@@ -448,7 +451,9 @@ def render_markdown_card(data: Dict[str, Any]) -> str:
     if d:
         tr = d.get("trust_radius")
         lines.append(f"- Trust radius: {tr}")
-    return "\n".join(lines) + "\n"
+    return "
+".join(lines) + "
+"
 
 
 def main() -> int:
@@ -475,6 +480,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_certificate_card:END -->
+
 
 
 
@@ -535,6 +541,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_synth_bench:END -->
+
 
 
 
@@ -631,14 +638,16 @@ def main() -> None:
     D = next(iter(router.metric_map.values())).D
     emb = np.zeros(D, dtype=np.float32)
 
-    print("\nBefore practice:")
+    print("
+Before practice:")
     cert0 = router.route("Prove AM-GM.", embedding=emb).to_json()
     explain(cert0)
     u0 = json.loads(cert0)["utility"]
     ev0 = json.loads(cert0)["utility_components"]["evidence"]
     winner = json.loads(cert0)["model"]
 
-    print("\nSimulating practice near the winner in whitened space...")
+    print("
+Simulating practice near the winner in whitened space...")
     met = router.metric_map[winner]
     W = met.W if met.W is not None else met._update_cholesky()
     xw = W @ (emb - router.models[winner].center)
@@ -647,14 +656,17 @@ def main() -> None:
         noise = rng.normal(0.0, 0.05, size=xw.shape)
         router.coherence.update(winner, xw + noise, success=1.0)
 
-    print("\nAfter practice:")
+    print("
+After practice:")
     cert1 = router.route("Prove AM-GM.", embedding=emb).to_json()
     explain(cert1)
     u1 = json.loads(cert1)["utility"]
     ev1 = json.loads(cert1)["utility_components"]["evidence"]
-    print(f"\nDeltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
+    print(f"
+Deltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
 
-    print("\nPrepared environment (region=US -> JP -> US):")
+    print("
+Prepared environment (region=US -> JP -> US):")
     cUS = router.route("any", context={"region": "US"}, embedding=emb)
     cJP = router.route("any", context={"region": "JP"}, embedding=emb)
     print("US feasible:", json.loads(cUS.to_json())["constraints"]["feasible"], ", JP feasible:", json.loads(cJP.to_json())["constraints"]["feasible"])
@@ -669,6 +681,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_pedagogy_control_of_error:END -->
+
 
 
 
@@ -778,6 +791,7 @@ if __name__ == "__main__":
 
 
 
+
 ## Example: explain_certificate_file
 
 <!-- NOTEBOOK:examples_explain_certificate_file:BEGIN -->
@@ -827,6 +841,7 @@ if __name__ == "__main__":
 
 
 
+
 ## Example: bridge_demo
 
 <!-- NOTEBOOK:examples_bridge_demo:BEGIN -->
@@ -860,3 +875,4 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+

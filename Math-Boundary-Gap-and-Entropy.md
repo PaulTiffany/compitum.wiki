@@ -248,6 +248,7 @@ if __name__ == "__main__":
 
 
 
+
 *Note: Outputs vary with inputs; flag true on tie due to gap=0.05 and entropy>1.0 threshold.*
 
 Limitation: Computation assumes numpy/scipy; high k increases time—cap at 10 for efficiency.

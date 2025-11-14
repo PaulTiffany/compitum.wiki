@@ -247,8 +247,6 @@ Scripts accept `--seed` for fixed results. Tests use `HYPOTHESIS_PROFILE=ci`. Th
 ## Examples Tour Notebook
 
 <!-- NOTEBOOK:examples_tour:BEGIN -->
-<details><summary>Examples Tour (rendered)</summary>
-
 [Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/Examples_Tour.ipynb)
 
 # Examples Tour (lightweight)
@@ -264,18 +262,13 @@ print('Modules:', sorted(compitum.__all__))
 
 ```
 
-    Compitum version: 0.1.1
-    Modules: ['boundary', 'coherence', 'constraints', 'control', 'energy', 'metric', 'router']
-
-
 ## Scripts you can run locally
 
 - examples/: curated examples that exercise router components.
 - Use `pip install -e .` in your venv before running.
 
-
-</details>
 <!-- NOTEBOOK:examples_tour:END -->
+
 
 
 

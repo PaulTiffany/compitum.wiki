@@ -77,14 +77,9 @@ graph LR
 *Figure 2: Graduated difficulty progression. Simple tasks provide clear feedback; complexity increases as competence builds.*
 
 **Code manifestation**:
-```python
-# In boundary.py - only update on clear decisions
-is_boundary = (
-    (gap < threshold or entropy > threshold)
-    and (sigma > threshold)
-)
-# Don't update metric on boundary cases - too noisy
-```
+<!-- NOTEBOOK:auto_control_of_error_in_practice_1:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_control_of_error_in_practice_1:END -->
 
 **Generalization for you**: When designing digital learning environments, the error signal should scale with task difficulty. Clear feedback on appropriately-challenging problems accelerates learning.
 
@@ -101,14 +96,9 @@ is_boundary = (
 **Technical parallel**: Our ablation studies disable one component at a time (metric updates off, controller off, coherence off) to measure causal contribution.
 
 **Code manifestation**:
-```python
-# In cli.py - clean ablation flags
-CompitumRouter(
-    ...,
-    enable_metric_update=not args.no_metric_update,
-    enable_controller=not args.no_controller,
-)
-```
+<!-- NOTEBOOK:auto_control_of_error_in_practice_2:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_control_of_error_in_practice_2:END -->
 
 **Generalization for you**: When a learning system fails, you need to know *which* component failed. Design for inspectability. Every module should be independently testable.
 
@@ -125,13 +115,9 @@ CompitumRouter(
 **Technical parallel**: Our constraint solver enforces hard boundaries (privacy, regional restrictions) so the energy function can focus on utility trade-offs.
 
 **Code manifestation**:
-```python
-# In constraints.py - feasibility as a pre-filter
-viable = [m for m in models if self._is_feasible(m, xB, context)]
-if not viable:
-    return fallback_with_violations
-# Only compute utilities for viable models
-```
+<!-- NOTEBOOK:auto_control_of_error_in_practice_3:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_control_of_error_in_practice_3:END -->
 
 **Generalization for you**: When building adaptive systems, separating *hard constraints* (non-negotiable boundaries) from *soft preferences* (optimizable trade-offs) lets learners focus their energy where it matters most.
 
@@ -148,16 +134,9 @@ if not viable:
 **Technical parallel**: Our certificates make prediction uncertainty visible. The system knows when it's confident (small utility gap, low entropy) vs. uncertain (boundary case).
 
 **Code manifestation**:
-```python
-# In boundary.py - explicit uncertainty quantification
-return {
-    "winner": m1,
-    "utility_gap": float(gap),
-    "entropy": float(entropy),
-    "uncertainty": sigma,
-    "is_boundary": bool(is_boundary),
-}
-```
+<!-- NOTEBOOK:auto_control_of_error_in_practice_4:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_control_of_error_in_practice_4:END -->
 
 **Generalization for you**: Confidence scores alone don't tell the full story. Learners benefit from understanding *why* they're uncertain (gap too small? contradictory evidence? novel context?). Multi-dimensional uncertainty representations support better self-regulation.
 
@@ -174,17 +153,9 @@ return {
 **Technical parallel**: Our coherence functional learns from repeated successful routing decisions in similar contexts. The KDE captures distribution of successful states, not just one prototype.
 
 **Code manifestation**:
-```python
-# In coherence.py - weighted reservoir sampling
-def add(self, x: np.ndarray, w: float) -> None:
-    self.tot_w += w
-    if len(self.buf) < self.k:
-        self.buf.append((x.copy(), w))
-    else:
-        j = self.rng.integers(0, int(self.tot_w))
-        if j < self.k:
-            self.buf[j] = (x.copy(), w)
-```
+<!-- NOTEBOOK:auto_control_of_error_in_practice_5:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_control_of_error_in_practice_5:END -->
 
 **Generalization for you**: When designing practice systems, weight repetitions by success level. This creates a rich representation of what "good" looks like across various contexts, rather than just counting attempts.
 

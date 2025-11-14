@@ -23,25 +23,9 @@ Compitum's accessibility embeds WCAG guidelines into every output layer—from m
 <details>
 <summary>Tech Dive: Enforcing in Code (Collapsible for Implementers)</summary>
 
-```python
-# Example: Accessibility Wrapper for Plots (from src/compitum/plotting.py)
-import matplotlib.pyplot as plt
-from typing import Any
-
-def accessible_plot(fig: plt.Figure, alt_text: str, caption: str) -> None:
-    """Ensure WCAG-compliant visuals."""
-    # Color-independent: Cycle through markers/linestyles
-    markers = ['o', 's', '^', 'D']
-    linestyles = ['-', '--', '-.', ':']
-    for i, line in enumerate(fig.get_lines()):
-        line.set_marker(markers[i % len(markers)])
-        line.set_linestyle(linestyles[i % len(linestyles)])
-    
-    # Alt/caption for export
-    fig.suptitle(caption, fontsize=10)
-    # Save with metadata (e.g., for docs site)
-    fig.savefig('output.png', metadata={'alt': alt_text})
-```
+<!-- NOTEBOOK:auto_accessibility_1:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_accessibility_1:END -->
 
 *Pro Tip:* Run `pytest -m accessibility` to validate outputs—flags violations like missing alts.
 

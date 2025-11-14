@@ -165,151 +165,9 @@ graph TD
 
 ### Python Implementation
 
-```python
-import numpy as np
-from typing import Tuple, Optional
-
-class LyapunovController:
-    """
-    SRMF Controller with Lyapunov-based gating.
-    
-    Implements discrete Lyapunov stability checks to ensure
-    non-increasing free energy along trajectories.
-    """
-    
-    def __init__(
-        self,
-        initial_radius: float = 1.0,
-        shrink_factor: float = 0.5,
-        expand_factor: float = 1.1,
-        ema_alpha: float = 0.2,
-        threshold: float = 0.0
-    ):
-        """
-        Initialize Lyapunov controller.
-        
-        Args:
-            initial_radius: Starting trust radius.
-            shrink_factor: Multiplier on violation (beta).
-            expand_factor: Multiplier on success (alpha).
-            ema_alpha: Exponential moving average weight (lambda).
-            threshold: Tolerance for delta-V acceptance.
-        """
-        self.r_t = initial_radius
-        self.beta = shrink_factor
-        self.alpha = expand_factor
-        self.lambda_ema = ema_alpha
-        self.threshold = threshold
-        self.delta_ema = 0.0
-        self.history = []
-    
-    def lyapunov_gate(
-        self, 
-        E_t: float, 
-        E_tp1: float
-    ) -> Tuple[float, bool, dict]:
-        """
-        Gate update based on Lyapunov criterion.
-        
-        Args:
-            E_t: Current free energy (Lyapunov function value).
-            E_tp1: Proposed free energy after update.
-            
-        Returns:
-            Tuple of (new_radius, accept_flag, metrics_dict).
-        """
-        delta_V = E_tp1 - E_t
-        
-        # Update EMA for smoothed drift signal
-        self.delta_ema = (
-            self.lambda_ema * delta_V + 
-            (1 - self.lambda_ema) * self.delta_ema
-        )
-        
-        # Gate decision
-        if delta_V > self.threshold:
-            # Violation: energy increase detected
-            r_new = self.r_t * self.beta
-            accept = False
-            status = "REJECT"
-        else:
-            # Safe: energy decrease or stable
-            r_new = min(self.r_t * self.alpha, 2.0)  # Cap expansion at 2x initial
-            accept = True
-            status = "ACCEPT"
-        
-        # Update trust radius with floor
-        self.r_t = max(r_new, 0.01)  # Floor at 1% of initial
-        
-        # Log metrics
-        metrics = {
-            "delta_V": delta_V,
-            "delta_ema": self.delta_ema,
-            "radius": self.r_t,
-            "status": status,
-            "threshold": self.threshold
-        }
-        self.history.append(metrics)
-        
-        return self.r_t, accept, metrics
-
-# Example: Trajectory Validation
-def validate_trajectory():
-    """Demonstrate Lyapunov gating on a noisy descent trajectory."""
-    
-    # Simulated free energy trajectory with noise
-    E_trajectory = [
-        1.00,  # Initial state
-        0.75,  # Good descent
-        0.60,  # Continued descent
-        0.65,  # Small increase (noise violation)
-        0.50,  # Recovery descent
-        0.55,  # Another violation
-        0.40,  # Strong descent
-        0.35   # Convergence
-    ]
-    
-    controller = LyapunovController(
-        initial_radius=1.0,
-        shrink_factor=0.5,
-        expand_factor=1.05,
-        ema_alpha=0.3
-    )
-    
-    print("=" * 60)
-    print("Lyapunov Trajectory Validation")
-    print("=" * 60)
-    
-    for t in range(1, len(E_trajectory)):
-        E_t = E_trajectory[t-1]
-        E_tp1 = E_trajectory[t]
-        
-        r_new, accepted, metrics = controller.lyapunov_gate(E_t, E_tp1)
-        
-        symbol = "✓" if accepted else "✗"
-        print(f"\nStep {t}: {symbol} {metrics['status']}")
-        print(f"  E_t={E_t:.3f} → E_t+1={E_tp1:.3f}")
-        print(f"  ΔV={metrics['delta_V']:+.3f} (EMA: {metrics['delta_ema']:+.3f})")
-        print(f"  Trust Radius: r={metrics['radius']:.3f}")
-    
-    print("\n" + "=" * 60)
-    print("Summary Statistics")
-    print("=" * 60)
-    
-    accepts = sum(1 for h in controller.history if h['status'] == 'ACCEPT')
-    rejects = len(controller.history) - accepts
-    final_radius = controller.history[-1]['radius']
-    
-    print(f"Accepted: {accepts}/{len(controller.history)} "
-          f"({100*accepts/len(controller.history):.1f}%)")
-    print(f"Rejected: {rejects}/{len(controller.history)} "
-          f"({100*rejects/len(controller.history):.1f}%)")
-    print(f"Final Radius: {final_radius:.3f}")
-    print(f"Final EMA Drift: {controller.delta_ema:+.4f}")
-
-if __name__ == "__main__":
-    validate_trajectory()
-```
+<!-- NOTEBOOK:auto_math_lyapunov_stability_1:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_math_lyapunov_stability_1:END -->
 
 **Expected Output:**
 
@@ -539,48 +397,9 @@ Limitation: Table covers standard cases; log unique situations for debugging.
 
 ### Empirical Tuning Loop
 
-```python
-def auto_tune_factors(trajectory_data):
-    """
-    Find optimal beta and alpha from historical data.
-    
-    Args:
-        trajectory_data: List of (E_t, E_tp1) tuples.
-    
-    Returns:
-        Tuple of (best_beta, best_alpha, acceptance_rate).
-    """
-    best_acceptance = 0
-    best_params = None
-    
-    for beta in [0.3, 0.5, 0.7, 0.9]:
-        for alpha in [1.01, 1.05, 1.1, 1.2]:
-            controller = LyapunovController(
-                shrink_factor=beta,
-                expand_factor=alpha
-            )
-            
-            accepts = 0
-            for E_t, E_tp1 in trajectory_data:
-                _, accept, _ = controller.lyapunov_gate(E_t, E_tp1)
-                if accept:
-                    accepts += 1
-            
-            acceptance_rate = accepts / len(trajectory_data)
-            
-            # Target acceptance rate: 70-90%
-            if 0.7 <= acceptance_rate <= 0.9:
-                if acceptance_rate > best_acceptance:
-                    best_acceptance = acceptance_rate
-                    best_params = (beta, alpha)
-    
-    return best_params if best_params else (0.5, 1.05), best_acceptance
-
-# Example usage
-trajectory = [(1.0, 0.8), (0.8, 0.6), (0.6, 0.7), (0.7, 0.5), (0.5, 0.4)]
-beta, alpha, rate = auto_tune_factors(trajectory)
-print(f"Optimal: beta={beta}, alpha={alpha}, rate={rate:.1%}")
-```
+<!-- NOTEBOOK:auto_math_lyapunov_stability_2:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_math_lyapunov_stability_2:END -->
 
 **Expected Output:**
 ```
@@ -736,47 +555,9 @@ A^T P + P A = -Q  (Lyapunov equation)
 ```
 with Q greater than 0 (positive definite).
 
-```python
-import numpy as np
-from scipy.linalg import solve_continuous_lyapunov
-
-def design_quadratic_lyapunov(A):
-    """
-    Design quadratic Lyapunov function for linear system.
-    
-    Args:
-        A: System matrix (n x n).
-    
-    Returns:
-        P: Lyapunov matrix for V = x^T P x.
-    """
-    n = A.shape[0]
-    Q = np.eye(n)  # Typically choose identity
-    
-    # Solve Lyapunov equation
-    P = solve_continuous_lyapunov(A.T, -Q)
-    
-    return P
-
-def lyapunov_quadratic(x, P):
-    """Evaluate quadratic Lyapunov function."""
-    return x.T @ P @ x
-
-def lyapunov_derivative(x, P, A):
-    """Time derivative along trajectories."""
-    return x.T @ (A.T @ P + P @ A) @ x  # Should equal -x^T Q x
-
-# Example
-A = np.array([[-1, 2], [-3, -2]])
-P = design_quadratic_lyapunov(A)
-x = np.array([1.0, 0.5])
-
-V_x = lyapunov_quadratic(x, P)
-V_dot = lyapunov_derivative(x, P, A)
-
-print(f"V(x) = {V_x:.3f}")
-print(f"V-dot(x) = {V_dot:.3f} (should be negative)")
-```
+<!-- NOTEBOOK:auto_math_lyapunov_stability_3:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_math_lyapunov_stability_3:END -->
 
 **Expected Output:**
 ```
@@ -810,33 +591,9 @@ graph LR
 
 For hybrid systems or multi-model scenarios:
 
-```python
-def select_lyapunov(state, V_functions):
-    """
-    Choose Lyapunov function with smallest value.
-    
-    Args:
-        state: Current state vector.
-        V_functions: List of candidate Lyapunov functions.
-    
-    Returns:
-        Tuple of (selected_index, V_value).
-    """
-    values = [V_i(state) for V_i in V_functions]
-    min_idx = np.argmin(values)
-    return min_idx, values[min_idx]
-
-# Example: Three models with different energy landscapes
-def V1(x): return np.linalg.norm(x - np.array([1, 0]))**2
-def V2(x): return np.linalg.norm(x - np.array([0, 1]))**2
-def V3(x): return np.linalg.norm(x)**2
-
-V_functions = [V1, V2, V3]
-state = np.array([0.5, 0.3])
-
-idx, val = select_lyapunov(state, V_functions)
-print(f"Selected V_{idx+1}(x) = {val:.3f}")
-```
+<!-- NOTEBOOK:auto_math_lyapunov_stability_4:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_math_lyapunov_stability_4:END -->
 
 **Expected Output:**
 ```
@@ -971,51 +728,9 @@ lyapunov:
 
 Simulate Lyapunov-gated optimization with stochastic gradients:
 
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-def rosenbrock(x, y):
-    """Rosenbrock function (non-convex test case)."""
-    return (1 - x)**2 + 100*(y - x**2)**2
-
-def noisy_gradient(x, y, noise_std=0.1):
-    """Gradient with additive noise."""
-    grad = np.array([
-        -2*(1 - x) - 400*x*(y - x**2),
-        200*(y - x**2)
-    ])
-    noise = np.random.randn(2) * noise_std
-    return grad + noise
-
-# Initialize
-np.random.seed(42)
-x_traj = [np.array([-0.5, 2.0])]  # Start away from minimum (1, 1)
-controller = LyapunovController(initial_radius=0.5, ema_alpha=0.3)
-learning_rate = 0.001
-
-for step in range(200):
-    x = x_traj[-1]
-    E_t = rosenbrock(x[0], x[1])  # Current energy
-    
-    # Propose step
-    grad = noisy_gradient(x[0], x[1])
-    x_proposal = x - learning_rate * grad
-    E_tp1 = rosenbrock(x_proposal[0], x_proposal[1])
-    
-    # Gate decision
-    r_new, accept, metrics = controller.lyapunov_gate(E_t, E_tp1)
-    
-    if accept:
-        x_traj.append(x_proposal)
-    else:
-        x_traj.append(x)  # Stay put
-        learning_rate *= 0.9  # Reduce step size on rejection
-
-print(f"Final position: ({x_traj[-1][0]:.3f}, {x_traj[-1][1]:.3f})")
-print(f"Final energy: {rosenbrock(x_traj[-1][0], x_traj[-1][1]):.3f}")
-print(f"Acceptance rate: {controller.history.count('ACCEPT')/len(controller.history):.1%}")
-```
+<!-- NOTEBOOK:auto_math_lyapunov_stability_5:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_math_lyapunov_stability_5:END -->
 
 **Expected Output:**
 ```
@@ -1028,62 +743,9 @@ Acceptance rate: 82.5%
 
 Model cognitive load for educational content:
 
-```python
-class TaskSequencer:
-    """Lyapunov-based adaptive task difficulty manager."""
-    
-    def __init__(self):
-        self.controller = LyapunovController(initial_radius=1.0)
-        self.student_load = 0.5  # Initial cognitive load
-        
-    def assess_load(self, task_complexity: float, student_state: dict) -> float:
-        """Estimate cognitive load for proposed task."""
-        base_load = task_complexity
-        fatigue_factor = student_state.get('fatigue', 0)
-        confidence_bonus = student_state.get('confidence', 0.5)
-        
-        return base_load * (1 + fatigue_factor) * (2 - confidence_bonus)
-    
-    def propose_task(self, task_pool: list, student_state: dict) -> dict:
-        """Select next task using Lyapunov stability criterion."""
-        current_load = self.student_load
-        
-        for task in sorted(task_pool, key=lambda t: t['complexity']):
-            proposed_load = self.assess_load(task['complexity'], student_state)
-            
-            r, accept, metrics = self.controller.lyapunov_gate(
-                current_load, 
-                proposed_load
-            )
-            
-            if accept:
-                self.student_load = proposed_load
-                return {
-                    'task': task,
-                    'expected_load': proposed_load,
-                    'gate_decision': metrics
-                }
-        
-        # If all rejected, return recovery task
-        return {
-            'task': {'name': 'Review', 'complexity': 0.1},
-            'expected_load': 0.1,
-            'gate_decision': {'status': 'RECOVERY'}
-        }
-
-# Usage
-sequencer = TaskSequencer()
-tasks = [
-    {'name': 'Basic Algebra', 'complexity': 0.3},
-    {'name': 'Word Problems', 'complexity': 0.6},
-    {'name': 'Proof Writing', 'complexity': 0.9}
-]
-student = {'fatigue': 0.2, 'confidence': 0.7}
-
-next_task = sequencer.propose_task(tasks, student)
-print(f"Assigned: {next_task['task']['name']}")
-print(f"Expected load: {next_task['expected_load']:.2f}")
-```
+<!-- NOTEBOOK:auto_math_lyapunov_stability_6:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_math_lyapunov_stability_6:END -->
 
 **Expected Output:**
 ```

@@ -57,37 +57,10 @@ This approach uses geometry to maintain local accuracy and global consistency, a
 
 Riemannian SGD minimizes divergence on paired embeddings.  
 
-```python
-import numpy as np  
-from scipy.linalg import eigh  # For eig-decomp  
-def riemannian_sgd(embeddings, pairs, lr=0.01, rank=10):  
-    # Init low-rank M: UΛU^T  
-    D = embeddings.shape[1]  
-    U = np.eye(D)[:, :rank]  # Orthogonal basis  
-    Λ = np.ones(rank) * 0.1  # Small positives  
-    M = U @ np.diag(Λ) @ U.T  
-     
-    for epoch in range(100):  
-        for (x, y) in pairs:  # Positive pairs  
-            # Log-Euclidean mean update  
-            logM = np.log(M + 1e-6)  # Stabilize  
-            grad = (x - y) @ (x - y).T  # Simple divergence proxy  
-            logM -= lr * grad  # Gradient step  
-            M = np.exp(logM)  # Exponentiate back to SPD  
-             
-            # Low-rank project: Truncate eig  
-            vals, vecs = eigh(M)  
-            top_k = np.argsort(vals)[-rank:]  
-            M = vecs[:, top_k] @ np.diag(vals[top_k]) @ vecs[:, top_k].T  
-     
-    return M  # Your manifold metric, ready to route  
-# Toy: 2D embeddings, learn separating metric  
-emb = np.random.randn(50, 2)  
-pairs = [(emb[i], emb[i+1]) for i in range(49)]  
-M_learned = riemannian_sgd(emb, pairs)  
-print(f"Rank-constrained M:\n{M_learned}")  
-# Output: Positive-def, low-rank—distances now "curved" for task.  
-```  
+<!-- NOTEBOOK:auto_design_notes_1:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_design_notes_1:END -->
+
 *Note:* Output shows a matrix like [[0.12, -0.03], [-0.03, 0.11]] (values vary with random seed).  
 
 *Tip:* Select `rank` through cross-validation on sample routes; low values may simplify too much, high values increase time.  
@@ -150,20 +123,9 @@ Entropy supports varied responses, avoiding repetition. Limitation: High tempera
 
 Example with 5 candidates, varying temperature—observe probability distribution.  
 
-```python
-import numpy as np  
-from scipy.special import softmax  
-utilities = np.array([2.0, 1.8, 1.5, 1.2, 0.8])  # Top-heavy  
-k = len(utilities)  
-for tau in [0.1, 0.5, 1.0]:  # Low τ: Focused; High: Balanced  
-    probs = softmax(utilities / tau)  
-    entropy = -np.sum(probs * np.log(probs + 1e-10))  
-    print(f"τ={tau}: Probs={probs[:3]}..., H={entropy:.2f} (target ~log({k})={np.log(k):.2f})")  
-# Output:  
-# τ=0.1: Probs=[0.993,0.006,0.001]..., H=0.04 (target ~1.61)  
-# τ=0.5: Probs=[0.634,0.277,0.070]..., H=0.79 (target ~1.61)  
-# τ=1.0: Probs=[0.389,0.248,0.123]..., H=1.30 (target ~1.61)  
-```  
+<!-- NOTEBOOK:auto_design_notes_2:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_design_notes_2:END -->
 
 *Note:* Adjust τ based on task: Lower for exact matches, higher for idea generation.  
 </details>  

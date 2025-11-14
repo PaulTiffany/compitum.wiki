@@ -104,18 +104,9 @@ Follow PEP 8 for Python. Use type hints. Preserve terminology: **shadow price**,
 
 ### Example Test Snippet
 
-```python
-import pytest
-from compitum.observers import EnergyObserver
-from compitum import certificate  # mock for test
-
-def test_energy_drift():
-    observer = EnergyObserver()
-    signals = observer.compute(prompt="Test prompt")
-    assert signals["free_energy"] < 0  # decreases expected
-    cert = certificate.from_signals(signals)
-    assert cert["shadow_price"]["cost_usd"] >= 0  # non-negative
-```
+<!-- NOTEBOOK:auto_contributing_1:BEGIN -->
+[Notebook content will be embedded by CI]
+<!-- NOTEBOOK:auto_contributing_1:END -->
 
 **Montessori Parallel (For Educators Extending Examples):**  
 **Montessori:** Tasks build on prior work, with built-in checks for self-correction.  

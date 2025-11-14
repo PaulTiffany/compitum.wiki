@@ -76,6 +76,7 @@ print(decision.certificate.to_json(indent=2))
 
 
 
+
 ### Expected output (trimmed)
 
 ```json

@@ -80,6 +80,13 @@ Selected: thinking (utility=0.82)
 
 This output provides direct feedback: Check slack values for feasibility, shadow prices for constraint impacts, and entropy for decision confidence. If entropy is low (<1.0), the choice was narrowâ€”consider relaxing bounds.
 
+#### Interpreting the Output (Quickstart)
+- Utility: values around 0.7–0.9 typically indicate a confident choice. <0.6 suggests constraints are tight or the prompt is off‑manifold.
+- Boundary gap: >0.15 indicates clear separation between models; <0.05 suggests ambiguity. See [[Math-Boundary-Gap-and-Entropy]].
+- Shadow prices: near 0 → constraints are not binding; >0.5 → the constraint is limiting utility. See [[Math-Constraints-Duality-and-Shadow-Prices]].
+- Drift signal: negative and small magnitude indicates stability across iterations.
+- Investigate when: low utility despite feasibility; multiple high shadow prices; ambiguous boundary.
+
 ### Certificate Cards: Human-Readable Summaries
 **Script**: `examples/certificate_card.py`  
 **Time**: 1 minute  
@@ -103,6 +110,12 @@ This output provides direct feedback: Check slack values for feasibility, shadow
 This view highlights key signals: Positive coherence shows alignment with prior traces; low shadow prices indicate room for adjustments. Use it to discuss decisions without parsing JSON.
 
 **Limitation**: Assumes a single certificate; for batches, chain with batch scripts.
+
+#### Interpreting the Output (Certificate Card)
+- Utility magnitude: 0.5–0.9 is typical; sustained <0.6 suggests either tight bounds or metric miscalibration.
+- Boundary gap and entropy: gap>0.15 with moderate entropy implies a clear decision; small gap with high entropy implies uncertainty. See [[Math-Boundary-Gap-and-Entropy]].
+- Shadow prices: focus on the largest components; values >0.5 identify the strongest bottlenecks. See [[Math-Constraints-Duality-and-Shadow-Prices]].
+- When to dig deeper: ambiguous boundary, multiple high shadow prices, or low utility with feasibility.
 
 ### Geometry Sanity Check: Does Distance Mean Anything?
 **Script**: `examples/synth_bench.py`  
@@ -134,6 +147,11 @@ graph TB
 *Caption: Flow from embedding to cluster distances, verifying metric utility. Alt text: Diagram with embedding, metric application, centers, and distance calculations (8 nodes).*
 
 ---
+
+#### Interpreting the Output (Geometry Check)
+- Mean distances: larger separation between clusters (e.g., >0.5) indicates the SPD metric distinguishes prompt families. See [[Math-SPD-Metrics-and-Riemannian-Geometry]].
+- Sensitivity: if separation is small, adjust metric rank or retrain; fix seeds for reproducibility when comparing runs.
+- Expect minor variance run‑to‑run; large swings suggest insufficient samples.
 
 ### Pedagogy Demo: Practice Improves Evidence
 **Script**: `examples/pedagogy_control_of_error.py`  
@@ -884,6 +902,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 
 
 

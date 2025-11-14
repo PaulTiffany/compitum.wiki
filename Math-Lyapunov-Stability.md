@@ -327,6 +327,7 @@ if __name__ == "__main__":
 
 
 
+
 **Expected Output:**
 
 ```
@@ -612,6 +613,7 @@ print(f"Optimal: beta={beta}, alpha={alpha}, rate={rate:.1%}")
 
 
 
+
 **Expected Output:**
 ```
 Optimal: beta=0.5, alpha=1.05, rate=80.0%
@@ -822,6 +824,7 @@ print(f"V-dot(x) = {V_dot:.3f} (should be negative)")
 
 
 
+
 **Expected Output:**
 ```
 V(x) = 2.125
@@ -891,6 +894,7 @@ print(f"Selected V_{idx+1}(x) = {val:.3f}")
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_4:END -->
+
 
 
 
@@ -1089,6 +1093,7 @@ print(f"Acceptance rate: {controller.history.count('ACCEPT')/len(controller.hist
 
 
 
+
 **Expected Output:**
 ```
 Final position: (0.987, 0.974)
@@ -1166,6 +1171,7 @@ print(f"Expected load: {next_task['expected_load']:.2f}")
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_6:END -->
+
 
 
 

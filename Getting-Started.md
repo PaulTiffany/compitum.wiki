@@ -11,6 +11,8 @@
 ## Getting Started Notebook
 
 <!-- NOTEBOOK:getting_started:BEGIN -->
+<details><summary>Getting Started (rendered)</summary>
+
 [Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Getting_Started.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/Getting_Started.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/Getting_Started.ipynb)
 
 # Getting Started with Compitum
@@ -78,7 +80,10 @@ print('Compitum modules:', compitum.__all__)
 - See the Wiki for walkthroughs and deeper explanations.
 
 
+
+</details>
 <!-- NOTEBOOK:getting_started:END -->
+
 
 
 

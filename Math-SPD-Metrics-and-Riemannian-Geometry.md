@@ -140,8 +140,147 @@ graph TD
 ### Python Implementation
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_1:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_1.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_1.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_1.ipynb)
+
+# Snippet from Math-SPD-Metrics-and-Riemannian-Geometry.md
+
+
+
+```python
+import numpy as np
+from scipy.linalg import cholesky, eigh
+
+class SymbolicManifoldMetric:
+    """
+    SPD metric for task-aware distance computation.
+    
+    Implements low-rank regularized SPD matrices with Cholesky whitening
+    for stable distance calculations on learned manifolds.
+    """
+    
+    def __init__(self, L: np.ndarray, delta: float = 1e-3):
+        """
+        Initialize SPD metric.
+        
+        Args:
+            L: Low-rank factor (D x r).
+            delta: Regularization parameter for numerical stability.
+        """
+        self.L = L
+        self.delta = delta
+        self.D = L.shape[0]
+        self.r = L.shape[1]
+        self.M = self._build_metric()
+    
+    def _build_metric(self) -> np.ndarray:
+        """Construct M = L L^T + delta I."""
+        return self.L @ self.L.T + self.delta * np.eye(self.D)
+    
+    def distance(self, x: np.ndarray, y: np.ndarray) -> float:
+        """
+        Compute Mahalanobis distance between x and y.
+        
+        Args:
+            x: First point (D-dimensional).
+            y: Second point (D-dimensional).
+        
+        Returns:
+            Warped distance d_M(x, y).
+        """
+        # Cholesky factorization for whitening
+        try:
+            W = cholesky(self.M, lower=False)
+        except np.linalg.LinAlgError:
+            # Fallback: increase regularization
+            M_reg = self.M + self.delta * np.eye(self.D)
+            W = cholesky(M_reg, lower=False)
+        
+        diff = x - y
+        z = W @ diff  # Whitened difference
+        return np.linalg.norm(z)
+    
+    def condition_number(self) -> float:
+        """Compute condition number of M."""
+        eigenvalues = np.linalg.eigvalsh(self.M)
+        return eigenvalues.max() / eigenvalues.min()
+    
+    @staticmethod
+    def low_rank_fit(X: np.ndarray, r: int = 4) -> np.ndarray:
+        """
+        Learn low-rank factor L from data covariance.
+        
+        Args:
+            X: Data matrix (n x D).
+            r: Target rank.
+        
+        Returns:
+            Low-rank factor L (D x r).
+        """
+        # Compute sample covariance
+        C = np.cov(X.T)
+        
+        # Eigendecomposition and truncation
+        eigenvalues, eigenvectors = eigh(C)
+        
+        # Select top r eigenvalues (sorted ascending by eigh)
+        top_r_indices = np.argsort(eigenvalues)[-r:][::-1]
+        top_eigenvalues = eigenvalues[top_r_indices]
+        top_eigenvectors = eigenvectors[:, top_r_indices]
+        
+        # Build L = U_r sqrt(Lambda_r)
+        L = top_eigenvectors @ np.diag(np.sqrt(top_eigenvalues))
+        
+        return L
+
+# Example Usage: Embed and Measure
+np.random.seed(42)
+
+# Generate synthetic embeddings
+D = 35  # Dimension
+r = 4   # Rank
+n_samples = 100
+
+# Create random low-rank factor
+L = np.random.randn(D, r)
+metric = SymbolicManifoldMetric(L, delta=1e-3)
+
+# Sample points
+x = np.random.randn(D)
+y = x + 0.1 * np.random.randn(D)  # Nearby point
+
+# Compute distances
+d_M = metric.distance(x, y)
+d_euclidean = np.linalg.norm(x - y)
+
+print("SPD Metric Distance Computation")
+print("=" * 50)
+print(f"Dimension D: {D}")
+print(f"Rank r: {r}")
+print(f"Regularization delta: {metric.delta}")
+print(f"
+Mahalanobis distance d_M: {d_M:.4f}")
+print(f"Euclidean distance: {d_euclidean:.4f}")
+print(f"Ratio d_M / d_euclidean: {d_M / d_euclidean:.4f}")
+print(f"
+Condition number of M: {metric.condition_number():.2e}")
+
+# Fit from data example
+print("
+" + "=" * 50)
+print("Low-Rank Fitting Example")
+print("=" * 50)
+
+X = np.random.randn(n_samples, D)
+L_fitted = SymbolicManifoldMetric.low_rank_fit(X, r=r)
+metric_fitted = SymbolicManifoldMetric(L_fitted, delta=1e-3)
+
+print(f"Fitted L shape: {L_fitted.shape}")
+print(f"Fitted M condition number: {metric_fitted.condition_number():.2e}")
+
+```
+
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_1:END -->
+
 
 **Expected Output:**
 
@@ -462,8 +601,44 @@ where 0 less or equal t less or equal 1
 **Implementation:**
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_2:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_2.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_2.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_2.ipynb)
+
+# Snippet from Math-SPD-Metrics-and-Riemannian-Geometry.md
+
+
+
+```python
+from scipy.linalg import logm, expm
+
+def geodesic_path(M1: np.ndarray, M2: np.ndarray, t: float) -> np.ndarray:
+    """
+    Compute point along geodesic between M1 and M2 on SPD manifold.
+    
+    Args:
+        M1: Start SPD matrix (D x D).
+        M2: End SPD matrix (D x D).
+        t: Parameter in [0, 1], where 0 gives M1 and 1 gives M2.
+    
+    Returns:
+        SPD matrix M(t) on geodesic.
+    """
+    M1_inv = np.linalg.inv(M1)
+    log_term = logm(M1_inv @ M2)
+    return M1 @ expm(t * log_term)
+
+# Example
+D = 5
+M1 = np.eye(D)
+M2 = np.diag([1, 2, 3, 4, 5])
+
+# Midpoint on geodesic
+M_mid = geodesic_path(M1, M2, t=0.5)
+print(f"Midpoint eigenvalues: {np.linalg.eigvalsh(M_mid)}")
+
+```
+
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_2:END -->
+
 
 **Expected Output:**
 ```
@@ -475,8 +650,36 @@ Midpoint eigenvalues: [1.    1.414 1.732 2.    2.236]
 Alternative to affine-invariant metric: work in log-space where operations become Euclidean:
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_3:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_3.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_3.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_3.ipynb)
+
+# Snippet from Math-SPD-Metrics-and-Riemannian-Geometry.md
+
+
+
+```python
+def log_euclidean_mean(matrices: list) -> np.ndarray:
+    """
+    Compute Fréchet mean of SPD matrices in log-Euclidean framework.
+    
+    Args:
+        matrices: List of SPD matrices (each D x D).
+    
+    Returns:
+        Mean SPD matrix.
+    """
+    log_matrices = [logm(M) for M in matrices]
+    mean_log = np.mean(log_matrices, axis=0)
+    return expm(mean_log)
+
+# Example
+matrices = [np.eye(3) * (i + 1) for i in range(5)]
+mean_M = log_euclidean_mean(matrices)
+print(f"Mean trace: {np.trace(mean_M):.3f}")
+
+```
+
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_3:END -->
+
 
 **Expected Output:**
 ```
@@ -627,16 +830,185 @@ spd_metric:
 Compare Euclidean and SPD distances across a grid:
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_4:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_4.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_4.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_4.ipynb)
+
+# Snippet from Math-SPD-Metrics-and-Riemannian-Geometry.md
+
+
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def visualize_distance_warping(L, delta=1e-3, grid_size=20):
+    """
+    Visualize how SPD metric warps distances in 2D.
+    
+    Args:
+        L: Low-rank factor (2 x r).
+        delta: Regularization parameter.
+        grid_size: Grid resolution.
+    """
+    metric = SymbolicManifoldMetric(L, delta)
+    
+    # Create grid
+    x = np.linspace(-2, 2, grid_size)
+    y = np.linspace(-2, 2, grid_size)
+    X_grid, Y_grid = np.meshgrid(x, y)
+    
+    # Origin point
+    origin = np.array([0.0, 0.0])
+    
+    # Compute distances
+    d_M = np.zeros((grid_size, grid_size))
+    d_euclidean = np.zeros((grid_size, grid_size))
+    
+    for i in range(grid_size):
+        for j in range(grid_size):
+            point = np.array([X_grid[i, j], Y_grid[i, j]])
+            d_M[i, j] = metric.distance(origin, point)
+            d_euclidean[i, j] = np.linalg.norm(point)
+    
+    # Plot comparison
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    
+    # Euclidean distances
+    im1 = axes[0].contourf(X_grid, Y_grid, d_euclidean, levels=20, cmap='viridis')
+    axes[0].set_title('Euclidean Distance')
+    axes[0].set_xlabel('x')
+    axes[0].set_ylabel('y')
+    plt.colorbar(im1, ax=axes[0])
+    
+    # SPD distances
+    im2 = axes[1].contourf(X_grid, Y_grid, d_M, levels=20, cmap='plasma')
+    axes[1].set_title('SPD Warped Distance')
+    axes[1].set_xlabel('x')
+    axes[1].set_ylabel('y')
+    plt.colorbar(im2, ax=axes[1])
+    
+    # Ratio
+    ratio = d_M / (d_euclidean + 1e-10)
+    im3 = axes[2].contourf(X_grid, Y_grid, ratio, levels=20, cmap='coolwarm')
+    axes[2].set_title('Warping Ratio (d_M / d_euclidean)')
+    axes[2].set_xlabel('x')
+    axes[2].set_ylabel('y')
+    plt.colorbar(im3, ax=axes[2])
+    
+    plt.tight_layout()
+    plt.show()
+
+# Example with anisotropic stretching
+L_anisotropic = np.array([[2.0, 0.1],
+                          [0.1, 0.5]])
+# visualize_distance_warping(L_anisotropic)
+print("Visualization code ready (uncomment to display plots)")
+
+```
+
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_4:END -->
+
 
 ### Example 2: Essay Clustering with SPD Metrics
 
 Apply SPD metrics to educational content analysis:
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_5:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_5.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_5.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-SPD-Metrics-and-Riemannian-Geometry/auto_math_spd_metrics_and_riemannian_geometry_5.ipynb)
+
+# Snippet from Math-SPD-Metrics-and-Riemannian-Geometry.md
+
+
+
+```python
+def analyze_essay_clusters(embeddings: np.ndarray, labels: np.ndarray, r: int = 4):
+    """
+    Cluster essays using learned SPD metric.
+    
+    Args:
+        embeddings: Essay embeddings (n x D).
+        labels: Ground truth labels (n,).
+        r: Low-rank dimension.
+    
+    Returns:
+        Dictionary with clustering metrics.
+    """
+    # Learn metric from data
+    L = SymbolicManifoldMetric.low_rank_fit(embeddings, r=r)
+    metric = SymbolicManifoldMetric(L, delta=1e-3)
+    
+    # Compute pairwise distances
+    n = embeddings.shape[0]
+    distances_M = np.zeros((n, n))
+    distances_euclidean = np.zeros((n, n))
+    
+    for i in range(n):
+        for j in range(i+1, n):
+            d_M = metric.distance(embeddings[i], embeddings[j])
+            d_euc = np.linalg.norm(embeddings[i] - embeddings[j])
+            distances_M[i, j] = distances_M[j, i] = d_M
+            distances_euclidean[i, j] = distances_euclidean[j, i] = d_euc
+    
+    # Analyze within-class vs between-class distances
+    within_class_M = []
+    between_class_M = []
+    within_class_euc = []
+    between_class_euc = []
+    
+    for i in range(n):
+        for j in range(i+1, n):
+            if labels[i] == labels[j]:
+                within_class_M.append(distances_M[i, j])
+                within_class_euc.append(distances_euclidean[i, j])
+            else:
+                between_class_M.append(distances_M[i, j])
+                between_class_euc.append(distances_euclidean[i, j])
+    
+    # Compute separation metrics
+    separation_M = np.mean(between_class_M) / (np.mean(within_class_M) + 1e-10)
+    separation_euc = np.mean(between_class_euc) / (np.mean(within_class_euc) + 1e-10)
+    
+    return {
+        "separation_spd": separation_M,
+        "separation_euclidean": separation_euc,
+        "improvement": separation_M / separation_euc,
+        "within_mean_spd": np.mean(within_class_M),
+        "between_mean_spd": np.mean(between_class_M),
+        "condition_number": metric.condition_number()
+    }
+
+# Example with synthetic data
+np.random.seed(42)
+n_samples = 50
+D = 20
+n_classes = 3
+
+# Create synthetic essay embeddings with class structure
+embeddings = []
+labels = []
+for c in range(n_classes):
+    center = np.random.randn(D) * 3
+    class_samples = center + np.random.randn(n_samples // n_classes, D) * 0.5
+    embeddings.append(class_samples)
+    labels.extend([c] * (n_samples // n_classes))
+
+embeddings = np.vstack(embeddings)
+labels = np.array(labels)
+
+results = analyze_essay_clusters(embeddings, labels, r=4)
+
+print("Essay Clustering Analysis")
+print("=" * 50)
+print(f"SPD Separation: {results['separation_spd']:.3f}")
+print(f"Euclidean Separation: {results['separation_euclidean']:.3f}")
+print(f"Improvement Factor: {results['improvement']:.3f}x")
+print(f"Within-class mean (SPD): {results['within_mean_spd']:.3f}")
+print(f"Between-class mean (SPD): {results['between_mean_spd']:.3f}")
+print(f"Metric condition number: {results['condition_number']:.2e}")
+
+```
+
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_5:END -->
+
 
 **Expected Output:**
 ```

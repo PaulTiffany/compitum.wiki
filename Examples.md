@@ -241,3 +241,30 @@ In each case, the materials provide their own checks: Run, observe, refine. This
 Scripts accept `--seed` for fixed results. Tests use `HYPOTHESIS_PROFILE=ci`. This supports repeated trials: Consistent outputs build understanding, much like verifying a measurement multiple times.
 
 *Last Tuned: November 08, 2025 · Compitum v1.0+ · Open to Contributions*
+
+
+
+## Examples Tour Notebook
+
+<!-- NOTEBOOK:examples_tour:BEGIN -->
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/Examples_Tour.ipynb)
+
+# Examples Tour (lightweight)
+
+This notebook accompanies the wiki Examples page with a safe, CI-friendly tour.
+It verifies imports and points to runnable scripts under `examples/`.
+
+
+```python
+import compitum
+print('Compitum version:', getattr(compitum, '__version__', 'unknown'))
+print('Modules:', sorted(compitum.__all__))
+
+```
+
+## Scripts you can run locally
+
+- examples/: curated examples that exercise router components.
+- Use `pip install -e .` in your venv before running.
+
+<!-- NOTEBOOK:examples_tour:END -->

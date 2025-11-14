@@ -209,8 +209,83 @@ Else:
 ### Code Implementation
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_1:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_1.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_1.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_1.ipynb)
+
+# Snippet from Math-Trust-Regions-and-Optimization.md
+
+
+
+```python
+import numpy as np
+
+def trust_step(g: np.ndarray, B: np.ndarray, Delta: float,
+               eta1: float = 0.1, gamma1: float = 2.0) -> tuple:
+    """
+    Execute one trust region step with adaptive radius adjustment.
+    
+    Args:
+        g: Gradient vector (d,).
+        B: Hessian approximation (d x d).
+        Delta: Current trust radius.
+        eta1: Acceptance threshold for rho.
+        gamma1: Expansion factor.
+    
+    Returns:
+        Tuple of (step p, quality ratio rho, new radius Delta).
+    """
+    
+    # Compute Cauchy point (steepest descent approximation)
+    g_norm = np.linalg.norm(g)
+    if g_norm == 0:
+        return np.zeros_like(g), 1.0, Delta
+    
+    # Scale gradient to trust boundary
+    p = -(Delta / g_norm) * g
+    
+    # Predicted reduction (quadratic model)
+    m0 = 0
+    m_p = g @ p + 0.5 * p @ B @ p
+    pred_red = m0 - m_p
+    
+    # Actual reduction (in practice: route and measure energy change)
+    # Here using toy: 70% match for demonstration
+    actual_red = 0.7 * pred_red
+    
+    # Compute quality ratio
+    rho = actual_red / pred_red if pred_red > 0 else -1
+    
+    # Accept/reject and adjust radius
+    accept = rho > eta1
+    if accept:
+        Delta_new = min(gamma1 * Delta, 2 * np.linalg.norm(p))
+    else:
+        Delta_new = Delta / 2
+    
+    return p, rho, Delta_new
+
+# Example: Gradient descent with trust region control
+g = np.array([1.0, 0.5])  # Gradient
+B = np.eye(2) * 0.1       # Hessian approximation
+Delta = 1.0               # Initial trust radius
+
+p, rho, Delta_new = trust_step(g, B, Delta)
+
+print("Trust Region Step Results")
+print("=" * 50)
+print(f"Step direction: {p}")
+print(f"Quality ratio rho: {rho:.2f}")
+print(f"Accept step: {rho > 0.1}")
+print(f"New radius Delta: {Delta_new:.2f}")
+print(f"
+Interpretation:")
+print(f"  rho > 0.75: Excellent (expand aggressively)")
+print(f"  0.1 ≤ rho ≤ 0.75: Good (maintain or expand)")
+print(f"  rho < 0.1: Poor (reject and shrink)")
+
+```
+
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_1:END -->
+
 
 **Expected Output:**  
 ```
@@ -598,8 +673,65 @@ graph TD
 **Empirical Tuning Function:**  
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_2:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_2.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_2.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_2.ipynb)
+
+# Snippet from Math-Trust-Regions-and-Optimization.md
+
+
+
+```python
+def tune_trust_region(f, grad_f, x0, param_grid):
+    """
+    Find optimal trust region parameters via grid search.
+    
+    Args:
+        f: Objective function.
+        grad_f: Gradient function.
+        x0: Initial point.
+        param_grid: Dict with 'eta' and 'gamma' lists.
+    
+    Returns:
+        Best parameters (eta, gamma, Delta_0).
+    """
+    best_iterations = float('inf')
+    best_params = None
+    
+    for eta in param_grid['eta']:
+        for gamma in param_grid['gamma']:
+            for Delta_0 in param_grid['Delta_0']:
+                # Run optimization
+                x, history = trust_region_optimize(
+                    f, grad_f, x0, 
+                    Delta_init=Delta_0,
+                    eta=eta, 
+                    gamma=gamma,
+                    max_iter=100
+                )
+                
+                # Measure performance
+                iterations = len(history)
+                final_value = f(x)
+                
+                # Track best
+                if iterations < best_iterations and final_value < 1e-6:
+                    best_iterations = iterations
+                    best_params = (eta, gamma, Delta_0)
+    
+    return best_params
+
+# Example usage
+param_grid = {
+    'eta': [0.05, 0.1, 0.15, 0.2],
+    'gamma': [1.5, 2.0, 2.5],
+    'Delta_0': [0.5, 1.0, 1.5]
+}
+
+# best_eta, best_gamma, best_Delta = tune_trust_region(f, grad_f, x0, param_grid)
+
+```
+
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_2:END -->
+
 
 Limitation: Grid search is exhaustive; consider Bayesian optimization for high-dimensional parameter spaces.
 
@@ -769,8 +901,66 @@ graph TD
 **Implementation:**  
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_3:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_3.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_3.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_3.ipynb)
+
+# Snippet from Math-Trust-Regions-and-Optimization.md
+
+
+
+```python
+def dogleg_step(g: np.ndarray, B: np.ndarray, Delta: float) -> np.ndarray:
+    """
+    Compute dogleg trust region step.
+    
+    Args:
+        g: Gradient (d,).
+        B: Hessian approximation (d x d).
+        Delta: Trust radius.
+    
+    Returns:
+        Dogleg step p.
+    """
+    # Cauchy point (steepest descent)
+    g_norm_sq = g @ g
+    g_B_g = g @ B @ g
+    
+    if g_B_g <= 0:
+        tau = 1.0
+    else:
+        tau = min(g_norm_sq**3 / (Delta * g_B_g), 1.0)
+    
+    p_C = -tau * (Delta / np.sqrt(g_norm_sq)) * g
+    
+    # Newton point
+    try:
+        p_N = -np.linalg.solve(B, g)
+    except np.linalg.LinAlgError:
+        return p_C  # Fallback to Cauchy
+    
+    # Check if Newton within trust region
+    if np.linalg.norm(p_N) <= Delta:
+        return p_N
+    
+    # Dogleg interpolation
+    # Find tau in [0, 2] where ||p_C + (tau - 1)(p_N - p_C)|| = Delta
+    diff = p_N - p_C
+    a = diff @ diff
+    b = 2 * p_C @ diff
+    c = p_C @ p_C - Delta**2
+    
+    discriminant = b**2 - 4*a*c
+    if discriminant < 0:
+        return p_C
+    
+    tau = (-b + np.sqrt(discriminant)) / (2*a)
+    tau = np.clip(tau, 0, 1)
+    
+    return p_C + tau * diff
+
+```
+
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_3:END -->
+
 
 ### Region of Attraction Analysis
 
@@ -929,8 +1119,36 @@ graph TD
 **Diagnostic code:**  
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_4:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_4.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_4.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_4.ipynb)
+
+# Snippet from Math-Trust-Regions-and-Optimization.md
+
+
+
+```python
+def diagnose_negative_rho(g, B, Delta, f, x):
+    """Check common causes of negative rho."""
+    # Test gradient accuracy
+    grad_error = check_gradient(f, x, g)
+    print(f"Gradient error: {grad_error:.2e}")
+    
+    # Test Hessian conditioning
+    eigvals = np.linalg.eigvalsh(B)
+    cond = eigvals.max() / eigvals.min()
+    print(f"Hessian condition number: {cond:.2e}")
+    
+    # Suggest fixes
+    if grad_error > 1e-6:
+        print("Fix: Improve gradient computation")
+    if cond > 1e8:
+        print("Fix: Add regularization: B + lambda*I")
+    if Delta > 1.0:
+        print("Fix: Reduce initial Delta_0")
+
+```
+
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_4:END -->
+
 
 </details>
 
@@ -983,8 +1201,30 @@ graph LR
 **Example:**  
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_5:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_5.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_5.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-Trust-Regions-and-Optimization/auto_math_trust_regions_and_optimization_5.ipynb)
+
+# Snippet from Math-Trust-Regions-and-Optimization.md
+
+
+
+```python
+def stochastic_trust_step(g_noisy, B, Delta, ema_alpha=0.2):
+    """Trust region with noisy gradients."""
+    # Smooth gradient over mini-batch
+    g_smooth = np.mean(g_noisy_batch, axis=0)
+    
+    # Standard trust step
+    p, rho, Delta_new = trust_step(g_smooth, B, Delta, eta1=0.05)
+    
+    # EMA smoothing of rho
+    rho_ema = ema_alpha * rho + (1 - ema_alpha) * rho_ema_prev
+    
+    return p, rho_ema, Delta_new
+
+```
+
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_5:END -->
+
 
 </details>
 

@@ -22,8 +22,53 @@ Compitum's outputs are self-contained certificates: JSON blobs auditing the rout
 <summary>Code Dive: Parsing a Cert (Collapsible for Tinkerers)</summary>
 
 <!-- NOTEBOOK:auto_output_format_1:BEGIN -->
-[Notebook content will be embedded by CI]
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Output-Format/auto_output_format_1.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Output-Format/auto_output_format_1.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Output-Format/auto_output_format_1.ipynb)
+
+# Snippet from Output-Format.md
+
+
+
+```python
+# Quick Parse: Load and Extract Key Signals
+import json
+from typing import Dict, Any
+
+def audit_cert(cert_path: str) -> Dict[str, Any]:
+    with open(cert_path, 'r') as f:
+        cert = json.load(f)
+    
+    # Core audit
+    model = cert['model']
+    U = cert['utility']
+    feas = cert['constraints']['feasible']
+    shadows = cert['constraints']['shadow_prices']
+    gap = cert['boundary']['utility_gap']
+    flag = cert['boundary']['is_boundary']
+    
+    # Flags
+    issues = []
+    if not feas:
+        issues.append("Infeasible route—check b.")
+    if flag:
+        issues.append(f"Boundary tie: gap={gap:.3f}, consider reroute.")
+    if max(shadows) > 0.5:
+        issues.append("Tight constraint—high shadow.")
+    
+    return {
+        "model": model,
+        "U": U,
+        "issues": issues,
+        "full": cert  # For deep dive
+    }
+
+# Example: Load Minimal
+cert = '{"model": "fast", "U": 0.742}'
+print(audit_cert('trace.json'))  # Expand to file
+
+```
+
 <!-- NOTEBOOK:auto_output_format_1:END -->
+
 
 *Pro Tip:* Schema enforce: Use `jsonschema` on traces—flags missing 'pgd_signature'.
 

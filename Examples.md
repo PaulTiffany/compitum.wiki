@@ -48,7 +48,7 @@ graph TD
   A --> P[Pedagogy Demo]
   A --> B[Batch Routing]
   A --> E[Explain Saved Certs]
-  A --> R[Bridge (Code↔Docs)]
+  A --> R[Bridge (Code-Docs)]
   style A fill:#e3f2fd,stroke:#01579b
   style Q fill:#e8f5e9,stroke:#1b5e20
   style C fill:#fff3e0,stroke:#ef6c00
@@ -891,5 +891,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 
 

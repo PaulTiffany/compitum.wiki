@@ -796,6 +796,7 @@ print('Modules:', sorted(compitum.__all__))
 
 
 
+
 ## Example: demo_route
 
 
@@ -863,6 +864,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_demo_route:END -->
+
 
 
 
@@ -1016,6 +1018,7 @@ if __name__ == "__main__":
 
 
 
+
 ## Example: synth_bench
 
 
@@ -1075,6 +1078,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_synth_bench:END -->
+
 
 
 
@@ -1233,6 +1237,7 @@ if __name__ == "__main__":
 
 
 
+
 ## Example: batch_route_demo
 
 
@@ -1348,6 +1353,7 @@ if __name__ == "__main__":
 
 
 
+
 ## Example: explain_certificate_file
 
 
@@ -1406,6 +1412,7 @@ if __name__ == "__main__":
 
 
 
+
 ## Example: bridge_demo
 
 
@@ -1441,6 +1448,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 
 
 

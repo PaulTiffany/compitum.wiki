@@ -382,9 +382,619 @@ Scripts accept `--seed` for fixed results. Tests use `HYPOTHESIS_PROFILE=ci`. Th
 
 
 
+## Examples Tour Notebook
+
+<!-- NOTEBOOK:examples_tour:BEGIN -->
+<details><summary>Examples Tour (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/Examples_Tour.ipynb)
+
+# Examples Tour (lightweight)
+
+This notebook accompanies the wiki Examples page with a safe, CI-friendly tour.
+It verifies imports and points to runnable scripts under `examples/`.
+
+
+```python
+import compitum
+print('Compitum version:', getattr(compitum, '__version__', 'unknown'))
+print('Modules:', sorted(compitum.__all__))
+
+```
+
+    Compitum version: 0.1.1
+    Modules: ['boundary', 'coherence', 'constraints', 'control', 'energy', 'metric', 'router']
+
+
+## Scripts you can run locally
+
+- examples/: curated examples that exercise router components.
+- Use `pip install -e .` in your venv before running.
+
+
+</details>
+<!-- NOTEBOOK:examples_tour:END -->
 
 
 
+## Example: demo_route
+
+<!-- NOTEBOOK:examples_demo_route:BEGIN -->
+<details><summary>Example: demo_route (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/demo_route.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/demo_route.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/demo_route.ipynb)
+
+# Example: demo_route
 
 
 
+```python
+from __future__ import annotations
+
+import argparse
+import sys
+from subprocess import run
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Run a one-line compitum CLI routing demo."
+    )
+    parser.add_argument(
+        "--prompt",
+        default="Prove that the harmonic series diverges.",
+        help="Prompt to route.",
+    )
+    parser.add_argument(
+        "--trace",
+        action="store_true",
+        help="Show full certificate (pass --trace to CLI).",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=12345,
+        help="Seed forwarded to CLI for deterministic synthetic fit.",
+    )
+    args = parser.parse_args()
+
+    cmd = [
+        sys.executable,
+        "-m",
+        "compitum.cli",
+        "route",
+        "--prompt",
+        args.prompt,
+        "--seed",
+        str(args.seed),
+    ]
+    if args.trace:
+        cmd.append("--trace")
+    run(cmd, check=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_demo_route:END -->
+
+
+
+## Example: certificate_card
+
+<!-- NOTEBOOK:examples_certificate_card:BEGIN -->
+<details><summary>Example: certificate_card (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/certificate_card.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/certificate_card.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/certificate_card.ipynb)
+
+# Example: certificate_card
+
+
+
+```python
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any, Dict
+
+import numpy as np
+
+from compitum.cli import _load_constraints, _toy_models  # type: ignore[import]
+from compitum.boundary import BoundaryAnalyzer  # type: ignore[import]
+from compitum.coherence import CoherenceFunctional  # type: ignore[import]
+from compitum.constraints import ReflectiveConstraintSolver  # type: ignore[import]
+from compitum.control import LyapunovController  # type: ignore[import]
+from compitum.energy import SymbolicFreeEnergy  # type: ignore[import]
+from compitum.metric import SymbolicManifoldMetric  # type: ignore[import]
+from compitum.pgd import RegexPromptExtractor  # type: ignore[import]
+from compitum.router import CompitumRouter  # type: ignore[import]
+
+
+def build_router(D: int, defaults_path: Path, constraints_path: Path, seed: int) -> CompitumRouter:
+    models = _toy_models(D)
+    from compitum.predictors import CalibratedPredictor
+
+    rng = np.random.default_rng(seed)
+    X = rng.standard_normal((256, D))
+    predictors: Dict[str, Dict[str, CalibratedPredictor]] = {}
+    for m in models:
+        q = rng.random(256)
+        t = rng.random(256)
+        c = rng.random(256)
+        pq = CalibratedPredictor(); pq.fit(X, q)
+        pt = CalibratedPredictor(); pt.fit(X, t)
+        pc = CalibratedPredictor(); pc.fit(X, c)
+        predictors[m.name] = {"quality": pq, "latency": pt, "cost": pc}
+
+    dcfg = json.loads(Path(defaults_path).read_text().replace("'", '"')) if defaults_path.suffix == ".json" else None
+    # Fallback: YAML via CLI helper
+    if dcfg is None:
+        import yaml
+        dcfg = yaml.safe_load(Path(defaults_path).read_text())
+
+    A, B = _load_constraints(constraints_path)
+    solver = ReflectiveConstraintSolver(A, B)
+    met = {m.name: SymbolicManifoldMetric(D, rank=int(dcfg["metric"]["rank"]), delta=float(dcfg["metric"]["delta"])) for m in models}
+    coherence = CoherenceFunctional(k=128)
+    boundary = BoundaryAnalyzer(
+        float(dcfg.get("boundary", {}).get("gap_threshold", 0.05)),
+        float(dcfg.get("boundary", {}).get("entropy_threshold", 0.65)),
+        float(dcfg.get("boundary", {}).get("sigma_threshold", 0.12)),
+    )
+    ctrl = LyapunovController()
+    energy = SymbolicFreeEnergy(
+        dcfg["alpha"], dcfg["beta_t"], dcfg["beta_c"], dcfg["beta_d"], dcfg["beta_s"]
+    )
+    pgd = RegexPromptExtractor()
+    return CompitumRouter(
+        models, predictors, solver, coherence, boundary, ctrl, pgd, met, energy, update_stride=int(dcfg["update_stride"])
+    )
+
+
+def render_markdown_card(data: Dict[str, Any]) -> str:
+    comps = data.get("utility_components", {})
+    comps_sorted = sorted(comps.items(), key=lambda kv: abs(kv[1]), reverse=True)
+    lines = []
+    lines.append(f"# Certificate Card\n")
+    lines.append(f"- Model: `{data.get('model')}`")
+    lines.append(f"- Utility: {data.get('utility'):.4f}")
+    if comps_sorted:
+        lines.append("- Top components:")
+        for k, v in comps_sorted[:3]:
+            lines.append(f"  - {k}: {v:+.4f}")
+    b = data.get("boundary", {})
+    if b:
+        gap = b.get("utility_gap"); ent = b.get("entropy"); amb = b.get("is_boundary")
+        lines.append(f"- Boundary: gap={gap:.4f} entropy={ent:.4f} ambiguous={amb}")
+    c = data.get("constraints", {})
+    if c:
+        lines.append(f"- Feasible: {c.get('feasible')}")
+        if "shadow_prices" in c:
+            try:
+                nz = sum(1 for x in c["shadow_prices"] if abs(float(x)) > 1e-9)
+                lines.append(f"- Shadow prices: {nz} non-zero")
+            except Exception:
+                pass
+    d = data.get("drift", {})
+    if d:
+        tr = d.get("trust_radius")
+        lines.append(f"- Trust radius: {tr}")
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Route a prompt and print a Markdown certificate card.")
+    ap.add_argument("--prompt", required=True, help="Prompt to route")
+    ap.add_argument("--defaults", type=Path, default=Path("configs/router_defaults.yaml"))
+    ap.add_argument("--constraints", type=Path, default=Path("configs/constraints_us_default.yaml"))
+    ap.add_argument("--seed", type=int, default=12345)
+    args = ap.parse_args()
+
+    # PGD extractor emits a fixed 35D Riemannian vector; keep D=35 for consistency.
+    router = build_router(35, args.defaults, args.constraints, args.seed)
+    cert = router.route(args.prompt)
+    data = json.loads(cert.to_json())
+    print(render_markdown_card(data))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_certificate_card:END -->
+
+
+
+## Example: synth_bench
+
+<!-- NOTEBOOK:examples_synth_bench:BEGIN -->
+<details><summary>Example: synth_bench (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/synth_bench.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/synth_bench.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/synth_bench.ipynb)
+
+# Example: synth_bench
+
+
+
+```python
+from __future__ import annotations
+
+import argparse
+import json
+import numpy as np
+
+from compitum.metric import SymbolicManifoldMetric  # type: ignore[import]
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description="Synthetic SPD metric sanity check.")
+    p.add_argument("--D", type=int, default=35, help="Embedding dimension")
+    p.add_argument("--rank", type=int, default=8, help="Low-rank factor for SPD metric")
+    p.add_argument("--n", type=int, default=500, help="Samples per cluster")
+    p.add_argument("--seed", type=int, default=0, help="Random seed")
+    p.add_argument("--quiet", action="store_true", help="Print only the JSON result")
+    args = p.parse_args()
+
+    rng = np.random.default_rng(args.seed)
+    D = int(args.D)
+    M = SymbolicManifoldMetric(D, min(args.rank, D))
+    # Two clusters: math-like vs code-like
+    math_center = rng.normal(0, 1, size=D)
+    code_center = rng.normal(0, 1, size=D)
+    code_center[:5] += 2.0
+    X_math = rng.normal(0, 0.6, size=(args.n, D)) + math_center
+    X_code = rng.normal(0, 0.6, size=(args.n, D)) + code_center
+    dm = float(np.mean([M.distance(x, math_center)[0] for x in X_math]))
+    dc = float(np.mean([M.distance(x, code_center)[0] for x in X_code]))
+    result = {"avg_d_math": dm, "avg_d_code": dc, "D": D, "rank": int(min(args.rank, D))}
+    if not args.quiet:
+        print("Synthetic SPD sanity check (two clusters)")
+        print(f"Seed={args.seed} D={D} rank={result['rank']} n={args.n}")
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_synth_bench:END -->
+
+
+
+## Example: pedagogy_control_of_error
+
+<!-- NOTEBOOK:examples_pedagogy_control_of_error:BEGIN -->
+<details><summary>Example: pedagogy_control_of_error (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/pedagogy_control_of_error.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/pedagogy_control_of_error.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/pedagogy_control_of_error.ipynb)
+
+# Example: pedagogy_control_of_error
+
+
+
+```python
+"""
+Pedagogy demo: Control of Error via practice (coherence) and prepared environment.
+
+Runs a simple route, simulates "practice" by updating the coherence reservoir
+near the winner's whitened vector, then re-routes and prints evidence/utility deltas.
+No core code changes required.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from compitum.boundary import BoundaryAnalyzer
+from compitum.capabilities import Capabilities
+from compitum.coherence import CoherenceFunctional
+from compitum.constraints import ReflectiveConstraintSolver
+from compitum.control import LyapunovController
+from compitum.energy import SymbolicFreeEnergy
+from compitum.metric import SymbolicManifoldMetric
+from compitum.models import Model
+from compitum.pgd import RegexPromptExtractor
+from compitum.predictors import CalibratedPredictor
+from compitum.router import CompitumRouter
+
+
+def build_demo_router() -> CompitumRouter:
+    defaults = yaml.safe_load(Path("configs/router_defaults.yaml").read_text())
+    D = int(defaults["metric"]["D"])
+    rank = int(defaults["metric"]["rank"])
+    delta = float(defaults["metric"]["delta"])
+
+    rng = np.random.default_rng(7)
+    centers = {
+        "fast": rng.normal(0.0, 0.4, size=D),
+        "thinking": rng.normal(0.0, 1.0, size=D),
+        "auto": rng.normal(0.1, 0.7, size=D),
+    }
+    costs = {"fast": 0.1, "thinking": 0.5, "auto": 0.2}
+    caps = Capabilities(regions={"US", "CA", "EU"}, tools_allowed={"none"})
+    models = [Model(name=k, center=v, capabilities=caps, cost=costs[k]) for k, v in centers.items()]
+
+    # lightweight predictors for demo
+    X = rng.standard_normal((256, D))
+    predictors = {}
+    for m in models:
+        q = 0.6 + 0.1 * np.tanh(X @ (m.center / (np.linalg.norm(m.center) + 1e-8)))
+        t = 0.5 + 0.5 * np.abs(X @ np.ones(D) / np.sqrt(D))
+        c = 0.2 + 0.4 * np.abs(X @ (np.arange(D) / D))
+        pq = CalibratedPredictor(); pq.fit(X, q)
+        pt = CalibratedPredictor(); pt.fit(X, t)
+        pc = CalibratedPredictor(); pc.fit(X, c)
+        predictors[m.name] = {"quality": pq, "latency": pt, "cost": pc}
+
+    metrics = {m.name: SymbolicManifoldMetric(D, rank, delta) for m in models}
+    coherence = CoherenceFunctional(k=512)
+    A, b = yaml.safe_load(Path("configs/constraints_us_default.yaml").read_text()).values()
+    solver = ReflectiveConstraintSolver(np.array(A, float), np.array(b, float))
+    boundary = BoundaryAnalyzer(gap_threshold=0.05, entropy_threshold=0.65, sigma_threshold=0.12)
+    controller = LyapunovController()
+    energy = SymbolicFreeEnergy(defaults["alpha"], defaults["beta_t"], defaults["beta_c"], defaults["beta_d"], defaults["beta_s"])
+    pgd = RegexPromptExtractor()
+    return CompitumRouter(models, predictors, solver, coherence, boundary, controller, pgd, metrics, energy, update_stride=999, enable_metric_update=False, enable_controller=False)
+
+
+def explain(cert_json: str) -> None:
+    data = json.loads(cert_json)
+    comps = data.get("utility_components", {})
+    print("Decision:", data.get("model"), f"Utility={data.get('utility')}")
+    print("Components: distance=", -float(comps.get("distance", 0.0)), "evidence=", comps.get("evidence", 0.0))
+    print("Constraints:", data.get("constraints", {}))
+    print("Boundary:", data.get("boundary", {}))
+
+
+def main() -> None:
+    router = build_demo_router()
+    D = next(iter(router.metric_map.values())).D
+    emb = np.zeros(D, dtype=np.float32)
+
+    print("\nBefore practice:")
+    cert0 = router.route("Prove AM-GM.", embedding=emb).to_json()
+    explain(cert0)
+    u0 = json.loads(cert0)["utility"]
+    ev0 = json.loads(cert0)["utility_components"]["evidence"]
+    winner = json.loads(cert0)["model"]
+
+    print("\nSimulating practice near the winner in whitened space...")
+    met = router.metric_map[winner]
+    W = met.W if met.W is not None else met._update_cholesky()
+    xw = W @ (emb - router.models[winner].center)
+    rng = np.random.default_rng(0)
+    for _ in range(200):
+        noise = rng.normal(0.0, 0.05, size=xw.shape)
+        router.coherence.update(winner, xw + noise, success=1.0)
+
+    print("\nAfter practice:")
+    cert1 = router.route("Prove AM-GM.", embedding=emb).to_json()
+    explain(cert1)
+    u1 = json.loads(cert1)["utility"]
+    ev1 = json.loads(cert1)["utility_components"]["evidence"]
+    print(f"\nDeltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
+
+    print("\nPrepared environment (region=US -> JP -> US):")
+    cUS = router.route("any", context={"region": "US"}, embedding=emb)
+    cJP = router.route("any", context={"region": "JP"}, embedding=emb)
+    print("US feasible:", json.loads(cUS.to_json())["constraints"]["feasible"], ", JP feasible:", json.loads(cJP.to_json())["constraints"]["feasible"])
+
+
+if __name__ == "__main__":
+    main()
+
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_pedagogy_control_of_error:END -->
+
+
+
+## Example: batch_route_demo
+
+<!-- NOTEBOOK:examples_batch_route_demo:BEGIN -->
+<details><summary>Example: batch_route_demo (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/batch_route_demo.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/batch_route_demo.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/batch_route_demo.ipynb)
+
+# Example: batch_route_demo
+
+
+
+```python
+from __future__ import annotations
+
+import argparse
+import json
+import numpy as np
+from pathlib import Path
+from typing import Any, Dict, List
+
+from compitum.cli import _load_constraints, _toy_models  # type: ignore[import]
+from compitum.boundary import BoundaryAnalyzer  # type: ignore[import]
+from compitum.coherence import CoherenceFunctional  # type: ignore[import]
+from compitum.constraints import ReflectiveConstraintSolver  # type: ignore[import]
+from compitum.control import LyapunovController  # type: ignore[import]
+from compitum.energy import SymbolicFreeEnergy  # type: ignore[import]
+from compitum.metric import SymbolicManifoldMetric  # type: ignore[import]
+from compitum.pgd import RegexPromptExtractor  # type: ignore[import]
+from compitum.router import CompitumRouter  # type: ignore[import]
+
+
+def build_router(D: int, defaults_path: Path, constraints_path: Path, seed: int) -> CompitumRouter:
+    models = _toy_models(D)
+    from compitum.predictors import CalibratedPredictor
+
+    rng = np.random.default_rng(seed)
+    X = rng.standard_normal((128, D))
+    predictors: Dict[str, Dict[str, CalibratedPredictor]] = {}
+    for m in models:
+        q = rng.random(128)
+        t = rng.random(128)
+        c = rng.random(128)
+        pq = CalibratedPredictor(); pq.fit(X, q)
+        pt = CalibratedPredictor(); pt.fit(X, t)
+        pc = CalibratedPredictor(); pc.fit(X, c)
+        predictors[m.name] = {"quality": pq, "latency": pt, "cost": pc}
+
+    import yaml
+
+    dcfg = yaml.safe_load(Path(defaults_path).read_text())
+    A, B = _load_constraints(constraints_path)
+    solver = ReflectiveConstraintSolver(A, B)
+    met = {m.name: SymbolicManifoldMetric(D, rank=int(dcfg["metric"]["rank"]), delta=float(dcfg["metric"]["delta"])) for m in models}
+    coherence = CoherenceFunctional(k=64)
+    boundary = BoundaryAnalyzer(
+        float(dcfg.get("boundary", {}).get("gap_threshold", 0.05)),
+        float(dcfg.get("boundary", {}).get("entropy_threshold", 0.65)),
+        float(dcfg.get("boundary", {}).get("sigma_threshold", 0.12)),
+    )
+    ctrl = LyapunovController()
+    energy = SymbolicFreeEnergy(
+        dcfg["alpha"], dcfg["beta_t"], dcfg["beta_c"], dcfg["beta_d"], dcfg["beta_s"]
+    )
+    pgd = RegexPromptExtractor()
+    return CompitumRouter(
+        models, predictors, solver, coherence, boundary, ctrl, pgd, met, energy, update_stride=int(dcfg["update_stride"])
+    )
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Batch routing demo with tiny embeddings.")
+    ap.add_argument("--D", type=int, default=35)
+    ap.add_argument("--n", type=int, default=3, help="Batch size")
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--defaults", type=Path, default=Path("configs/router_defaults.yaml"))
+    ap.add_argument("--constraints", type=Path, default=Path("configs/constraints_us_default.yaml"))
+    args = ap.parse_args()
+
+    router = build_router(args.D, args.defaults, args.constraints, args.seed)
+    rng = np.random.default_rng(args.seed)
+    X = rng.standard_normal((args.n, args.D)).astype(np.float32)
+    certs = router.batch_route(X)
+    out: List[Dict[str, Any]] = []
+    for c in certs:
+        d = json.loads(c.to_json())
+        out.append({
+            "model": d.get("model"),
+            "utility": d.get("utility"),
+            "boundary_gap": d.get("boundary", {}).get("utility_gap"),
+            "feasible": d.get("constraints", {}).get("feasible"),
+        })
+    print(json.dumps({"n": len(out), "samples": out}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_batch_route_demo:END -->
+
+
+
+## Example: explain_certificate_file
+
+<!-- NOTEBOOK:examples_explain_certificate_file:BEGIN -->
+<details><summary>Example: explain_certificate_file (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/explain_certificate_file.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/explain_certificate_file.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/explain_certificate_file.ipynb)
+
+# Example: explain_certificate_file
+
+
+
+```python
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from examples.certificate_card import render_markdown_card  # reuse
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Explain an existing certificate JSON as a Markdown card.")
+    ap.add_argument("--input", type=Path, required=True, help="Path to certificate JSON or JSONL (uses first line)")
+    args = ap.parse_args()
+
+    p = args.input
+    text = p.read_text(encoding="utf-8")
+    if p.suffix.lower() == ".jsonl":
+        line = text.splitlines()[0]
+        data = json.loads(line)
+    else:
+        data = json.loads(text)
+    print(render_markdown_card(data))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_explain_certificate_file:END -->
+
+
+
+## Example: bridge_demo
+
+<!-- NOTEBOOK:examples_bridge_demo:BEGIN -->
+<details><summary>Example: bridge_demo (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/bridge_demo.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/bridge_demo.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/bridge_demo.ipynb)
+
+# Example: bridge_demo
+
+
+
+```python
+# Demo file for the Python-LaTeX bridge.
+
+
+def calculate_gravity(mass1, mass2, distance):
+    """A simple function to demonstrate the bridge."""
+    # BRIDGEBLOCK_START demo-concept-1
+    G = 6.67430e-11  # Gravitational constant
+    force = (G * mass1 * mass2) / (distance**2)
+    return force
+    # BRIDGEBLOCK_END demo-concept-1
+
+
+if __name__ == "__main__":
+    f = calculate_gravity(100, 200, 10)
+    print(f"Calculated force: {f}")
+
+```
+
+
+</details>
+<!-- NOTEBOOK:examples_bridge_demo:END -->

@@ -1,9 +1,6 @@
 ﻿# Examples: Learning by Doing
 
 
-# Examples: Learning by Doing
-
-
 
 
 > **Quick-Scan Infobox**  

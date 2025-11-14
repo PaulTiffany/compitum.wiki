@@ -71,6 +71,7 @@ print(decision.certificate.to_json(indent=2))
 <!-- NOTEBOOK:auto_home_1:END -->
 
 
+
 ### Expected output (trimmed)
 
 ```json

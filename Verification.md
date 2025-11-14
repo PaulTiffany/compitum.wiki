@@ -54,6 +54,7 @@ def test_feas_slack_nonneg(utilities):
 <!-- NOTEBOOK:auto_verification_1:END -->
 
 
+
 *Pro Tip:* Run targeted: `pytest -m invariants --cov=src/compitum --cov-report=term-missing`—spots gaps.
 
 </details>

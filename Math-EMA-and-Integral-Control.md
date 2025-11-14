@@ -190,6 +190,7 @@ for d in [0.2, 0.3, 0.1, 0.25, 0.22, 0.28, 0.15]:
 <!-- NOTEBOOK:auto_math_ema_and_integral_control_1:END -->
 
 
+
 *Expected Output*:  
 ```
 Signal | Smoothed | Integral | Radius

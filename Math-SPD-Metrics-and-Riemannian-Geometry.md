@@ -282,6 +282,7 @@ print(f"Fitted M condition number: {metric_fitted.condition_number():.2e}")
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_1:END -->
 
 
+
 **Expected Output:**
 
 ```
@@ -640,6 +641,7 @@ print(f"Midpoint eigenvalues: {np.linalg.eigvalsh(M_mid)}")
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_2:END -->
 
 
+
 **Expected Output:**
 ```
 Midpoint eigenvalues: [1.    1.414 1.732 2.    2.236]
@@ -679,6 +681,7 @@ print(f"Mean trace: {np.trace(mean_M):.3f}")
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_3:END -->
+
 
 
 **Expected Output:**
@@ -908,6 +911,7 @@ print("Visualization code ready (uncomment to display plots)")
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_4:END -->
 
 
+
 ### Example 2: Essay Clustering with SPD Metrics
 
 Apply SPD metrics to educational content analysis:
@@ -1008,6 +1012,7 @@ print(f"Metric condition number: {results['condition_number']:.2e}")
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_5:END -->
+
 
 
 **Expected Output:**

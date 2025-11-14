@@ -287,6 +287,7 @@ print(f"  rho < 0.1: Poor (reject and shrink)")
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_1:END -->
 
 
+
 **Expected Output:**  
 ```
 Trust Region Step Results
@@ -733,6 +734,7 @@ param_grid = {
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_2:END -->
 
 
+
 Limitation: Grid search is exhaustive; consider Bayesian optimization for high-dimensional parameter spaces.
 
 ### Validation Checklist
@@ -962,6 +964,7 @@ def dogleg_step(g: np.ndarray, B: np.ndarray, Delta: float) -> np.ndarray:
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_3:END -->
 
 
+
 ### Region of Attraction Analysis
 
 Trust regions implicitly define regions of attraction through adaptive step sizes.
@@ -1150,6 +1153,7 @@ def diagnose_negative_rho(g, B, Delta, f, x):
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_4:END -->
 
 
+
 </details>
 
 <details>
@@ -1224,6 +1228,7 @@ def stochastic_trust_step(g_noisy, B, Delta, ema_alpha=0.2):
 ```
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_5:END -->
+
 
 
 </details>

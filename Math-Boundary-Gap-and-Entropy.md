@@ -240,6 +240,7 @@ if __name__ == "__main__":
 <!-- NOTEBOOK:auto_math_boundary_gap_and_entropy_1:END -->
 
 
+
 *Note: Outputs vary with inputs; flag true on tie due to gap=0.05 and entropy>1.0 threshold.*
 
 Limitation: Computation assumes numpy/scipy; high k increases time—cap at 10 for efficiency.

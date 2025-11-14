@@ -28,7 +28,7 @@ From the repository root, install Jupyter and Compitum in editable mode (once pe
 ```bash
 # Windows (PowerShell)
 python -m venv .venv
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install jupyter
 pip install -e .
@@ -64,3 +64,4 @@ print('Compitum modules:', compitum.__all__)
 
 
 <!-- NOTEBOOK:getting_started:END -->
+

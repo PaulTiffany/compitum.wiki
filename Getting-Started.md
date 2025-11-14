@@ -47,6 +47,17 @@ subprocess.run([sys.executable, '-m', 'pip', '--version'], check=False)
 
 ```
 
+    3.10.19 (main, Oct 10 2025, 01:01:37) [GCC 13.3.0]
+    pip 25.3 from /opt/hostedtoolcache/Python/3.10.19/x64/lib/python3.10/site-packages/pip (python 3.10)
+
+
+
+
+
+    CompletedProcess(args=['/opt/hostedtoolcache/Python/3.10.19/x64/bin/python', '-m', 'pip', '--version'], returncode=0)
+
+
+
 
 ```python
 # Minimal Compitum import and version check
@@ -56,6 +67,10 @@ print('Compitum modules:', compitum.__all__)
 
 ```
 
+    Compitum version: 0.1.1
+    Compitum modules: ['router', 'metric', 'constraints', 'coherence', 'boundary', 'control', 'energy']
+
+
 ## Next Steps
 
 - Explore API docs in `src/compitum/`.
@@ -64,5 +79,6 @@ print('Compitum modules:', compitum.__all__)
 
 
 <!-- NOTEBOOK:getting_started:END -->
+
 
 

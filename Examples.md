@@ -262,11 +262,16 @@ print('Modules:', sorted(compitum.__all__))
 
 ```
 
+    Compitum version: 0.1.1
+    Modules: ['boundary', 'coherence', 'constraints', 'control', 'energy', 'metric', 'router']
+
+
 ## Scripts you can run locally
 
 - examples/: curated examples that exercise router components.
 - Use `pip install -e .` in your venv before running.
 
 <!-- NOTEBOOK:examples_tour:END -->
+
 
 

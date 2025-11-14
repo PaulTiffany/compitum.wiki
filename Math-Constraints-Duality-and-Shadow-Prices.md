@@ -408,6 +408,7 @@ Shadow Prices: {shadows['shadow_prices']}")
 
 
 
+
 *Expected Output*:  
 ```
 Feasible point: [0.5 0.5]
@@ -923,6 +924,7 @@ def check_constraint_qualification(A: np.ndarray, x: np.ndarray, b: np.ndarray) 
 
 
 
+
 *Expected Output*:  
 <!-- NOTEBOOK:auto_math_constraints_duality_and_shadow_prices_3:BEGIN -->
 [Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Constraints-Duality-and-Shadow-Prices/auto_math_constraints_duality_and_shadow_prices_3.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/wiki_snippets/Math-Constraints-Duality-and-Shadow-Prices/auto_math_constraints_duality_and_shadow_prices_3.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/wiki_snippets/Math-Constraints-Duality-and-Shadow-Prices/auto_math_constraints_duality_and_shadow_prices_3.ipynb)
@@ -939,6 +941,7 @@ check_constraint_qualification(A, x_opt, b)
 ```
 
 <!-- NOTEBOOK:auto_math_constraints_duality_and_shadow_prices_3:END -->
+
 
 
 
@@ -1005,6 +1008,7 @@ plot_shadow_heatmap(shadows, names)
 
 
 
+
 *Expected Output*: PNG with heatmap, red high, green low; print confirms save. Limitation: Random for demo; use traces.
 
 ### 2. Constraint Binding Analysis
@@ -1045,6 +1049,7 @@ plot_constraint_landscape(A, b, [x0, x_feas, x_opt], ['Cost', 'Time'])
 ```
 
 <!-- NOTEBOOK:auto_math_constraints_duality_and_shadow_prices_5:END -->
+
 
 
 

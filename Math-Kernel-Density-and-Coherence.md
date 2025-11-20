@@ -394,6 +394,7 @@ print(f"  < -3.0: Low (off-manifold)")
 
 
 
+
 **Expected Output:**  
 ```
 Coherence Analysis
@@ -739,6 +740,7 @@ print(f"Optimal h = {h_opt:.3f}")
 
 
 
+
 **Expected Output:**  
 ```
 Optimal h = 0.123
@@ -880,6 +882,7 @@ est, pca = fit_kde_with_pca(traces_high_dim, M_high_dim, n_components=5)
 ```
 
 <!-- NOTEBOOK:auto_math_kernel_density_and_coherence_3:END -->
+
 
 
 

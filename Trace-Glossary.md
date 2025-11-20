@@ -85,6 +85,7 @@ print(decode_trace('examples/trace.example.json'))
 
 
 
+
 *Pro Tip:* Validate schema: `pydantic` model on cert—flags missing 'timestamp'.
 
 </details>

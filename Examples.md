@@ -58,6 +58,10 @@ Caption: Example categories with a single index node. Alt text: Nodes for Quicks
 ## Examples Tour Notebook (optional)
 
 <!-- NOTEBOOK:examples_tour:BEGIN -->
+<details><summary>Examples Tour (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/Examples_Tour.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/Examples_Tour.ipynb)
+
 # Examples Tour (lightweight)
 
 This notebook accompanies the wiki Examples page with a safe, CI-friendly tour.
@@ -80,13 +84,20 @@ print('Modules:', sorted(compitum.__all__))
 - examples/: curated examples that exercise router components.
 - Use `pip install -e .` in your venv before running.
 
+
+</details>
 <!-- NOTEBOOK:examples_tour:END -->
+
 
 ---
 
 ### Quickstart: Your First Route
 
 <!-- NOTEBOOK:examples_demo_route:BEGIN -->
+<details><summary>Example: demo_route (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/demo_route.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/demo_route.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/demo_route.ipynb)
+
 # Example: demo_route
 
 
@@ -142,7 +153,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_demo_route:END -->
+
 
 Script: `examples/demo_route.py`  
 Time: 30 seconds  
@@ -169,6 +183,10 @@ This output provides direct feedback: check slack values for feasibility, shadow
 ### Certificate Cards: Human-Readable Summaries
 
 <!-- NOTEBOOK:examples_certificate_card:BEGIN -->
+<details><summary>Example: certificate_card (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/certificate_card.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/certificate_card.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/certificate_card.ipynb)
+
 # Example: certificate_card
 
 
@@ -239,7 +257,8 @@ def render_markdown_card(data: Dict[str, Any]) -> str:
     comps = data.get("utility_components", {})
     comps_sorted = sorted(comps.items(), key=lambda kv: abs(kv[1]), reverse=True)
     lines = []
-    lines.append(f"# Certificate Card\n")
+    lines.append(f"# Certificate Card
+")
     lines.append(f"- Model: `{data.get('model')}`")
     lines.append(f"- Utility: {data.get('utility'):.4f}")
     if comps_sorted:
@@ -263,7 +282,9 @@ def render_markdown_card(data: Dict[str, Any]) -> str:
     if d:
         tr = d.get("trust_radius")
         lines.append(f"- Trust radius: {tr}")
-    return "\n".join(lines) + "\n"
+    return "
+".join(lines) + "
+"
 
 
 def main() -> int:
@@ -287,7 +308,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_certificate_card:END -->
+
 
 Script: `examples/certificate_card.py`  
 Time: 1 minute  
@@ -323,6 +347,10 @@ Limitation: Assumes a single certificate; for batches, chain with batch scripts.
 ### Geometry Sanity Check: Does Distance Mean Anything?
 
 <!-- NOTEBOOK:examples_synth_bench:BEGIN -->
+<details><summary>Example: synth_bench (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/synth_bench.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/synth_bench.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/synth_bench.ipynb)
+
 # Example: synth_bench
 
 
@@ -370,7 +398,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_synth_bench:END -->
+
 
 Script: `examples/synth_bench.py`  
 Time: 2 minutes  
@@ -390,6 +421,10 @@ This measures average distances in synthetic clusters (math vs. code prompts). I
 ### Pedagogy Demo: Practice Improves Evidence
 
 <!-- NOTEBOOK:examples_pedagogy_control_of_error:BEGIN -->
+<details><summary>Example: pedagogy_control_of_error (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/pedagogy_control_of_error.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/pedagogy_control_of_error.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/pedagogy_control_of_error.ipynb)
+
 # Example: pedagogy_control_of_error
 
 
@@ -476,14 +511,16 @@ def main() -> None:
     D = next(iter(router.metric_map.values())).D
     emb = np.zeros(D, dtype=np.float32)
 
-    print("\nBefore practice:")
+    print("
+Before practice:")
     cert0 = router.route("Prove AM-GM.", embedding=emb).to_json()
     explain(cert0)
     u0 = json.loads(cert0)["utility"]
     ev0 = json.loads(cert0)["utility_components"]["evidence"]
     winner = json.loads(cert0)["model"]
 
-    print("\nSimulating practice near the winner in whitened space...")
+    print("
+Simulating practice near the winner in whitened space...")
     met = router.metric_map[winner]
     W = met.W if met.W is not None else met._update_cholesky()
     xw = W @ (emb - router.models[winner].center)
@@ -492,14 +529,17 @@ def main() -> None:
         noise = rng.normal(0.0, 0.05, size=xw.shape)
         router.coherence.update(winner, xw + noise, success=1.0)
 
-    print("\nAfter practice:")
+    print("
+After practice:")
     cert1 = router.route("Prove AM-GM.", embedding=emb).to_json()
     explain(cert1)
     u1 = json.loads(cert1)["utility"]
     ev1 = json.loads(cert1)["utility_components"]["evidence"]
-    print(f"\nDeltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
+    print(f"
+Deltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
 
-    print("\nPrepared environment (region=US -> JP -> US):")
+    print("
+Prepared environment (region=US -> JP -> US):")
     cUS = router.route("any", context={"region": "US"}, embedding=emb)
     cJP = router.route("any", context={"region": "JP"}, embedding=emb)
     print("US feasible:", json.loads(cUS.to_json())["constraints"]["feasible"], ", JP feasible:", json.loads(cJP.to_json())["constraints"]["feasible"])
@@ -511,7 +551,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_pedagogy_control_of_error:END -->
+
 
 Script: `examples/pedagogy_control_of_error.py`  
 Time: 3 minutes  
@@ -547,6 +590,10 @@ Montessori parallel: as with cylinder blocks, initial mismatches (low coherence)
 ### Batch Routing: Process Multiple Queries Efficiently
 
 <!-- NOTEBOOK:examples_batch_route_demo:BEGIN -->
+<details><summary>Example: batch_route_demo (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/batch_route_demo.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/batch_route_demo.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/batch_route_demo.ipynb)
+
 # Example: batch_route_demo
 
 
@@ -640,7 +687,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_batch_route_demo:END -->
+
 
 Script: `examples/batch_route_demo.py`  
 Time: 1 minute  
@@ -659,6 +709,10 @@ Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot 
 ### Explain Saved Certificates
 
 <!-- NOTEBOOK:examples_explain_certificate_file:BEGIN -->
+<details><summary>Example: explain_certificate_file (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/explain_certificate_file.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/explain_certificate_file.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/explain_certificate_file.ipynb)
+
 # Example: explain_certificate_file
 
 
@@ -695,7 +749,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_explain_certificate_file:END -->
+
 
 Script: `examples/explain_certificate_file.py`  
 Time: 30 seconds  
@@ -714,6 +771,10 @@ Expected Output: Markdown cards for each entry, like the single-card example abo
 ### Bridge Demo: Code-Documentation Sync
 
 <!-- NOTEBOOK:examples_bridge_demo:BEGIN -->
+<details><summary>Example: bridge_demo (rendered)</summary>
+
+[Open on GitHub](https://github.com/PaulTiffany/compitum/blob/main/notebooks/examples/bridge_demo.ipynb) | [Open in nbviewer](https://nbviewer.org/github/PaulTiffany/compitum/blob/main/notebooks/examples/bridge_demo.ipynb) | [Launch in Binder](https://mybinder.org/v2/gh/PaulTiffany/compitum/main?labpath=notebooks/examples/bridge_demo.ipynb)
+
 # Example: bridge_demo
 
 
@@ -737,7 +798,10 @@ if __name__ == "__main__":
 
 ```
 
+
+</details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 
 Files: `examples/bridge_demo.py`, `examples/bridge_demo.tex`  
 Time: 2 minutes  

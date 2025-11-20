@@ -89,6 +89,7 @@ print('Modules:', sorted(compitum.__all__))
 <!-- NOTEBOOK:examples_tour:END -->
 
 
+
 ---
 
 ### Quickstart: Your First Route
@@ -156,6 +157,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_demo_route:END -->
+
 
 
 Script: `examples/demo_route.py`  
@@ -313,6 +315,7 @@ if __name__ == "__main__":
 <!-- NOTEBOOK:examples_certificate_card:END -->
 
 
+
 Script: `examples/certificate_card.py`  
 Time: 1 minute  
 Concept: Format certificate details for quick review.
@@ -401,6 +404,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_synth_bench:END -->
+
 
 
 Script: `examples/synth_bench.py`  
@@ -556,6 +560,7 @@ if __name__ == "__main__":
 <!-- NOTEBOOK:examples_pedagogy_control_of_error:END -->
 
 
+
 Script: `examples/pedagogy_control_of_error.py`  
 Time: 3 minutes  
 Concept: Show how repeated use strengthens coherence.
@@ -692,6 +697,7 @@ if __name__ == "__main__":
 <!-- NOTEBOOK:examples_batch_route_demo:END -->
 
 
+
 Script: `examples/batch_route_demo.py`  
 Time: 1 minute  
 Concept: Handle groups of prompts at once.
@@ -754,6 +760,7 @@ if __name__ == "__main__":
 <!-- NOTEBOOK:examples_explain_certificate_file:END -->
 
 
+
 Script: `examples/explain_certificate_file.py`  
 Time: 30 seconds  
 Concept: Review stored JSON/JSONL files.
@@ -801,6 +808,7 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
+
 
 
 Files: `examples/bridge_demo.py`, `examples/bridge_demo.tex`  

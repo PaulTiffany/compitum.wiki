@@ -189,6 +189,7 @@ print(conformal_quantiles(res, 0.05))  # ~0.2 for 95% width
 
 
 
+
 **Expected Output:**
 ```
 [0.85, 0.45, 0.75]

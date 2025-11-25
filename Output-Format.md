@@ -92,6 +92,7 @@ print(audit_cert('trace.json'))  # Expand to file
 
 
 
+
 *Pro Tip:* Schema enforce: Use `jsonschema` on traces—flags missing 'pgd_signature'.
 
 </details>

@@ -22,7 +22,8 @@ def dogleg_step(g: np.ndarray, B: np.ndarray, Delta: float) -> np.ndarray:
     if g_B_g <= 0:
         tau = 1.0
     else:
-        tau = min(g_norm_sq**3 / (Delta * g_B_g), 1.0)
+        # Nocedal & Wright (2006) eq. 4.12: ||g||^3 == (g@g)**1.5, NOT (g@g)**3
+        tau = min(g_norm_sq**1.5 / (Delta * g_B_g), 1.0)
     
     p_C = -tau * (Delta / np.sqrt(g_norm_sq)) * g
     

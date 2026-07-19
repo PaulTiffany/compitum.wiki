@@ -310,6 +310,7 @@ print(f"  rho < 0.1: Poor (reject and shrink)")
 
 
 
+
 **Expected Output:**  
 ```
 Trust Region Step Results
@@ -779,6 +780,7 @@ param_grid = {
 
 
 
+
 Limitation: Grid search is exhaustive; consider Bayesian optimization for high-dimensional parameter spaces.
 
 ### Validation Checklist
@@ -973,7 +975,8 @@ def dogleg_step(g: np.ndarray, B: np.ndarray, Delta: float) -> np.ndarray:
     if g_B_g <= 0:
         tau = 1.0
     else:
-        tau = min(g_norm_sq**3 / (Delta * g_B_g), 1.0)
+        # Nocedal & Wright (2006) eq. 4.12: ||g||^3 == (g@g)**1.5, NOT (g@g)**3
+        tau = min(g_norm_sq**1.5 / (Delta * g_B_g), 1.0)
     
     p_C = -tau * (Delta / np.sqrt(g_norm_sq)) * g
     
@@ -1006,6 +1009,7 @@ def dogleg_step(g: np.ndarray, B: np.ndarray, Delta: float) -> np.ndarray:
 ```
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_3:END -->
+
 
 
 
@@ -1242,6 +1246,7 @@ def diagnose_negative_rho(g, B, Delta, f, x):
 
 
 
+
 </details>
 
 <details>
@@ -1316,6 +1321,7 @@ def stochastic_trust_step(g_noisy, B, Delta, ema_alpha=0.2):
 ```
 
 <!-- NOTEBOOK:auto_math_trust_regions_and_optimization_5:END -->
+
 
 
 

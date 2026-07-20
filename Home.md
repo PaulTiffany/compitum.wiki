@@ -56,32 +56,6 @@ This wiki teaches the ideas and how to use them, one page at a time.
 ```
 
 <!-- NOTEBOOK:auto_home_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### Expected output (trimmed)
 
 ```json

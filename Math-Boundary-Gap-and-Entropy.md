@@ -172,98 +172,26 @@ sequenceDiagram
 
 
 ```python
-import numpy as np
-from scipy.special import softmax, entr
+from compitum.boundary import BoundaryAnalyzer
 
-def boundary_flag(
-    utilities: np.ndarray,
-    unc_winner: float,
-    delta_gap: float = 0.05,
-    delta_h: float = 1.0,
-    tau: float = 1.0
-) -> dict:
-    """
-    Detect boundaries using gap and entropy.
-    
-    Args:
-        utilities: Descending sorted utilities.
-        unc_winner: Top candidate uncertainty.
-        delta_gap: Gap limit (default 0.05).
-        delta_h: Entropy limit in nats (default 1.0).
-        tau: Softmax temperature (default 1.0).
-    
-    Returns:
-        Dict with gap, entropy, flag, reason.
-    """
-    gap = utilities[0] - utilities[1] if len(utilities) > 1 else float('inf')
-    p = softmax(tau * utilities)
-    H = np.sum(entr(p))
-    is_boundary = (gap < delta_gap) and (H > delta_h or unc_winner > 0.1)
-    reason = "clear"
-    if is_boundary:
-        if H > delta_h and unc_winner > 0.1:
-            reason = "high_entropy_high_uncertainty"
-        elif H > delta_h:
-            reason = "high_entropy"
-        else:
-            reason = "high_uncertainty"
-    return {
-        "gap": float(gap),
-        "entropy": float(H),
-        "unc_winner": float(unc_winner),
-        "flag": bool(is_boundary),
-        "reason": reason,
-        "metadata": {
-            "tau": tau,
-            "delta_gap": delta_gap,
-            "delta_h": delta_h,
-            "n_candidates": len(utilities)
-        }
-    }
+ba = BoundaryAnalyzer()  # gap_threshold=0.05, entropy_threshold=0.65, sigma_threshold=0.12
 
-# Examples
-if __name__ == "__main__":
-    U_tie = np.array([0.80, 0.75, 0.60])
-    print("Tie:", boundary_flag(U_tie, unc_winner=0.05))
-    # Output: {'gap': 0.05, 'entropy': 1.02, 'unc_winner': 0.05, 'flag': True, 'reason': 'high_entropy', ...}
-    
-    U_clear = np.array([0.95, 0.60, 0.50])
-    print("Clear:", boundary_flag(U_clear, unc_winner=0.02))
-    # Output: {'gap': 0.35, 'entropy': 0.41, 'unc_winner': 0.02, 'flag': False, 'reason': 'clear', ...}
-    
-    U_uncertain = np.array([0.85, 0.80, 0.65])
-    print("Uncertain:", boundary_flag(U_uncertain, unc_winner=0.15))
-    # Output: {'gap': 0.05, 'entropy': 0.95, 'unc_winner': 0.15, 'flag': True, 'reason': 'high_uncertainty', ...}
+# utilities and per-model uncertainty (sigma) are keyed by model name
+U_tie = {"m1": 0.80, "m2": 0.75, "m3": 0.60}
+sig_tie = {"m1": 0.15}
+print("Tie:", ba.analyze(U_tie, sig_tie))
+
+U_clear = {"m1": 0.95, "m2": 0.60, "m3": 0.50}
+sig_clear = {"m1": 0.02}
+print("Clear:", ba.analyze(U_clear, sig_clear))
+
+U_gap_low_sigma = {"m1": 0.85, "m2": 0.80, "m3": 0.65}
+sig_low = {"m1": 0.05}
+print("Gap+entropy present, sigma too low:", ba.analyze(U_gap_low_sigma, sig_low))
 
 ```
 
 <!-- NOTEBOOK:auto_math_boundary_gap_and_entropy_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 *Note: Outputs vary with inputs; flag true on tie due to gap=0.05 and entropy>1.0 threshold.*
 
 Limitation: Computation assumes numpy/scipy; high k increases time—cap at 10 for efficiency.

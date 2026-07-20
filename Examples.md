@@ -87,18 +87,6 @@ print('Modules:', sorted(compitum.__all__))
 
 </details>
 <!-- NOTEBOOK:examples_tour:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 ---
 
 ### Quickstart: Your First Route
@@ -166,18 +154,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_demo_route:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Script: `examples/demo_route.py`  
 Time: 30 seconds  
 Concept: Full routing process, from prompt to certificate.
@@ -277,8 +253,7 @@ def render_markdown_card(data: Dict[str, Any]) -> str:
     comps = data.get("utility_components", {})
     comps_sorted = sorted(comps.items(), key=lambda kv: abs(kv[1]), reverse=True)
     lines = []
-    lines.append(f"# Certificate Card
-")
+    lines.append(f"# Certificate Card\n")
     lines.append(f"- Model: `{data.get('model')}`")
     lines.append(f"- Utility: {data.get('utility'):.4f}")
     if comps_sorted:
@@ -302,9 +277,7 @@ def render_markdown_card(data: Dict[str, Any]) -> str:
     if d:
         tr = d.get("trust_radius")
         lines.append(f"- Trust radius: {tr}")
-    return "
-".join(lines) + "
-"
+    return "\n".join(lines) + "\n"
 
 
 def main() -> int:
@@ -331,18 +304,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_certificate_card:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Script: `examples/certificate_card.py`  
 Time: 1 minute  
 Concept: Format certificate details for quick review.
@@ -431,18 +392,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_synth_bench:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Script: `examples/synth_bench.py`  
 Time: 2 minutes  
 Concept: Test if the SPD metric distinguishes prompt types.
@@ -551,16 +500,14 @@ def main() -> None:
     D = next(iter(router.metric_map.values())).D
     emb = np.zeros(D, dtype=np.float32)
 
-    print("
-Before practice:")
+    print("\nBefore practice:")
     cert0 = router.route("Prove AM-GM.", embedding=emb).to_json()
     explain(cert0)
     u0 = json.loads(cert0)["utility"]
     ev0 = json.loads(cert0)["utility_components"]["evidence"]
     winner = json.loads(cert0)["model"]
 
-    print("
-Simulating practice near the winner in whitened space...")
+    print("\nSimulating practice near the winner in whitened space...")
     met = router.metric_map[winner]
     W = met.W if met.W is not None else met._update_cholesky()
     xw = W @ (emb - router.models[winner].center)
@@ -569,17 +516,14 @@ Simulating practice near the winner in whitened space...")
         noise = rng.normal(0.0, 0.05, size=xw.shape)
         router.coherence.update(winner, xw + noise, success=1.0)
 
-    print("
-After practice:")
+    print("\nAfter practice:")
     cert1 = router.route("Prove AM-GM.", embedding=emb).to_json()
     explain(cert1)
     u1 = json.loads(cert1)["utility"]
     ev1 = json.loads(cert1)["utility_components"]["evidence"]
-    print(f"
-Deltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
+    print(f"\nDeltas: Δevidence={ev1 - ev0:+.4f}, Δutility={u1 - u0:+.4f}")
 
-    print("
-Prepared environment (region=US -> JP -> US):")
+    print("\nPrepared environment (region=US -> JP -> US):")
     cUS = router.route("any", context={"region": "US"}, embedding=emb)
     cJP = router.route("any", context={"region": "JP"}, embedding=emb)
     print("US feasible:", json.loads(cUS.to_json())["constraints"]["feasible"], ", JP feasible:", json.loads(cJP.to_json())["constraints"]["feasible"])
@@ -594,18 +538,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_pedagogy_control_of_error:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Script: `examples/pedagogy_control_of_error.py`  
 Time: 3 minutes  
 Concept: Show how repeated use strengthens coherence.
@@ -740,18 +672,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_batch_route_demo:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Script: `examples/batch_route_demo.py`  
 Time: 1 minute  
 Concept: Handle groups of prompts at once.
@@ -812,18 +732,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_explain_certificate_file:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Script: `examples/explain_certificate_file.py`  
 Time: 30 seconds  
 Concept: Review stored JSON/JSONL files.
@@ -871,18 +779,6 @@ if __name__ == "__main__":
 
 </details>
 <!-- NOTEBOOK:examples_bridge_demo:END -->
-
-
-
-
-
-
-
-
-
-
-
-
 Files: `examples/bridge_demo.py`, `examples/bridge_demo.tex`  
 Time: 2 minutes  
 Concept: Ensure code aligns with documentation.

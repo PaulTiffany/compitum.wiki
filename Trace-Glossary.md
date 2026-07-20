@@ -70,32 +70,6 @@ print(decode_trace('examples/trace.example.json'))
 ```
 
 <!-- NOTEBOOK:auto_trace_glossary_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 *Pro Tip:* Validate schema: `pydantic` model on cert—flags missing 'timestamp'.
 
 </details>

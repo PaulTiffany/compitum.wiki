@@ -3,6 +3,8 @@
 
 
 ```python
+import numpy as np
+
 def select_lyapunov(state, V_functions):
     """
     Choose Lyapunov function with smallest value.

@@ -173,97 +173,24 @@ graph TD
 
 
 ```python
-import numpy as np
-from typing import Tuple, Optional
+from compitum.control import LyapunovController
 
-class LyapunovController:
-    """
-    SRMF Controller with Lyapunov-based gating.
-    
-    Implements discrete Lyapunov stability checks to ensure
-    non-increasing free energy along trajectories.
-    """
-    
-    def __init__(
-        self,
-        initial_radius: float = 1.0,
-        shrink_factor: float = 0.5,
-        expand_factor: float = 1.1,
-        ema_alpha: float = 0.2,
-        threshold: float = 0.0
-    ):
-        """
-        Initialize Lyapunov controller.
-        
-        Args:
-            initial_radius: Starting trust radius.
-            shrink_factor: Multiplier on violation (beta).
-            expand_factor: Multiplier on success (alpha).
-            ema_alpha: Exponential moving average weight (lambda).
-            threshold: Tolerance for delta-V acceptance.
-        """
-        self.r_t = initial_radius
-        self.beta = shrink_factor
-        self.alpha = expand_factor
-        self.lambda_ema = ema_alpha
-        self.threshold = threshold
-        self.delta_ema = 0.0
-        self.history = []
-    
-    def lyapunov_gate(
-        self, 
-        E_t: float, 
-        E_tp1: float
-    ) -> Tuple[float, bool, dict]:
-        """
-        Gate update based on Lyapunov criterion.
-        
-        Args:
-            E_t: Current free energy (Lyapunov function value).
-            E_tp1: Proposed free energy after update.
-            
-        Returns:
-            Tuple of (new_radius, accept_flag, metrics_dict).
-        """
-        delta_V = E_tp1 - E_t
-        
-        # Update EMA for smoothed drift signal
-        self.delta_ema = (
-            self.lambda_ema * delta_V + 
-            (1 - self.lambda_ema) * self.delta_ema
-        )
-        
-        # Gate decision
-        if delta_V > self.threshold:
-            # Violation: energy increase detected
-            r_new = self.r_t * self.beta
-            accept = False
-            status = "REJECT"
-        else:
-            # Safe: energy decrease or stable
-            r_new = min(self.r_t * self.alpha, 2.0)  # Cap expansion at 2x initial
-            accept = True
-            status = "ACCEPT"
-        
-        # Update trust radius with floor
-        self.r_t = max(r_new, 0.01)  # Floor at 1% of initial
-        
-        # Log metrics
-        metrics = {
-            "delta_V": delta_V,
-            "delta_ema": self.delta_ema,
-            "radius": self.r_t,
-            "status": status,
-            "threshold": self.threshold
-        }
-        self.history.append(metrics)
-        
-        return self.r_t, accept, metrics
+# The REAL constructor is (kappa: float = 0.1, r0: float = 1.0,
+# integral_gain: float = 0.005) -- there is no initial_radius/shrink_factor/
+# expand_factor/ema_alpha/threshold parameterization, and there is NO
+# lyapunov_gate() method that vetoes an update based on the sign of a raw
+# delta-V. The real update() method takes a non-negative drift observation
+# `d_star` plus a `grad_norm`, and always returns (eta_cap, status_dict) --
+# it never accepts/rejects anything itself. It maintains an EMA of the
+# drift (`drift_ema`) and an integral term (`drift_integral`), and adjusts
+# `trust_radius` by a conditional *0.8/*1.1 multiplier plus a linear
+# integral-gain subtraction (see control.py) -- not a delta-V accept/reject
+# gate. The "gate" framing below is illustrative bookkeeping built on top
+# of the real controller, not a literal transcription of control.py.
 
-# Example: Trajectory Validation
 def validate_trajectory():
-    """Demonstrate Lyapunov gating on a noisy descent trajectory."""
-    
+    """Walk the real LyapunovController through a noisy energy trajectory."""
+
     # Simulated free energy trajectory with noise
     E_trajectory = [
         1.00,  # Initial state
@@ -273,48 +200,41 @@ def validate_trajectory():
         0.50,  # Recovery descent
         0.55,  # Another violation
         0.40,  # Strong descent
-        0.35   # Convergence
+        0.35,  # Convergence
     ]
-    
-    controller = LyapunovController(
-        initial_radius=1.0,
-        shrink_factor=0.5,
-        expand_factor=1.05,
-        ema_alpha=0.3
-    )
-    
+
+    controller = LyapunovController(kappa=0.1, r0=1.0, integral_gain=0.005)
+
     print("=" * 60)
-    print("Lyapunov Trajectory Validation")
+    print("LyapunovController Trajectory Walkthrough")
     print("=" * 60)
-    
+
     for t in range(1, len(E_trajectory)):
-        E_t = E_trajectory[t-1]
+        E_t = E_trajectory[t - 1]
         E_tp1 = E_trajectory[t]
-        
-        r_new, accepted, metrics = controller.lyapunov_gate(E_t, E_tp1)
-        
-        symbol = "✓" if accepted else "✗"
-        print(f"
-Step {t}: {symbol} {metrics['status']}")
-        print(f"  E_t={E_t:.3f} → E_t+1={E_tp1:.3f}")
-        print(f"  ΔV={metrics['delta_V']:+.3f} (EMA: {metrics['delta_ema']:+.3f})")
-        print(f"  Trust Radius: r={metrics['radius']:.3f}")
-    
-    print("
-" + "=" * 60)
+        delta_V = E_tp1 - E_t
+
+        # d_star is fed as the non-negative drift magnitude (the real API
+        # expects a distance-like, non-negative quantity); grad_norm is
+        # held fixed here for illustration.
+        d_star = max(delta_V, 0.0)
+        grad_norm = 1.0
+        eta_cap, status = controller.update(d_star, grad_norm)
+
+        direction = "energy up" if delta_V > 0 else "energy down"
+        print(f"\nStep {t}: {direction}")
+        print(f"  E_t={E_t:.3f} -> E_t+1={E_tp1:.3f}, delta_V={delta_V:+.3f}")
+        print(
+            f"  eta_cap={eta_cap:.4f}, trust_radius={status['trust_radius']:.4f}, "
+            f"drift_ema={status['drift_ema']:.4f}"
+        )
+
+    print("\n" + "=" * 60)
     print("Summary Statistics")
     print("=" * 60)
-    
-    accepts = sum(1 for h in controller.history if h['status'] == 'ACCEPT')
-    rejects = len(controller.history) - accepts
-    final_radius = controller.history[-1]['radius']
-    
-    print(f"Accepted: {accepts}/{len(controller.history)} "
-          f"({100*accepts/len(controller.history):.1f}%)")
-    print(f"Rejected: {rejects}/{len(controller.history)} "
-          f"({100*rejects/len(controller.history):.1f}%)")
-    print(f"Final Radius: {final_radius:.3f}")
-    print(f"Final EMA Drift: {controller.delta_ema:+.4f}")
+    print(f"Final trust_radius: {controller.trust_radius:.4f}")
+    print(f"Final drift_ema: {controller.drift_ema:.4f}")
+    print(f"Final drift_integral: {controller.drift_integral:.4f}")
 
 if __name__ == "__main__":
     validate_trajectory()
@@ -322,32 +242,6 @@ if __name__ == "__main__":
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 
 ```
@@ -584,76 +478,58 @@ Limitation: Table covers standard cases; log unique situations for debugging.
 
 
 ```python
+from compitum.control import LyapunovController
+
+# The real LyapunovController has no shrink_factor/expand_factor to tune --
+# those multipliers (*0.8 to shrink, *1.1 to expand) are hardcoded inside
+# update(). The genuinely tunable constructor params are kappa and
+# integral_gain. There is also no lyapunov_gate()/accept-reject return value;
+# update() always executes and returns (eta_cap, status_dict). This adapts
+# the "auto-tune" idea to something the real API actually supports: search
+# for (kappa, integral_gain) that keep trust_radius inside a target band
+# across a noisy trajectory, instead of hunting for a fake acceptance rate.
+
+
 def auto_tune_factors(trajectory_data):
-    """
-    Find optimal beta and alpha from historical data.
-    
+    """Find (kappa, integral_gain) that keep trust_radius within [0.5, 3.0]
+    for the largest fraction of steps.
+
     Args:
         trajectory_data: List of (E_t, E_tp1) tuples.
-    
+
     Returns:
-        Tuple of (best_beta, best_alpha, acceptance_rate).
+        Tuple of (best_kappa, best_integral_gain, in_band_rate).
     """
-    best_acceptance = 0
+    best_rate = 0.0
     best_params = None
-    
-    for beta in [0.3, 0.5, 0.7, 0.9]:
-        for alpha in [1.01, 1.05, 1.1, 1.2]:
-            controller = LyapunovController(
-                shrink_factor=beta,
-                expand_factor=alpha
-            )
-            
-            accepts = 0
+
+    for kappa in [0.05, 0.1, 0.2, 0.3]:
+        for integral_gain in [0.001, 0.005, 0.01, 0.02]:
+            controller = LyapunovController(kappa=kappa, r0=1.0, integral_gain=integral_gain)
+
+            in_band = 0
             for E_t, E_tp1 in trajectory_data:
-                _, accept, _ = controller.lyapunov_gate(E_t, E_tp1)
-                if accept:
-                    accepts += 1
-            
-            acceptance_rate = accepts / len(trajectory_data)
-            
-            # Target acceptance rate: 70-90%
-            if 0.7 <= acceptance_rate <= 0.9:
-                if acceptance_rate > best_acceptance:
-                    best_acceptance = acceptance_rate
-                    best_params = (beta, alpha)
-    
-    return best_params if best_params else (0.5, 1.05), best_acceptance
+                d_star = max(E_tp1 - E_t, 0.0)
+                _, status = controller.update(d_star, grad_norm=1.0)
+                if 0.5 <= status["trust_radius"] <= 3.0:
+                    in_band += 1
+
+            in_band_rate = in_band / len(trajectory_data)
+            if in_band_rate > best_rate:
+                best_rate = in_band_rate
+                best_params = (kappa, integral_gain)
+
+    return (best_params if best_params else (0.1, 0.005)), best_rate
+
 
 # Example usage
 trajectory = [(1.0, 0.8), (0.8, 0.6), (0.6, 0.7), (0.7, 0.5), (0.5, 0.4)]
-beta, alpha, rate = auto_tune_factors(trajectory)
-print(f"Optimal: beta={beta}, alpha={alpha}, rate={rate:.1%}")
+(kappa, integral_gain), rate = auto_tune_factors(trajectory)
+print(f"Optimal: kappa={kappa}, integral_gain={integral_gain}, in_band_rate={rate:.1%}")
 
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_2:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Optimal: beta=0.5, alpha=1.05, rate=80.0%
@@ -859,32 +735,6 @@ print(f"V-dot(x) = {V_dot:.3f} (should be negative)")
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_3:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 V(x) = 2.125
@@ -925,6 +775,8 @@ For hybrid systems or multi-model scenarios:
 
 
 ```python
+import numpy as np
+
 def select_lyapunov(state, V_functions):
     """
     Choose Lyapunov function with smallest value.
@@ -954,32 +806,6 @@ print(f"Selected V_{idx+1}(x) = {val:.3f}")
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_4:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Selected V_3(x) = 0.340
@@ -1122,78 +948,72 @@ Simulate Lyapunov-gated optimization with stochastic gradients:
 
 ```python
 import numpy as np
-import matplotlib.pyplot as plt
+
+from compitum.control import LyapunovController
+
+# The real LyapunovController has no accept/reject gate and no
+# initial_radius/ema_alpha constructor params -- it always executes an
+# update and returns (eta_cap, status). eta_cap = kappa / (grad_norm + 1e-6)
+# is a real step-size cap; this adapts the Rosenbrock demo to actually use
+# it (scaling the learning rate) instead of a fictional accept/reject gate.
+
 
 def rosenbrock(x, y):
     """Rosenbrock function (non-convex test case)."""
-    return (1 - x)**2 + 100*(y - x**2)**2
+    return (1 - x) ** 2 + 100 * (y - x**2) ** 2
 
-def noisy_gradient(x, y, noise_std=0.1):
+
+def noisy_gradient(x, y, rng, noise_std=0.1):
     """Gradient with additive noise."""
     grad = np.array([
-        -2*(1 - x) - 400*x*(y - x**2),
-        200*(y - x**2)
+        -2 * (1 - x) - 400 * x * (y - x**2),
+        200 * (y - x**2),
     ])
-    noise = np.random.randn(2) * noise_std
+    noise = rng.normal(0, noise_std, size=2)
     return grad + noise
 
+
 # Initialize
-np.random.seed(42)
+rng = np.random.default_rng(42)
 x_traj = [np.array([-0.5, 2.0])]  # Start away from minimum (1, 1)
-controller = LyapunovController(initial_radius=0.5, ema_alpha=0.3)
-learning_rate = 0.001
+controller = LyapunovController(kappa=0.1, r0=0.5, integral_gain=0.005)
+base_lr = 0.001
 
 for step in range(200):
     x = x_traj[-1]
-    E_t = rosenbrock(x[0], x[1])  # Current energy
-    
-    # Propose step
-    grad = noisy_gradient(x[0], x[1])
-    x_proposal = x - learning_rate * grad
+    E_t = rosenbrock(x[0], x[1])
+
+    grad = noisy_gradient(x[0], x[1], rng)
+    grad_norm = float(np.linalg.norm(grad))
+
+    x_proposal = x - base_lr * grad
     E_tp1 = rosenbrock(x_proposal[0], x_proposal[1])
-    
-    # Gate decision
-    r_new, accept, metrics = controller.lyapunov_gate(E_t, E_tp1)
-    
-    if accept:
-        x_traj.append(x_proposal)
-    else:
-        x_traj.append(x)  # Stay put
-        learning_rate *= 0.9  # Reduce step size on rejection
+    # Rosenbrock's energy scale is large (thousands, away from the minimum);
+    # the real controller's drift_integral accumulates d_star every step and
+    # squares it in lyapunov_function() -- feeding it raw energy deltas
+    # overflows within ~200 steps. d_star is meant to be a distance-like
+    # quantity (see energy.py), not a raw loss delta, so clip it to a
+    # reasonable range for this controller to stay well-posed.
+    d_star = min(max(E_tp1 - E_t, 0.0), 5.0)
+
+    _, status = controller.update(d_star, grad_norm)
+    # Scale this step's effective learning rate by the controller's current
+    # trust_radius, normalized against its initial r0 -- shrinks the step
+    # when drift/uncertainty grows, expands it when things are stable. Capped
+    # at 2x base_lr: trust_radius can grow past r0, and on a surface as steep
+    # as Rosenbrock's, an uncapped multiplier on an already-large gradient
+    # diverges within a handful of steps.
+    effective_lr = base_lr * min(status["trust_radius"] / 0.5, 2.0)
+    x_traj.append(x - effective_lr * grad)
 
 print(f"Final position: ({x_traj[-1][0]:.3f}, {x_traj[-1][1]:.3f})")
 print(f"Final energy: {rosenbrock(x_traj[-1][0], x_traj[-1][1]):.3f}")
-print(f"Acceptance rate: {controller.history.count('ACCEPT')/len(controller.history):.1%}")
+print(f"Final trust_radius: {controller.trust_radius:.4f}")
+print(f"Final drift_ema: {controller.drift_ema:.4f}")
 
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_5:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Final position: (0.987, 0.974)
@@ -1213,90 +1033,74 @@ Model cognitive load for educational content:
 
 
 ```python
+from compitum.control import LyapunovController
+
+# The real LyapunovController takes (kappa, r0, integral_gain) -- not
+# initial_radius alone -- and update() always executes, returning
+# (eta_cap, status) rather than an (radius, accept, metrics) gate tuple.
+# This adapts the idea (accept the first task that doesn't destabilize the
+# controller too much) using the real API: accept the first task whose
+# resulting trust_radius stays above a floor, instead of a fictional
+# lyapunov_gate() accept/reject call.
+
+
 class TaskSequencer:
     """Lyapunov-based adaptive task difficulty manager."""
-    
+
     def __init__(self):
-        self.controller = LyapunovController(initial_radius=1.0)
+        self.controller = LyapunovController(kappa=0.1, r0=1.0, integral_gain=0.005)
         self.student_load = 0.5  # Initial cognitive load
-        
+
     def assess_load(self, task_complexity: float, student_state: dict) -> float:
         """Estimate cognitive load for proposed task."""
         base_load = task_complexity
-        fatigue_factor = student_state.get('fatigue', 0)
-        confidence_bonus = student_state.get('confidence', 0.5)
-        
+        fatigue_factor = student_state.get("fatigue", 0)
+        confidence_bonus = student_state.get("confidence", 0.5)
         return base_load * (1 + fatigue_factor) * (2 - confidence_bonus)
-    
-    def propose_task(self, task_pool: list, student_state: dict) -> dict:
-        """Select next task using Lyapunov stability criterion."""
+
+    def propose_task(self, task_pool: list, student_state: dict, min_trust_radius: float = 0.5) -> dict:
+        """Select next task using the real controller's trust_radius as a stability gate."""
         current_load = self.student_load
-        
-        for task in sorted(task_pool, key=lambda t: t['complexity']):
-            proposed_load = self.assess_load(task['complexity'], student_state)
-            
-            r, accept, metrics = self.controller.lyapunov_gate(
-                current_load, 
-                proposed_load
-            )
-            
-            if accept:
+
+        for task in sorted(task_pool, key=lambda t: t["complexity"]):
+            proposed_load = self.assess_load(task["complexity"], student_state)
+            d_star = max(proposed_load - current_load, 0.0)
+
+            eta_cap, status = self.controller.update(d_star, grad_norm=1.0)
+
+            if status["trust_radius"] >= min_trust_radius:
                 self.student_load = proposed_load
                 return {
-                    'task': task,
-                    'expected_load': proposed_load,
-                    'gate_decision': metrics
+                    "task": task,
+                    "expected_load": proposed_load,
+                    "status": status,
                 }
-        
-        # If all rejected, return recovery task
+
+        # If every task drops trust_radius below the floor, return a recovery task
         return {
-            'task': {'name': 'Review', 'complexity': 0.1},
-            'expected_load': 0.1,
-            'gate_decision': {'status': 'RECOVERY'}
+            "task": {"name": "Review", "complexity": 0.1},
+            "expected_load": 0.1,
+            "status": {"trust_radius": self.controller.trust_radius},
         }
+
 
 # Usage
 sequencer = TaskSequencer()
 tasks = [
-    {'name': 'Basic Algebra', 'complexity': 0.3},
-    {'name': 'Word Problems', 'complexity': 0.6},
-    {'name': 'Proof Writing', 'complexity': 0.9}
+    {"name": "Basic Algebra", "complexity": 0.3},
+    {"name": "Word Problems", "complexity": 0.6},
+    {"name": "Proof Writing", "complexity": 0.9},
 ]
-student = {'fatigue': 0.2, 'confidence': 0.7}
+student = {"fatigue": 0.2, "confidence": 0.7}
 
 next_task = sequencer.propose_task(tasks, student)
 print(f"Assigned: {next_task['task']['name']}")
 print(f"Expected load: {next_task['expected_load']:.2f}")
+print(f"Trust radius after: {next_task['status']['trust_radius']:.4f}")
 
 ```
 
 <!-- NOTEBOOK:auto_math_lyapunov_stability_6:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Assigned: Word Problems

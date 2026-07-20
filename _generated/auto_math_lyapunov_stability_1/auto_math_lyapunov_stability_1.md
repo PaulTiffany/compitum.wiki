@@ -3,97 +3,24 @@
 
 
 ```python
-import numpy as np
-from typing import Tuple, Optional
+from compitum.control import LyapunovController
 
-class LyapunovController:
-    """
-    SRMF Controller with Lyapunov-based gating.
-    
-    Implements discrete Lyapunov stability checks to ensure
-    non-increasing free energy along trajectories.
-    """
-    
-    def __init__(
-        self,
-        initial_radius: float = 1.0,
-        shrink_factor: float = 0.5,
-        expand_factor: float = 1.1,
-        ema_alpha: float = 0.2,
-        threshold: float = 0.0
-    ):
-        """
-        Initialize Lyapunov controller.
-        
-        Args:
-            initial_radius: Starting trust radius.
-            shrink_factor: Multiplier on violation (beta).
-            expand_factor: Multiplier on success (alpha).
-            ema_alpha: Exponential moving average weight (lambda).
-            threshold: Tolerance for delta-V acceptance.
-        """
-        self.r_t = initial_radius
-        self.beta = shrink_factor
-        self.alpha = expand_factor
-        self.lambda_ema = ema_alpha
-        self.threshold = threshold
-        self.delta_ema = 0.0
-        self.history = []
-    
-    def lyapunov_gate(
-        self, 
-        E_t: float, 
-        E_tp1: float
-    ) -> Tuple[float, bool, dict]:
-        """
-        Gate update based on Lyapunov criterion.
-        
-        Args:
-            E_t: Current free energy (Lyapunov function value).
-            E_tp1: Proposed free energy after update.
-            
-        Returns:
-            Tuple of (new_radius, accept_flag, metrics_dict).
-        """
-        delta_V = E_tp1 - E_t
-        
-        # Update EMA for smoothed drift signal
-        self.delta_ema = (
-            self.lambda_ema * delta_V + 
-            (1 - self.lambda_ema) * self.delta_ema
-        )
-        
-        # Gate decision
-        if delta_V > self.threshold:
-            # Violation: energy increase detected
-            r_new = self.r_t * self.beta
-            accept = False
-            status = "REJECT"
-        else:
-            # Safe: energy decrease or stable
-            r_new = min(self.r_t * self.alpha, 2.0)  # Cap expansion at 2x initial
-            accept = True
-            status = "ACCEPT"
-        
-        # Update trust radius with floor
-        self.r_t = max(r_new, 0.01)  # Floor at 1% of initial
-        
-        # Log metrics
-        metrics = {
-            "delta_V": delta_V,
-            "delta_ema": self.delta_ema,
-            "radius": self.r_t,
-            "status": status,
-            "threshold": self.threshold
-        }
-        self.history.append(metrics)
-        
-        return self.r_t, accept, metrics
+# The REAL constructor is (kappa: float = 0.1, r0: float = 1.0,
+# integral_gain: float = 0.005) -- there is no initial_radius/shrink_factor/
+# expand_factor/ema_alpha/threshold parameterization, and there is NO
+# lyapunov_gate() method that vetoes an update based on the sign of a raw
+# delta-V. The real update() method takes a non-negative drift observation
+# `d_star` plus a `grad_norm`, and always returns (eta_cap, status_dict) --
+# it never accepts/rejects anything itself. It maintains an EMA of the
+# drift (`drift_ema`) and an integral term (`drift_integral`), and adjusts
+# `trust_radius` by a conditional *0.8/*1.1 multiplier plus a linear
+# integral-gain subtraction (see control.py) -- not a delta-V accept/reject
+# gate. The "gate" framing below is illustrative bookkeeping built on top
+# of the real controller, not a literal transcription of control.py.
 
-# Example: Trajectory Validation
 def validate_trajectory():
-    """Demonstrate Lyapunov gating on a noisy descent trajectory."""
-    
+    """Walk the real LyapunovController through a noisy energy trajectory."""
+
     # Simulated free energy trajectory with noise
     E_trajectory = [
         1.00,  # Initial state
@@ -103,46 +30,41 @@ def validate_trajectory():
         0.50,  # Recovery descent
         0.55,  # Another violation
         0.40,  # Strong descent
-        0.35   # Convergence
+        0.35,  # Convergence
     ]
-    
-    controller = LyapunovController(
-        initial_radius=1.0,
-        shrink_factor=0.5,
-        expand_factor=1.05,
-        ema_alpha=0.3
-    )
-    
+
+    controller = LyapunovController(kappa=0.1, r0=1.0, integral_gain=0.005)
+
     print("=" * 60)
-    print("Lyapunov Trajectory Validation")
+    print("LyapunovController Trajectory Walkthrough")
     print("=" * 60)
-    
+
     for t in range(1, len(E_trajectory)):
-        E_t = E_trajectory[t-1]
+        E_t = E_trajectory[t - 1]
         E_tp1 = E_trajectory[t]
-        
-        r_new, accepted, metrics = controller.lyapunov_gate(E_t, E_tp1)
-        
-        symbol = "✓" if accepted else "✗"
-        print(f"\nStep {t}: {symbol} {metrics['status']}")
-        print(f"  E_t={E_t:.3f} → E_t+1={E_tp1:.3f}")
-        print(f"  ΔV={metrics['delta_V']:+.3f} (EMA: {metrics['delta_ema']:+.3f})")
-        print(f"  Trust Radius: r={metrics['radius']:.3f}")
-    
+        delta_V = E_tp1 - E_t
+
+        # d_star is fed as the non-negative drift magnitude (the real API
+        # expects a distance-like, non-negative quantity); grad_norm is
+        # held fixed here for illustration.
+        d_star = max(delta_V, 0.0)
+        grad_norm = 1.0
+        eta_cap, status = controller.update(d_star, grad_norm)
+
+        direction = "energy up" if delta_V > 0 else "energy down"
+        print(f"\nStep {t}: {direction}")
+        print(f"  E_t={E_t:.3f} -> E_t+1={E_tp1:.3f}, delta_V={delta_V:+.3f}")
+        print(
+            f"  eta_cap={eta_cap:.4f}, trust_radius={status['trust_radius']:.4f}, "
+            f"drift_ema={status['drift_ema']:.4f}"
+        )
+
     print("\n" + "=" * 60)
     print("Summary Statistics")
     print("=" * 60)
-    
-    accepts = sum(1 for h in controller.history if h['status'] == 'ACCEPT')
-    rejects = len(controller.history) - accepts
-    final_radius = controller.history[-1]['radius']
-    
-    print(f"Accepted: {accepts}/{len(controller.history)} "
-          f"({100*accepts/len(controller.history):.1f}%)")
-    print(f"Rejected: {rejects}/{len(controller.history)} "
-          f"({100*rejects/len(controller.history):.1f}%)")
-    print(f"Final Radius: {final_radius:.3f}")
-    print(f"Final EMA Drift: {controller.delta_ema:+.4f}")
+    print(f"Final trust_radius: {controller.trust_radius:.4f}")
+    print(f"Final drift_ema: {controller.drift_ema:.4f}")
+    print(f"Final drift_integral: {controller.drift_integral:.4f}")
 
 if __name__ == "__main__":
     validate_trajectory()

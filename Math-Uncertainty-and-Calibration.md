@@ -167,32 +167,6 @@ print(conformal_quantiles(res, 0.05))  # ~0.2 for 95% width
 ```
 
 <!-- NOTEBOOK:auto_math_uncertainty_and_calibration_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 [0.85, 0.45, 0.75]

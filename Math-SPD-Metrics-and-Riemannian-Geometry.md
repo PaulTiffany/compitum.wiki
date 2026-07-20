@@ -193,32 +193,6 @@ print(f"Condition number of M (via metric_matrix()): {eigvals.max() / eigvals.mi
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 
 ```
@@ -575,32 +549,6 @@ print(f"Midpoint eigenvalues: {np.linalg.eigvalsh(M_mid)}")
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_2:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Midpoint eigenvalues: [1.    1.414 1.732 2.    2.236]
@@ -640,32 +588,6 @@ print(f"Mean trace: {np.trace(mean_M):.3f}")
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_3:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Mean trace: 9.000
@@ -891,32 +813,6 @@ print("Visualization code ready (uncomment to display plots)")
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_4:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ### Example 2: Essay Clustering with SPD Metrics
 
 Apply SPD metrics to educational content analysis:
@@ -929,61 +825,76 @@ Apply SPD metrics to educational content analysis:
 
 
 ```python
-def analyze_essay_clusters(embeddings: np.ndarray, labels: np.ndarray, r: int = 4):
+import numpy as np
+
+from compitum.metric import SymbolicManifoldMetric
+
+
+def analyze_essay_clusters(embeddings: np.ndarray, labels: np.ndarray, rank: int = 4):
     """
-    Cluster essays using learned SPD metric.
-    
+    Cluster essays using an SPD metric.
+
     Args:
         embeddings: Essay embeddings (n x D).
         labels: Ground truth labels (n,).
-        r: Low-rank dimension.
-    
+        rank: Low-rank factor rank.
+
     Returns:
         Dictionary with clustering metrics.
     """
-    # Learn metric from data
-    L = SymbolicManifoldMetric.low_rank_fit(embeddings, r=r)
-    metric = SymbolicManifoldMetric(L, delta=1e-3)
-    
+    # The real constructor is (D, rank, delta) -- it initializes its own
+    # low-rank factor internally; there is no low_rank_fit() classmethod
+    # to pre-fit L from data.
+    D = embeddings.shape[1]
+    metric = SymbolicManifoldMetric(D=D, rank=rank, delta=1e-3)
+
     # Compute pairwise distances
     n = embeddings.shape[0]
     distances_M = np.zeros((n, n))
     distances_euclidean = np.zeros((n, n))
-    
+
     for i in range(n):
-        for j in range(i+1, n):
-            d_M = metric.distance(embeddings[i], embeddings[j])
+        for j in range(i + 1, n):
+            # distance() returns a (d, sigma) tuple.
+            d_M, _sigma = metric.distance(embeddings[i], embeddings[j])
             d_euc = np.linalg.norm(embeddings[i] - embeddings[j])
             distances_M[i, j] = distances_M[j, i] = d_M
             distances_euclidean[i, j] = distances_euclidean[j, i] = d_euc
-    
+
     # Analyze within-class vs between-class distances
     within_class_M = []
     between_class_M = []
     within_class_euc = []
     between_class_euc = []
-    
+
     for i in range(n):
-        for j in range(i+1, n):
+        for j in range(i + 1, n):
             if labels[i] == labels[j]:
                 within_class_M.append(distances_M[i, j])
                 within_class_euc.append(distances_euclidean[i, j])
             else:
                 between_class_M.append(distances_M[i, j])
                 between_class_euc.append(distances_euclidean[i, j])
-    
+
     # Compute separation metrics
     separation_M = np.mean(between_class_M) / (np.mean(within_class_M) + 1e-10)
     separation_euc = np.mean(between_class_euc) / (np.mean(within_class_euc) + 1e-10)
-    
+
+    # There is no condition_number() method; compute it directly from the
+    # real metric_matrix() via eigvalsh if you want to inspect conditioning.
+    M = metric.metric_matrix()
+    eigvals = np.linalg.eigvalsh(M)
+    condition_number = eigvals.max() / eigvals.min()
+
     return {
         "separation_spd": separation_M,
         "separation_euclidean": separation_euc,
         "improvement": separation_M / separation_euc,
         "within_mean_spd": np.mean(within_class_M),
         "between_mean_spd": np.mean(between_class_M),
-        "condition_number": metric.condition_number()
+        "condition_number": condition_number,
     }
+
 
 # Example with synthetic data
 np.random.seed(42)
@@ -1003,7 +914,7 @@ for c in range(n_classes):
 embeddings = np.vstack(embeddings)
 labels = np.array(labels)
 
-results = analyze_essay_clusters(embeddings, labels, r=4)
+results = analyze_essay_clusters(embeddings, labels, rank=4)
 
 print("Essay Clustering Analysis")
 print("=" * 50)
@@ -1017,32 +928,6 @@ print(f"Metric condition number: {results['condition_number']:.2e}")
 ```
 
 <!-- NOTEBOOK:auto_math_spd_metrics_and_riemannian_geometry_5:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 **Expected Output:**
 ```
 Essay Clustering Analysis

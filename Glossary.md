@@ -85,32 +85,6 @@ print(f"E: {E:.3f}")  # Negative ideal; ties to shadow sensitivity.
 ```
 
 <!-- NOTEBOOK:auto_glossary_1:END -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 \*Pro Tip:\* High \\( \\beta\_s E\_s \\) in traces? Boost KDE bandwidth for looser neighborhoods.
 
 

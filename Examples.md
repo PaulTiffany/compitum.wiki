@@ -75,7 +75,7 @@ print('Modules:', sorted(compitum.__all__))
 
 ```
 
-    Compitum version: 0.1.1
+    Compitum version: 0.2.0
     Modules: ['boundary', 'coherence', 'constraints', 'control', 'energy', 'metric', 'router']
 
 
@@ -98,6 +98,20 @@ print('Modules:', sorted(compitum.__all__))
 
 # Example: demo_route
 
+
+
+```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default).
+import os
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+print("CWD:", Path.cwd())
+```
 
 
 ```python
@@ -146,8 +160,14 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ['demo_route.py']
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 ```
 
@@ -185,6 +205,20 @@ This output provides direct feedback: check slack values for feasibility, shadow
 
 # Example: certificate_card
 
+
+
+```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default).
+import os
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+print("CWD:", Path.cwd())
+```
 
 
 ```python
@@ -296,8 +330,14 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ['certificate_card.py', '--prompt', 'Sketch a proof for AM-GM inequality.']
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 ```
 
@@ -384,8 +424,14 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ['synth_bench.py']
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 ```
 
@@ -416,6 +462,20 @@ This measures average distances in synthetic clusters (math vs. code prompts). I
 
 # Example: pedagogy_control_of_error
 
+
+
+```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default).
+import os
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+print("CWD:", Path.cwd())
+```
 
 
 ```python
@@ -581,6 +641,20 @@ Montessori parallel: as with cylinder blocks, initial mismatches (low coherence)
 
 
 ```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default).
+import os
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+print("CWD:", Path.cwd())
+```
+
+
+```python
 from __future__ import annotations
 
 import argparse
@@ -664,8 +738,14 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ['batch_route_demo.py']
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 ```
 
@@ -698,6 +778,39 @@ Use for logs or benchmarks. Outputs list decisions; aggregate utilities to spot 
 
 
 ```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default), and put it
+# on sys.path so `from examples...` imports resolve regardless of kernel startup cwd.
+import os
+import sys
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+if str(_p) not in sys.path:
+    sys.path.insert(0, str(_p))
+print("CWD:", Path.cwd())
+```
+
+
+```python
+# Generate a real certificate JSON to explain (this notebook needs an existing file as --input)
+import subprocess, sys, tempfile
+from pathlib import Path
+
+cert_path = Path(tempfile.gettempdir()) / "compitum_demo_certificate.json"
+result = subprocess.run(
+    [sys.executable, "-m", "compitum.cli", "route", "--prompt", "Sketch a proof for AM-GM inequality.", "--trace"],
+    check=True, capture_output=True, text=True,
+)
+cert_path.write_text(result.stdout, encoding="utf-8")
+print("Wrote", cert_path)
+```
+
+
+```python
 from __future__ import annotations
 
 import argparse
@@ -723,8 +836,14 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ["explain_certificate_file.py", "--input", str(cert_path)]
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 
 ```

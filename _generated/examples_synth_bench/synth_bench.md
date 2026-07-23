@@ -40,7 +40,13 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ['synth_bench.py']
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 ```

@@ -3,6 +3,20 @@
 
 
 ```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default).
+import os
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+print("CWD:", Path.cwd())
+```
+
+
+```python
 from __future__ import annotations
 
 import argparse
@@ -86,7 +100,13 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ['batch_route_demo.py']
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 ```

@@ -3,6 +3,39 @@
 
 
 ```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default), and put it
+# on sys.path so `from examples...` imports resolve regardless of kernel startup cwd.
+import os
+import sys
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+if str(_p) not in sys.path:
+    sys.path.insert(0, str(_p))
+print("CWD:", Path.cwd())
+```
+
+
+```python
+# Generate a real certificate JSON to explain (this notebook needs an existing file as --input)
+import subprocess, sys, tempfile
+from pathlib import Path
+
+cert_path = Path(tempfile.gettempdir()) / "compitum_demo_certificate.json"
+result = subprocess.run(
+    [sys.executable, "-m", "compitum.cli", "route", "--prompt", "Sketch a proof for AM-GM inequality.", "--trace"],
+    check=True, capture_output=True, text=True,
+)
+cert_path.write_text(result.stdout, encoding="utf-8")
+print("Wrote", cert_path)
+```
+
+
+```python
 from __future__ import annotations
 
 import argparse
@@ -28,8 +61,14 @@ def main() -> int:
     return 0
 
 
+import sys
+sys.argv = ["explain_certificate_file.py", "--input", str(cert_path)]
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    _rc = main()
+    if _rc:
+        raise SystemExit(_rc)
 
 
 ```

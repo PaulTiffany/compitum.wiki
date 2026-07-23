@@ -325,7 +325,7 @@ print('Compitum modules:', compitum.__all__)
 
 ```
 
-    Compitum version: 0.1.1
+    Compitum version: 0.2.0
     Compitum modules: ['router', 'metric', 'constraints', 'coherence', 'boundary', 'control', 'energy']
 
 

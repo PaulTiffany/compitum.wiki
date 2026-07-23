@@ -3,6 +3,20 @@
 
 
 ```python
+# Ensure CWD is the repo root regardless of where the notebook is launched from
+# (nbmake/Jupyter set CWD to this notebook's own directory by default).
+import os
+from pathlib import Path
+
+_p = Path.cwd()
+while not (_p / "pyproject.toml").exists() and _p != _p.parent:
+    _p = _p.parent
+os.chdir(_p)
+print("CWD:", Path.cwd())
+```
+
+
+```python
 """
 Pedagogy demo: Control of Error via practice (coherence) and prepared environment.
 
